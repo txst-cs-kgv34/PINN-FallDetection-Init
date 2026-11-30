@@ -1,0 +1,141 @@
+{
+  "config": {
+    "experiment_name": "a10_a14_com_transformer_auxiliary_synthetic_v1",
+    "data_root": "/Users/rakeshsuvvari/TXST/PINN Research/PINN-for-FallDetection/git/PINN-FallDetection-Init/Fifteen_Subject_A10_A14_Fall_Detector_Data_Preparation/outputs",
+    "output_root": "/Users/rakeshsuvvari/TXST/PINN Research/PINN-for-FallDetection/git/PINN-FallDetection-Init/Fifteen_Subject_A10_A14_CoM_Transformer_Auxiliary_Synthetic_5_Seeds/outputs",
+    "sample_rate_hz": 30.0,
+    "window_length": 64,
+    "adl_stride": 32,
+    "max_train_adl_windows_per_trial": 4,
+    "batch_size": 60,
+    "steps_per_epoch": 32,
+    "max_epochs": 60,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.0001,
+    "gradient_clip_norm": 1.0,
+    "d_model": 32,
+    "nhead": 4,
+    "num_transformer_layers": 2,
+    "dim_feedforward": 128,
+    "dropout": 0.2,
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "num_workers": 0,
+    "conditions": {
+      "alpha_000": {
+        "alpha": 0.0
+      },
+      "alpha_010": {
+        "alpha": 0.1
+      },
+      "alpha_025": {
+        "alpha": 0.25
+      }
+    },
+    "paired_subject_groups": {
+      "S31": "S31_S59_PAIR",
+      "S59": "S31_S59_PAIR"
+    },
+    "folds": [
+      {
+        "name": "fold_01",
+        "test_groups": [
+          "S44",
+          "S56",
+          "S49"
+        ]
+      },
+      {
+        "name": "fold_02",
+        "test_groups": [
+          "S46",
+          "S34",
+          "S43"
+        ]
+      },
+      {
+        "name": "fold_03",
+        "test_groups": [
+          "S63",
+          "S32",
+          "S57"
+        ]
+      },
+      {
+        "name": "fold_04",
+        "test_groups": [
+          "S48",
+          "S30",
+          "S62"
+        ]
+      },
+      {
+        "name": "fold_05",
+        "test_groups": [
+          "S45",
+          "S55",
+          "S31_S59_PAIR"
+        ]
+      }
+    ],
+    "comparison_metrics": [
+      "test_trial_balanced_accuracy",
+      "test_trial_sensitivity",
+      "test_trial_specificity",
+      "test_trial_f1",
+      "test_trial_auroc",
+      "test_trial_auprc",
+      "false_positive_events_per_adl_minute"
+    ],
+    "pilot_seeds": [
+      11,
+      22
+    ],
+    "synthetic_batch_size": 30,
+    "experiment_scope": "development_optimization_diagnostic",
+    "schedule": "constant_lr_fixed_updates",
+    "early_stopping": false,
+    "config_path": "/Users/rakeshsuvvari/TXST/PINN Research/PINN-for-FallDetection/git/PINN-FallDetection-Init/Fifteen_Subject_A10_A14_CoM_Transformer_Auxiliary_Synthetic_5_Seeds/config.json"
+  },
+  "condition": "alpha_000",
+  "fold": "fold_04",
+  "seed": 11,
+  "alpha": 0.0,
+  "run_signature": "f11d7ae8afa7657e73bf62d9c4827b9119ad03245325aa5c691af82d1aabcc5b",
+  "data_sha256": "01e2407e06688fbeb57bda37d45acdc422ab6b9e164490ae67cb19ef3bf3ade9",
+  "initialization_sha256": "2486e0a4dfebb1604288f0fe81ba007d615ca551509f6f59e0155cfba07bcdac",
+  "split_groups": {
+    "train": [
+      "S32",
+      "S34",
+      "S43",
+      "S44",
+      "S46",
+      "S49",
+      "S56",
+      "S57",
+      "S63"
+    ],
+    "validation": [
+      "S31_S59_PAIR",
+      "S45",
+      "S55"
+    ],
+    "test": [
+      "S30",
+      "S48",
+      "S62"
+    ]
+  },
+  "real_batch": {
+    "adl": 30,
+    "fall": 30
+  },
+  "auxiliary_synthetic_batch": 0,
+  "scope": "development optimization diagnostic; not a clean held-out generalization experiment"
+}
