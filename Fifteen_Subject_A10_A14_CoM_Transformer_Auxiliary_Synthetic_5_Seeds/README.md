@@ -1,5 +1,7 @@
 # A10–A14 CoM Transformer: auxiliary synthetic-loss experiment
 
+**Completed pilot:** 30/30 runs. Both α=0.10 and α=0.25 reduced validation balanced accuracy relative to α=0 at fixed real exposure. Read `FINDINGS.md` for results, verification, and the next step.
+
 This is a new, separate experiment folder. It reuses the prepared real and GATE-approved synthetic trajectories and changes detector training only. No DeepONet retraining or synthetic generation is performed by this package.
 
 ## Important correction: scope of the existing synthetic data
