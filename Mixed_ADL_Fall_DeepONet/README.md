@@ -50,6 +50,13 @@ python evaluate.py --fold 1 --seed-index 1 --mode data_only --device cuda
 python generate.py --fold 1 --seed-index 1 --device cuda
 ```
 
+Seed-wise run of all folds:
+
+```bash
+bash run_remaining.sh 1
+bash run_remaining.sh 2 3 4 5
+```
+
 Start with seed index 1 as a pilot. After reviewing its validation scores,
 repeat the matched four-arm comparison for folds 1–5 and seed indices 1–5.
 The data-only arm is the lambda=0 control. For each fold and seed, the
