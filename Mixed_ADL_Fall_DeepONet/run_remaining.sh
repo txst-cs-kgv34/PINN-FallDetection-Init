@@ -1,18 +1,38 @@
 #!/usr/bin/env bash
-# Run the five-fold, five-seed mixed experiment; resume completed work.
+# Run one stage of the five-fold, five-seed mixed experiment; resume completed work.
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")"
+
+usage() {
+  echo "Usage: bash run_remaining.sh {train|evaluate|generate} [seed-index ...]" >&2
+  echo "       bash run_remaining.sh package" >&2
+  exit 2
+}
+
+(( $# )) || usage
+stage=$1
+shift
+case "$stage" in
+  train|evaluate|generate)
+    if [[ ! -f prepared/manifest.json ]]; then
+      echo "Missing prepared/manifest.json; run python prepare.py first." >&2
+      exit 1
+    fi
+    ;;
+  package)
+    (( $# == 0 )) || usage
+    source "$HOME/.venv/bin/activate"
+    python package.py
+    exit
+    ;;
+  *) usage ;;
+esac
+
 source "$HOME/.venv/bin/activate"
 export CUBLAS_WORKSPACE_CONFIG=:4096:8
 
-if [[ ! -f prepared/manifest.json ]]; then
-  echo "Missing prepared/manifest.json; run python prepare.py first." >&2
-  exit 1
-fi
-
-# With no arguments, run seeds 1–5. Pass 1 to finish seed 1 first, then
-# pass 2 3 4 5 in a later invocation to run the remaining seeds.
+# With no seed arguments, run seeds 1–5. Pass 1 first, then 2 3 4 5.
 if (( $# )); then
   seeds=("$@")
 else
@@ -73,43 +93,44 @@ for seed in "${seeds[@]}"; do
     printf -v fold_dir 'runs/fold_%02d' "$fold"
     printf -v seed_dir '%s/seed_%02d' "$fold_dir" "$seed"
 
-    for weight in 0 0.0001 0.001 0.01; do
-      run_dir="$seed_dir/lambda_$weight"
-      if complete_training "$run_dir"; then
-        echo "Training already complete: $run_dir"
-      else
-        python train.py --fold "$fold" --seed-index "$seed" \
-          --physics-weight "$weight" --device cuda
-      fi
-    done
-
-    python select.py --fold "$fold" --seed-index "$seed"
-
-    selected_weight=$(python - "$seed_dir/selected_physics.json" <<'PY'
+    if [[ "$stage" == train ]]; then
+      for weight in 0 0.0001 0.001 0.01; do
+        run_dir="$seed_dir/lambda_$weight"
+        if complete_training "$run_dir"; then
+          echo "Training already complete: $run_dir"
+        else
+          python train.py --fold "$fold" --seed-index "$seed" \
+            --physics-weight "$weight" --device cuda
+        fi
+      done
+      python select.py --fold "$fold" --seed-index "$seed"
+    elif [[ "$stage" == evaluate ]]; then
+      selected_weight=$(python - "$seed_dir/selected_physics.json" <<'PY'
 import json
 import sys
 with open(sys.argv[1]) as stream:
     print(f"{json.load(stream)['selected']['weight']:g}")
 PY
-)
-    if [[ ! -s "$seed_dir/lambda_$selected_weight/heldout_evaluation.json" ]]; then
-      python evaluate.py --fold "$fold" --seed-index "$seed" --device cuda
+      )
+      if [[ ! -s "$seed_dir/lambda_$selected_weight/heldout_evaluation.json" ]]; then
+        python evaluate.py --fold "$fold" --seed-index "$seed" --device cuda
+      else
+        echo "Physics evaluation already complete: $seed_dir"
+      fi
+      if [[ ! -s "$seed_dir/lambda_0/heldout_evaluation.json" ]]; then
+        python evaluate.py --fold "$fold" --seed-index "$seed" --mode data_only --device cuda
+      else
+        echo "Data-only evaluation already complete: $seed_dir"
+      fi
     else
-      echo "Physics evaluation already complete: $seed_dir"
-    fi
-    if [[ ! -s "$seed_dir/lambda_0/heldout_evaluation.json" ]]; then
-      python evaluate.py --fold "$fold" --seed-index "$seed" --mode data_only --device cuda
-    else
-      echo "Data-only evaluation already complete: $seed_dir"
-    fi
-
-    printf -v generated_dir 'generated/fold_%02d/seed_%02d' "$fold" "$seed"
-    if complete_generation "$generated_dir" "$seed_dir/selected_physics.json"; then
-      echo "Generation already complete: $generated_dir"
-    else
-      python generate.py --fold "$fold" --seed-index "$seed" --device cuda
+      printf -v generated_dir 'generated/fold_%02d/seed_%02d' "$fold" "$seed"
+      if complete_generation "$generated_dir" "$seed_dir/selected_physics.json"; then
+        echo "Generation already complete: $generated_dir"
+      else
+        python generate.py --fold "$fold" --seed-index "$seed" --device cuda
+      fi
     fi
   done
 done
 
-echo 'All requested folds and seeds completed. Run python package.py when ready to share the results.'
+echo "Completed $stage for the requested seeds."

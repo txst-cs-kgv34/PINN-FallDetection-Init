@@ -53,8 +53,10 @@ python generate.py --fold 1 --seed-index 1 --device cuda
 Seed-wise run of all folds:
 
 ```bash
-bash run_remaining.sh 1
-bash run_remaining.sh 2 3 4 5
+bash run_remaining.sh train 1 2 3 4 5
+bash run_remaining.sh evaluate 1 2 3 4 5
+bash run_remaining.sh generate 1 2 3 4 5
+bash run_remaining.sh package
 ```
 
 Start with seed index 1 as a pilot. After reviewing its validation scores,
