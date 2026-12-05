@@ -1,23 +1,22 @@
 # Mixed fall/ADL planar DeepONet experiment
 
-This folder prepares the existing A10–A13 fall records, the existing A14 rotation
-records projected to theta and CoM-x, and three real non-fall activities for a
-single eight-condition planar DeepONet. It imports the existing
+This folder prepares the existing A10–A13 planar fall records and three real
+non-fall activities for a single seven-condition planar DeepONet. The existing
+A14 rotation DeepONet remains separate because its yaw channel cannot be
+represented faithfully by a planar theta/CoM-x forecast. It imports the existing
 `operator_core.py`: the delayed CartPole residual equations and controller
-force function are unchanged. Eight activity heads share one context encoder,
+force function are unchanged. Seven activity heads share one context encoder,
 branch, trunk and trajectory output.
 
 **Scope:** outputs are conditional theta/CoM-x trajectories. They retain the
 first 0.40 s of the real source and forecast the remainder. They are not full
-32-joint skeletons, and A14 yaw is not generated in this planar experiment.
-The established A14 yaw generator remains a separate experiment.
+32-joint skeletons. A14 generation must use its separate rotation model and
+matched subject splits before its samples can be combined for detector training.
 
 ## Inputs and trial decisions
 
-- Use the existing sibling physics experiment folders with their committed
-  `outputs/real_data_full/{planar,rotation}` prepared arrays and manifests.
-  The existing `S*_PINN_audit` folders must contain the A14 raw skeletons
-  for future-free planar reprojection.
+- Use the existing A10–A13 physics experiment's committed
+  `outputs/real_data_full/planar` prepared arrays and manifest.
 - Put `ADLSamples/` at repository root. `prepare.py` also accepts `--adl-zip`
   to read the supplied archive without extracting it.
 - Use the root `human_subjects_demographics.csv`.
@@ -29,12 +28,10 @@ The established A14 yaw generator remains a separate experiment.
 - The initial five frames establish ADL anatomical forward and lateral axes
   using the source skeleton and the camera vertical. This differs from fall
   preparation's initial standing frame; the definition and its cross-activity
-  effect require explicit evaluation. A14 is reprojected onto the initial
-  anatomical forward axis: its old prepared axis used future onset-to-contact
-  displacement. No future trajectory defines the new A14 axis.
+  effect require explicit evaluation. No future trajectory defines the ADL axis.
 
 Expected prepared counts: A08 walking 64, A09 sit/stand 66, A08 older TUG 23,
-A10 58, A11 64, A12 68, A13 67, A14 49; **459 total**.
+A10 58, A11 64, A12 68, A13 67; **410 total**.
 No gate approval is implied by successful preparation.
 
 ## Training and generation
@@ -44,19 +41,26 @@ NumPy and SciPy. From this folder:
 
 ```bash
 python prepare.py
-python train.py --fold 1 --mode physics --device cuda
-python train.py --fold 1 --mode data_only --device cuda
-python evaluate.py --fold 1 --device cuda
-python evaluate.py --fold 1 --mode data_only --device cuda
-python generate.py --fold 1 --device cuda
+for weight in 0 0.0001 0.001 0.01; do
+  python train.py --fold 1 --seed-index 1 --physics-weight "$weight" --device cuda
+done
+python select.py --fold 1 --seed-index 1
+python evaluate.py --fold 1 --seed-index 1 --device cuda
+python evaluate.py --fold 1 --seed-index 1 --mode data_only --device cuda
+python generate.py --fold 1 --seed-index 1 --device cuda
 ```
 
-Repeat the train and generate commands for folds 2–5. The data-only arm is a
-scientific control; generation currently uses the physics arm. `--epochs 1`
+Start with seed index 1 as a pilot. After reviewing its validation scores,
+repeat the matched four-arm comparison for folds 1–5 and seed indices 1–5.
+The data-only arm is the lambda=0 control. For each fold and seed, the
+nonzero physics weight is selected using validation subjects only; there
+is no previously chosen universal best weight. All four arms in a fold and
+seed start from the same random initialization and use the same sampling
+seed. No random initialization is cherry-picked. `--epochs 1`
 allows a diagnostic smoke run, marked incomplete in `selection.json`. It
 cannot be used as a finished generator unless `generate.py` receives
 `--allow-diagnostic-checkpoint`, which leaves the output marked incomplete.
-The default training schedule in `config.json` is a first 150-epoch pilot,
+The default training schedule in `config.json` is an initial 150-epoch budget,
 with validation-only early stopping; it has not been tuned on test subjects.
 
 Subjects are split before training or generation. The original five young
@@ -76,16 +80,37 @@ initial foot midpoint; its appropriateness for seated phases and walking
 must be checked against real trajectories.
 
 `prepared/manifest.json` records source lineage, exclusions and counts.
-`runs/fold_*/physics/` contains checkpoint, validation history, split and
-data hash; `runs/fold_*/data_only/` is the matched control. Evaluation
+`runs/fold_*/seed_*/lambda_*/` contains checkpoints, validation history,
+split and data hash; `selected_physics.json` records the validation choice.
+The lambda=0 arm is the matched control. Evaluation
 saves real held-out trial metrics separately by activity. Each
-`generated/fold_*/candidate_manifest.json` marks every output as **ungated**.
+`generated/fold_*/seed_*/candidate_manifest.json` marks every output as **ungated**.
 Generation applies the established C1 decaying boundary correction. Do not
 feed these candidates to the detector before independent quality checks.
 
+## Share the results for review
+
+After running any completed fold/seed arm, run:
+
+```bash
+python package.py
+```
+
+This creates `Mixed_ADL_Fall_DeepONet_Results.zip` beside the scripts. Upload
+that ZIP for findings. It includes all available run files (including model
+checkpoints, histories, selected weights and held-out metrics), generated
+candidate trajectories and manifests, any future `quality/` outputs, source
+scripts, the representative plot, and the prepared source manifest. The
+archive records completed versus diagnostic runs and how many fold/seed
+selections, evaluations, and generation manifests are present. You can share
+a one-seed pilot before completing all five seeds; its manifest will show the
+partial coverage. It excludes the original ADL skeleton CSVs and prepared
+input arrays, which already live in your repository. For a different output
+location, pass `--output /path/to/results.zip`.
+
 ## Next: fall and non-fall quality GATE
 
-Fit thresholds on real **training subjects only**, separately for all eight
+Fit thresholds on real **training subjects only**, separately for all seven
 labels. Verify finite time series, boundary continuity, duration, trajectory
 shape, velocity/acceleration, direction and turnaround or chair-transition
 completion as appropriate. Check both angular and horizontal CartPole

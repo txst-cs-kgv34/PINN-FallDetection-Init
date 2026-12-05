@@ -1,4 +1,4 @@
-"""Use the existing planar operator and residual with eight activity conditions."""
+"""Use the existing planar operator and residual with seven activity conditions."""
 
 import json
 import sys
@@ -9,7 +9,6 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent / "Fifteen_Subject_DeepONet_A10_A13_Activity_Specific_Physics_V2_5_Seeds"
-ROTATION = HERE.parent / "Fifteen_Subject_DeepONet_A10_A13_Unified_A14_Rotation_Physics_5_Seeds"
 sys.path.insert(0, str(BASE))
 import operator_core as core  # noqa: E402
 
@@ -22,7 +21,7 @@ def config():
     # Walking can travel metres relative to the fixed initial foot pivot.
     base["model"]["x_scale_m"] = 1.0
     base["training"]["use_physics"] = True
-    base["training"]["cartpole_physics_weight"] = settings["training"]["physics_weight"]
+    base["training"]["cartpole_physics_weight"] = 0.0
     return settings, base
 
 

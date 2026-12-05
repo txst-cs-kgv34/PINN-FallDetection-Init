@@ -14,7 +14,7 @@ EXAMPLES = [
     ("S43A09T01", "A09 sit/stand"),
     ("S17A08T01", "A08 older TUG"),
     ("S43A11T02", "A11 front fall"),
-    ("S43A14T02", "A14 rotate fall"),
+    ("S43A13T02", "A13 right fall"),
 ]
 
 

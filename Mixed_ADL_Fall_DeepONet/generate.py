@@ -29,13 +29,16 @@ def stitch(observed, forecast, boundary, tau, dt):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--fold", type=int, choices=range(1, 6), required=True)
+    parser.add_argument("--seed-index", type=int, choices=range(1, 6), required=True)
     parser.add_argument("--device", default="auto")
     parser.add_argument("--allow-diagnostic-checkpoint", action="store_true")
     args = parser.parse_args()
     import torch
 
     settings, cfg = config()
-    source = HERE / "runs" / f"fold_{args.fold:02d}" / "physics"
+    selection_file = HERE / "runs" / f"fold_{args.fold:02d}" / f"seed_{args.seed_index:02d}" / "selected_physics.json"
+    chosen = json.loads(selection_file.read_text())["selected"]
+    source = HERE / "runs" / f"fold_{args.fold:02d}" / f"seed_{args.seed_index:02d}" / f"lambda_{chosen['weight']:g}"
     selection = json.loads((source / "selection.json").read_text())
     if not selection["training_complete"] and not args.allow_diagnostic_checkpoint:
         raise ValueError("A diagnostic checkpoint cannot be used as a finished generator")
@@ -45,6 +48,7 @@ def main():
     groups = split(settings, cfg, args.fold)
     if selection["training_subjects"] != groups["train"]:
         raise ValueError("Checkpoint subject scope differs from current split")
+    cfg["training"]["cartpole_physics_weight"] = chosen["weight"]
     device = core.choose_torch_device(args.device)
     net = model(cfg).to(device)
     try:
@@ -53,7 +57,7 @@ def main():
         state = torch.load(source / "best_model_state.pt", map_location=device)
     net.load_state_dict(state)
     net.eval()
-    out = HERE / "generated" / f"fold_{args.fold:02d}"
+    out = HERE / "generated" / f"fold_{args.fold:02d}" / f"seed_{args.seed_index:02d}"
     out.mkdir(parents=True, exist_ok=True)
     rows = []
     for record in records(settings):
@@ -78,7 +82,8 @@ def main():
                      "source_scope": "train", "observed_context_s": 0.4,
                      "generated_file": record.trial + ".npz", "quality_status": "ungated"})
     (out / "candidate_manifest.json").write_text(json.dumps({
-        "fold": args.fold, "source_checkpoint": str(source / "best_model_state.pt"),
+        "fold": args.fold, "seed_index": args.seed_index, "selected_physics_weight": chosen["weight"],
+        "source_checkpoint": str(source / "best_model_state.pt"),
         "checkpoint_complete": selection["training_complete"],
         "generated_channels": ["theta_rad", "x_m"], "candidates": rows,
     }, indent=2) + "\n")

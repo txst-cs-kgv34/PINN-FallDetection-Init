@@ -13,13 +13,17 @@ from mixed_core import HERE, config, core, model, records, split
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--fold", type=int, choices=range(1, 6), required=True)
+    parser.add_argument("--seed-index", type=int, choices=range(1, 6), required=True)
     parser.add_argument("--mode", choices=["physics", "data_only"], default="physics")
     parser.add_argument("--device", default="auto")
     args = parser.parse_args()
     import torch
 
     settings, cfg = config()
-    run = HERE / "runs" / f"fold_{args.fold:02d}" / args.mode
+    selection_root = HERE / "runs" / f"fold_{args.fold:02d}" / f"seed_{args.seed_index:02d}"
+    chosen = json.loads((selection_root / "selected_physics.json").read_text())
+    arm = chosen["selected"] if args.mode == "physics" else chosen["no_physics"]
+    run = selection_root / f"lambda_{arm['weight']:g}"
     selection = json.loads((run / "selection.json").read_text())
     if not selection["training_complete"]:
         raise ValueError("Diagnostic checkpoints are not eligible for held-out evaluation")

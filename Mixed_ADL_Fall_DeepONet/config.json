@@ -1,8 +1,8 @@
 {
-  "name": "mixed_adl_fall_planar_deeponet_v1",
-  "activity_labels": ["A08_WALK", "A09_SITSTAND", "A08_TUG", "A10", "A11", "A12", "A13", "A14"],
+  "name": "mixed_adl_a10_a13_planar_deeponet_v2",
+  "activity_labels": ["A08_WALK", "A09_SITSTAND", "A08_TUG", "A10", "A11", "A12", "A13"],
   "excluded_trials": ["S23A08T01", "S23A08T02", "S23A08T03", "S45A09T01", "S49A09T01", "S49A09T04"],
   "data": {"source_rate_hz": 30, "target_rate_hz": 100, "horizon_s": 15.0},
-  "training": {"batch_size": 8, "epochs": 150, "patience": 30, "learning_rate": 0.0005, "physics_weight": 0.001, "seed": 20261204},
+  "training": {"batch_size": 8, "epochs": 150, "patience": 30, "learning_rate": 0.0005, "physics_weights": [0.0, 0.0001, 0.001, 0.01], "seeds": [20261101, 20261102, 20261103, 20261104, 20261105]},
   "generation": {"bridge_tau_s": 0.15, "source": "training_subjects_only"}
 }
