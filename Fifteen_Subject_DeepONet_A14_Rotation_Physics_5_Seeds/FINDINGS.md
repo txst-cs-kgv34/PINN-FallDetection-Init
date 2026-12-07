@@ -30,6 +30,30 @@ Across these ten model summaries, the **unweighted means** are normalized MSE **
 
 The validation ranking did not consistently predict held-out ranking: within fold 2, selected seed 1 has a lower validation MSE than seed 5, yet much higher held-out yaw RMSE (**238.38° versus 186.09°**), θ RMSE (**53.78° versus 32.66°**), and x RMSE (**80.68 versus 46.13 cm**). This is a finding about generalization, not grounds to reselect on test subjects. Fold 3 seeds reached their best validation scores at epochs 4 and 6; inspect their learning histories when assessing fit.
 
+## Physics versus no physics: what can be compared
+
+The **corrected A14 run** contains only physics-trained models. Its held-out summary cannot establish improvement over a no-physics model with the same `observed_only_gradient_v2` features and `mixed_young_aligned_v1` partitions. The following table makes the missing comparison explicit. The corrected physics column is an **unweighted mean across the ten selected fold/seed activity summaries**. Here normalized RMSE is computed as the square root of each model summary's normalized MSE, then averaged over those ten models; it is not the square root of the overall mean MSE.
+
+| Corrected A14 held-out metric | Physics: top two per fold | Matched no physics | Measured improvement |
+| :-- | --: | :-- | :-- |
+| Normalized RMSE | 2.774 | Not run | Not estimable |
+| θ RMSE (°) | 26.87 | Not run | Not estimable |
+| CoM-x RMSE (cm) | 39.51 | Not run | Not estimable |
+| Unwrapped yaw RMSE (°) | 129.76 | Not run | Not estimable |
+
+### Historical, earlier-protocol A14 comparison
+
+The earlier `Fifteen_Subject_DeepONet_A10_A13_Unified_A14_Rotation_Physics_5_Seeds.zip` (SHA-256 `9a70e2b27014d8bc59b774257277358577a2f41fa2c6913f7452b55316f99ce6`) **did** compare 25 rotation physics runs with 25 no-physics runs. Its `comparison/subject_seed_averaged_metrics.csv` pairs 13 eligible held-out A14 subjects after averaging five seeds within each subject. The table reports the mean of those 13 subject-level values; positive reduction means lower error with physics. For normalized RMSE only, I took the square root of each subject's five-seed-averaged normalized MSE before averaging across subjects, so the 4.2% reduction is descriptive and is **not** the published normalized MSE percent change (10.1%). The θ, CoM-x, and yaw rows reproduce the earlier subject-level means.
+
+| Earlier-protocol A14 held-out metric | No physics | Physics | Error reduction with physics |
+| :-- | --: | --: | --: |
+| Normalized RMSE (derived as above) | 2.865 | 2.745 | 4.2% |
+| θ RMSE (°) | 30.78 | 29.86 | 3.0% |
+| CoM-x RMSE (cm) | 45.81 | 43.86 | 4.3% |
+| Unwrapped yaw RMSE (°) | 127.77 | 120.23 | 5.9% |
+
+These historical gains were small and not uniform across subjects. The earlier subject-level analysis reported no trajectory-error difference significant after its Holm correction; the normalized MSE, θ RMSE, x RMSE, and yaw RMSE adjusted p-values were each 1.000. The old comparison used different validation partitions and the inherited one-frame context lookahead, and averaged **all five** seeds per subject rather than selecting two validation seeds per fold. Therefore **none of these percentages applies to the corrected A14 run**. To estimate its physics contribution, train a matched no-physics arm on the same prepared trials, folds, five seeds, context features, training budget, and held-out subjects; calculate the paired subject-level metrics without choosing models on test error.
+
 ## Generated candidate audit
 
 Generation produced exactly **ten** fold/seed directories in `generated_top2/` and **340** A14 candidate files: per fold, 64, 58, 64, 78, and 76 across two seeds. Each uses its own fold's ten A14 training subjects and retains the source trial's first 41 samples (0–0.40 s) exactly in θ, x, and yaw. The 340 files reuse the same **49 distinct real source trials** in different training folds and seeds. Treat those copies as correlated, with source subject and fold recorded; 340 is not the number of independent real motions. Durations run from 1.30 to 6.17 s (median 2.47 s).
