@@ -10,7 +10,7 @@ from operator_core import CONTEXT_PROTOCOL, SPLIT_PROTOCOL, ROOT, load_config
 def main():
     config = load_config(ROOT / "experiment.json")
     destination = ROOT / config["result_archive"]
-    source_files = ("README.md", "SOURCE_PROVENANCE.json", "MIXED_SPLITS.json",
+    source_files = ("README.md", "FINDINGS.md", "SOURCE_PROVENANCE.json", "MIXED_SPLITS.json",
                     "experiment.json", "source_experiment.json", "requirements.txt",
                     "operator_core.py", "prepare_data.py", "train_fold.py", "aggregate_results.py",
                     "validate_setup.py", "validate_prepared_data.py", "select.py", "generate.py",
