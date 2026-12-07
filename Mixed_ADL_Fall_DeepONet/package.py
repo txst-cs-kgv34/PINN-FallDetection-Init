@@ -11,7 +11,7 @@ from mixed_core import CONTEXT_PROTOCOL, HERE
 
 
 SOURCE_FILES = (
-    "README.md", "config.json", "prepare.py", "mixed_core.py", "train.py",
+    "README.md", "FINDINGS.md", "config.json", "prepare.py", "mixed_core.py", "train.py",
     "select.py", "select_seeds.py", "evaluate.py", "generate.py", "plot_examples.py", "package.py",
     "operator_core_mixed.py", "run_remaining.sh", "test_context_boundary.py",
 )
