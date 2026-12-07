@@ -1,0 +1,79 @@
+{
+  "base_optimization_seed": 20261105,
+  "checkpoint_selected_only_on_validation_subject": true,
+  "context_protocol": "observed_only_gradient_v2",
+  "display_name": "A14 Rotation Physics DeepONet: past-only, mixed-aligned folds",
+  "effective_fold_seed": 20261107,
+  "experiment": "fifteen_subject_a14_rotation_physics_past_only_aligned_v2",
+  "fold": 2,
+  "model_group": "rotation",
+  "physics_loss_enabled": true,
+  "seed_index": 5,
+  "split_protocol": "mixed_young_aligned_v1",
+  "test_activity_mean_metrics": {
+    "A14": {
+      "angular_residual_rmse": 12.65240007180434,
+      "horizontal_residual_rmse": 16.97037449708352,
+      "normalized_mse": 10.663736377771084,
+      "theta_mae_deg": 25.7520809173584,
+      "theta_rmse_deg": 32.65937387026273,
+      "theta_w1_deg": 23.597521818922303,
+      "x_mae_cm": 36.42987933525672,
+      "x_rmse_cm": 46.12539790226863,
+      "x_w1_cm": 32.96997413362973,
+      "yaw_mae_deg": 152.13633639995868,
+      "yaw_residual_rmse": 10.593592625397902,
+      "yaw_rmse_deg": 186.0920072702261,
+      "yaw_w1_deg": 148.21664791775837
+    }
+  },
+  "test_forecast_sample_count": 4069,
+  "test_subject_mean_metrics": {
+    "S43": {
+      "angular_residual_rmse": 19.612192916870118,
+      "horizontal_residual_rmse": 41.82773485183716,
+      "normalized_mse": 9.697427088022232,
+      "theta_mae_deg": 32.01708717346192,
+      "theta_rmse_deg": 38.46218414306641,
+      "theta_w1_deg": 26.71651473301325,
+      "x_mae_cm": 45.7829776763916,
+      "x_rmse_cm": 54.835870361328126,
+      "x_w1_cm": 37.47890176168404,
+      "yaw_mae_deg": 92.34639053344726,
+      "yaw_residual_rmse": 20.65742607116699,
+      "yaw_rmse_deg": 124.2410987854004,
+      "yaw_w1_deg": 83.62399563290415
+    },
+    "S48": {
+      "angular_residual_rmse": 4.864103138446808,
+      "horizontal_residual_rmse": 1.2923018485307693,
+      "normalized_mse": 14.946679770946503,
+      "theta_mae_deg": 23.31217122077942,
+      "theta_rmse_deg": 32.9036808013916,
+      "theta_w1_deg": 23.136593038504756,
+      "x_mae_cm": 34.03847360610962,
+      "x_rmse_cm": 47.49329948425293,
+      "x_w1_cm": 33.76370675399282,
+      "yaw_mae_deg": 232.35809707641602,
+      "yaw_residual_rmse": 3.7375680208206177,
+      "yaw_rmse_deg": 271.57651138305664,
+      "yaw_w1_deg": 232.35035567658326
+    },
+    "S55": {
+      "angular_residual_rmse": 11.74095594882965,
+      "horizontal_residual_rmse": 1.5767467021942139,
+      "normalized_mse": 7.588679596781731,
+      "theta_mae_deg": 20.360732793807983,
+      "theta_rmse_deg": 25.161554098129272,
+      "theta_w1_deg": 20.159709456726173,
+      "x_mae_cm": 27.12991213798523,
+      "x_rmse_cm": 33.86940574645996,
+      "x_w1_cm": 26.54008197819875,
+      "yaw_mae_deg": 146.65200805664062,
+      "yaw_residual_rmse": 4.8698254227638245,
+      "yaw_rmse_deg": 177.92113876342773,
+      "yaw_w1_deg": 144.82375551500124
+    }
+  },
+  "test_trial_count": 13
+}

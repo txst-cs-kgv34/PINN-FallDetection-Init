@@ -1,0 +1,64 @@
+{
+  "base_optimization_seed": 20261101,
+  "checkpoint_selected_only_on_validation_subject": true,
+  "context_protocol": "observed_only_gradient_v2",
+  "display_name": "A14 Rotation Physics DeepONet: past-only, mixed-aligned folds",
+  "effective_fold_seed": 20261106,
+  "experiment": "fifteen_subject_a14_rotation_physics_past_only_aligned_v2",
+  "fold": 5,
+  "model_group": "rotation",
+  "physics_loss_enabled": true,
+  "seed_index": 1,
+  "split_protocol": "mixed_young_aligned_v1",
+  "test_activity_mean_metrics": {
+    "A14": {
+      "angular_residual_rmse": 10.706074905395507,
+      "horizontal_residual_rmse": 4.455577981472016,
+      "normalized_mse": 4.848199040442705,
+      "theta_mae_deg": 19.10290641784668,
+      "theta_rmse_deg": 23.489965438842773,
+      "theta_w1_deg": 19.026729633352886,
+      "x_mae_cm": 25.393333148956298,
+      "x_rmse_cm": 31.0080810546875,
+      "x_w1_cm": 25.23366559600087,
+      "yaw_mae_deg": 103.90113430023193,
+      "yaw_residual_rmse": 4.6728253841400145,
+      "yaw_rmse_deg": 116.70395431518554,
+      "yaw_w1_deg": 102.52319611308147
+    }
+  },
+  "test_forecast_sample_count": 1907,
+  "test_subject_mean_metrics": {
+    "S62": {
+      "angular_residual_rmse": 11.681055068969727,
+      "horizontal_residual_rmse": 4.8134630680084225,
+      "normalized_mse": 3.756949558854103,
+      "theta_mae_deg": 19.276040077209473,
+      "theta_rmse_deg": 23.791400909423828,
+      "theta_w1_deg": 19.140882205226596,
+      "x_mae_cm": 25.947108840942384,
+      "x_rmse_cm": 32.02464256286621,
+      "x_w1_cm": 25.6435814035333,
+      "yaw_mae_deg": 77.07280654907227,
+      "yaw_residual_rmse": 4.411475276947021,
+      "yaw_rmse_deg": 84.96414337158203,
+      "yaw_w1_deg": 76.9997301436478
+    },
+    "S63": {
+      "angular_residual_rmse": 9.73109474182129,
+      "horizontal_residual_rmse": 4.097692894935608,
+      "normalized_mse": 5.939448522031308,
+      "theta_mae_deg": 18.929772758483885,
+      "theta_rmse_deg": 23.18852996826172,
+      "theta_w1_deg": 18.912577061479173,
+      "x_mae_cm": 24.839557456970216,
+      "x_rmse_cm": 29.99151954650879,
+      "x_w1_cm": 24.823749788468426,
+      "yaw_mae_deg": 130.7294620513916,
+      "yaw_residual_rmse": 4.934175491333008,
+      "yaw_rmse_deg": 148.44376525878906,
+      "yaw_w1_deg": 128.04666208251513
+    }
+  },
+  "test_trial_count": 10
+}

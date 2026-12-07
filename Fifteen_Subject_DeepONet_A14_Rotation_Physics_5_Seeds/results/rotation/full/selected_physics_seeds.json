@@ -1,0 +1,333 @@
+{
+  "criterion": "lowest A14 validation forecast MSE per fold",
+  "context_protocol": "observed_only_gradient_v2",
+  "split_protocol": "mixed_young_aligned_v1",
+  "selection_scope": "physics-only; held-out test metrics unused",
+  "folds": [
+    {
+      "fold": 1,
+      "validation_subjects": [
+        "S44",
+        "S62"
+      ],
+      "test_subjects": [
+        "S57",
+        "S46",
+        "S30"
+      ],
+      "selected": [
+        {
+          "seed_index": 1,
+          "seed": 20261101,
+          "score": 3.086692523956299,
+          "checkpoint_sha256": "ac054ca0808ff178b9497e4a8bf8344db40fbde7fbd4e4438f92d248f349a64b",
+          "checkpoint": "results/rotation/full/seed_01_20261101/fold_01/best_model_state.pt"
+        },
+        {
+          "seed_index": 3,
+          "seed": 20261103,
+          "score": 3.324484443664551,
+          "checkpoint_sha256": "eab595b06ced4570415ec3517fcd53daaa5239ffde8413a74e5fe5d378286acb",
+          "checkpoint": "results/rotation/full/seed_03_20261103/fold_01/best_model_state.pt"
+        }
+      ],
+      "candidate_scores": [
+        {
+          "seed_index": 1,
+          "seed": 20261101,
+          "score": 3.086692523956299,
+          "checkpoint_sha256": "ac054ca0808ff178b9497e4a8bf8344db40fbde7fbd4e4438f92d248f349a64b",
+          "checkpoint": "results/rotation/full/seed_01_20261101/fold_01/best_model_state.pt"
+        },
+        {
+          "seed_index": 2,
+          "seed": 20261102,
+          "score": 3.8093913078308104,
+          "checkpoint_sha256": "d6ccd4d87ecc1b52b62b67e788f12de18fcc0b8b20696a5d42b667b8e15fe89b",
+          "checkpoint": "results/rotation/full/seed_02_20261102/fold_01/best_model_state.pt"
+        },
+        {
+          "seed_index": 3,
+          "seed": 20261103,
+          "score": 3.324484443664551,
+          "checkpoint_sha256": "eab595b06ced4570415ec3517fcd53daaa5239ffde8413a74e5fe5d378286acb",
+          "checkpoint": "results/rotation/full/seed_03_20261103/fold_01/best_model_state.pt"
+        },
+        {
+          "seed_index": 4,
+          "seed": 20261104,
+          "score": 3.350834059715271,
+          "checkpoint_sha256": "5649cd994078aa4d3978e6fa7749620df6e15e123c3775e76814c5875e54a426",
+          "checkpoint": "results/rotation/full/seed_04_20261104/fold_01/best_model_state.pt"
+        },
+        {
+          "seed_index": 5,
+          "seed": 20261105,
+          "score": 3.6048259973526,
+          "checkpoint_sha256": "8fa5671757622e1846f7ccba470e75f1991851545a8c07b96741edc5c8ca9cf9",
+          "checkpoint": "results/rotation/full/seed_05_20261105/fold_01/best_model_state.pt"
+        }
+      ]
+    },
+    {
+      "fold": 2,
+      "validation_subjects": [
+        "S57",
+        "S46"
+      ],
+      "test_subjects": [
+        "S55",
+        "S48",
+        "S43"
+      ],
+      "selected": [
+        {
+          "seed_index": 1,
+          "seed": 20261101,
+          "score": 3.9585082701274326,
+          "checkpoint_sha256": "139599f736183f0466c3487d31d7f23de4c4f1de85311dfcc203ad35e99afee1",
+          "checkpoint": "results/rotation/full/seed_01_20261101/fold_02/best_model_state.pt"
+        },
+        {
+          "seed_index": 5,
+          "seed": 20261105,
+          "score": 4.1875134365899225,
+          "checkpoint_sha256": "12659e4ea4328785fbfe387d67c5c0ecf308b634da9d79b1ab554a58f29ea1b1",
+          "checkpoint": "results/rotation/full/seed_05_20261105/fold_02/best_model_state.pt"
+        }
+      ],
+      "candidate_scores": [
+        {
+          "seed_index": 1,
+          "seed": 20261101,
+          "score": 3.9585082701274326,
+          "checkpoint_sha256": "139599f736183f0466c3487d31d7f23de4c4f1de85311dfcc203ad35e99afee1",
+          "checkpoint": "results/rotation/full/seed_01_20261101/fold_02/best_model_state.pt"
+        },
+        {
+          "seed_index": 2,
+          "seed": 20261102,
+          "score": 5.444371802466256,
+          "checkpoint_sha256": "77c2ffaa7bef07e8aeef46b20d1a8b31ebdf5408c54814707b83e6bbf28749ee",
+          "checkpoint": "results/rotation/full/seed_02_20261102/fold_02/best_model_state.pt"
+        },
+        {
+          "seed_index": 3,
+          "seed": 20261103,
+          "score": 4.564342703138079,
+          "checkpoint_sha256": "f9deca24008d2062727d2176078c18dd1761e09971271b8c74a78d320d686049",
+          "checkpoint": "results/rotation/full/seed_03_20261103/fold_02/best_model_state.pt"
+        },
+        {
+          "seed_index": 4,
+          "seed": 20261104,
+          "score": 4.215987733432224,
+          "checkpoint_sha256": "1f4fe0a48add0ca69f94cd3b0458d9cf8263f6f5a02d5f34ff041fcb9c2373a3",
+          "checkpoint": "results/rotation/full/seed_04_20261104/fold_02/best_model_state.pt"
+        },
+        {
+          "seed_index": 5,
+          "seed": 20261105,
+          "score": 4.1875134365899225,
+          "checkpoint_sha256": "12659e4ea4328785fbfe387d67c5c0ecf308b634da9d79b1ab554a58f29ea1b1",
+          "checkpoint": "results/rotation/full/seed_05_20261105/fold_02/best_model_state.pt"
+        }
+      ]
+    },
+    {
+      "fold": 3,
+      "validation_subjects": [
+        "S55",
+        "S48"
+      ],
+      "test_subjects": [
+        "S45",
+        "S59",
+        "S56"
+      ],
+      "selected": [
+        {
+          "seed_index": 5,
+          "seed": 20261105,
+          "score": 7.739753574132919,
+          "checkpoint_sha256": "518c21caf0134fcd78cdcdbe618beb1f17dff8e7cc7fe11f734b7c1b995406cb",
+          "checkpoint": "results/rotation/full/seed_05_20261105/fold_03/best_model_state.pt"
+        },
+        {
+          "seed_index": 3,
+          "seed": 20261103,
+          "score": 7.78426519036293,
+          "checkpoint_sha256": "5e7ef9c97f10fbebaa14148a64c2268cd72405348291cca9237ea77dd67bb3f1",
+          "checkpoint": "results/rotation/full/seed_03_20261103/fold_03/best_model_state.pt"
+        }
+      ],
+      "candidate_scores": [
+        {
+          "seed_index": 1,
+          "seed": 20261101,
+          "score": 8.11582961678505,
+          "checkpoint_sha256": "4ee8f4c81fb0003afe72ccff1c685273bfa646b16db2a0c275d498766677462e",
+          "checkpoint": "results/rotation/full/seed_01_20261101/fold_03/best_model_state.pt"
+        },
+        {
+          "seed_index": 2,
+          "seed": 20261102,
+          "score": 8.096526473760605,
+          "checkpoint_sha256": "595eef11a9f09bd8d6c4ed3165c8dd55d35f691338c977587db26746146fb614",
+          "checkpoint": "results/rotation/full/seed_02_20261102/fold_03/best_model_state.pt"
+        },
+        {
+          "seed_index": 3,
+          "seed": 20261103,
+          "score": 7.78426519036293,
+          "checkpoint_sha256": "5e7ef9c97f10fbebaa14148a64c2268cd72405348291cca9237ea77dd67bb3f1",
+          "checkpoint": "results/rotation/full/seed_03_20261103/fold_03/best_model_state.pt"
+        },
+        {
+          "seed_index": 4,
+          "seed": 20261104,
+          "score": 7.836057513952255,
+          "checkpoint_sha256": "2f973793bfc1c1a9e9397183f1f7083abe17db972823258b81a80f644dd260e5",
+          "checkpoint": "results/rotation/full/seed_04_20261104/fold_03/best_model_state.pt"
+        },
+        {
+          "seed_index": 5,
+          "seed": 20261105,
+          "score": 7.739753574132919,
+          "checkpoint_sha256": "518c21caf0134fcd78cdcdbe618beb1f17dff8e7cc7fe11f734b7c1b995406cb",
+          "checkpoint": "results/rotation/full/seed_05_20261105/fold_03/best_model_state.pt"
+        }
+      ]
+    },
+    {
+      "fold": 4,
+      "validation_subjects": [
+        "S45",
+        "S59"
+      ],
+      "test_subjects": [
+        "S34",
+        "S32",
+        "S49"
+      ],
+      "selected": [
+        {
+          "seed_index": 4,
+          "seed": 20261104,
+          "score": 4.221463167667389,
+          "checkpoint_sha256": "f97071da7fdd47e78785c4d0a99b82963af4d5dba23a1c63b5c0ca97da9d11f3",
+          "checkpoint": "results/rotation/full/seed_04_20261104/fold_04/best_model_state.pt"
+        },
+        {
+          "seed_index": 3,
+          "seed": 20261103,
+          "score": 4.4336384534835815,
+          "checkpoint_sha256": "5b0de58c1f97796b4e449a5a9147f6f482ec8ff66d74d08d79dbcf1b946af7ca",
+          "checkpoint": "results/rotation/full/seed_03_20261103/fold_04/best_model_state.pt"
+        }
+      ],
+      "candidate_scores": [
+        {
+          "seed_index": 1,
+          "seed": 20261101,
+          "score": 4.758545589447022,
+          "checkpoint_sha256": "f0634640f904056b28510743b8bcf8afed10b7c766bb300e04b9b82cf612779d",
+          "checkpoint": "results/rotation/full/seed_01_20261101/fold_04/best_model_state.pt"
+        },
+        {
+          "seed_index": 2,
+          "seed": 20261102,
+          "score": 4.716130495071411,
+          "checkpoint_sha256": "f01f092b367b9451671094f8bdaeb73e2be2cef6aa849d592cfbf4c3b3ef0335",
+          "checkpoint": "results/rotation/full/seed_02_20261102/fold_04/best_model_state.pt"
+        },
+        {
+          "seed_index": 3,
+          "seed": 20261103,
+          "score": 4.4336384534835815,
+          "checkpoint_sha256": "5b0de58c1f97796b4e449a5a9147f6f482ec8ff66d74d08d79dbcf1b946af7ca",
+          "checkpoint": "results/rotation/full/seed_03_20261103/fold_04/best_model_state.pt"
+        },
+        {
+          "seed_index": 4,
+          "seed": 20261104,
+          "score": 4.221463167667389,
+          "checkpoint_sha256": "f97071da7fdd47e78785c4d0a99b82963af4d5dba23a1c63b5c0ca97da9d11f3",
+          "checkpoint": "results/rotation/full/seed_04_20261104/fold_04/best_model_state.pt"
+        },
+        {
+          "seed_index": 5,
+          "seed": 20261105,
+          "score": 4.664235353469849,
+          "checkpoint_sha256": "f917ce495241fb9e9498e0aa0d3b79d401ebde673f1ad1f887f3413631b60169",
+          "checkpoint": "results/rotation/full/seed_05_20261105/fold_04/best_model_state.pt"
+        }
+      ]
+    },
+    {
+      "fold": 5,
+      "validation_subjects": [
+        "S34",
+        "S32"
+      ],
+      "test_subjects": [
+        "S44",
+        "S62",
+        "S63"
+      ],
+      "selected": [
+        {
+          "seed_index": 2,
+          "seed": 20261102,
+          "score": 0.8364377021789551,
+          "checkpoint_sha256": "202fcd92f6836b32bfc1e0a799b2a79b567cd88ab186b0045727c9598c96c8fd",
+          "checkpoint": "results/rotation/full/seed_02_20261102/fold_05/best_model_state.pt"
+        },
+        {
+          "seed_index": 1,
+          "seed": 20261101,
+          "score": 0.8374819159507751,
+          "checkpoint_sha256": "182ae963506d85327c0f402756b6afe3e688683572f5b5b8d9c7a37ffb1a795a",
+          "checkpoint": "results/rotation/full/seed_01_20261101/fold_05/best_model_state.pt"
+        }
+      ],
+      "candidate_scores": [
+        {
+          "seed_index": 1,
+          "seed": 20261101,
+          "score": 0.8374819159507751,
+          "checkpoint_sha256": "182ae963506d85327c0f402756b6afe3e688683572f5b5b8d9c7a37ffb1a795a",
+          "checkpoint": "results/rotation/full/seed_01_20261101/fold_05/best_model_state.pt"
+        },
+        {
+          "seed_index": 2,
+          "seed": 20261102,
+          "score": 0.8364377021789551,
+          "checkpoint_sha256": "202fcd92f6836b32bfc1e0a799b2a79b567cd88ab186b0045727c9598c96c8fd",
+          "checkpoint": "results/rotation/full/seed_02_20261102/fold_05/best_model_state.pt"
+        },
+        {
+          "seed_index": 3,
+          "seed": 20261103,
+          "score": 1.0847885608673096,
+          "checkpoint_sha256": "b581b834b6ab0d4952d77b3626b30a48f6644620d75344e1bdfde3e78edfebe6",
+          "checkpoint": "results/rotation/full/seed_03_20261103/fold_05/best_model_state.pt"
+        },
+        {
+          "seed_index": 4,
+          "seed": 20261104,
+          "score": 0.9156808257102966,
+          "checkpoint_sha256": "576e71aaa177c9fcca9f7be0f47547e0ab4729cae1a04d9df48ae9c0153bc4a2",
+          "checkpoint": "results/rotation/full/seed_04_20261104/fold_05/best_model_state.pt"
+        },
+        {
+          "seed_index": 5,
+          "seed": 20261105,
+          "score": 1.217466115951538,
+          "checkpoint_sha256": "602f44bdc51b2c195a68e73f5a1c3daff5f0e7a1ad5b3ff66ecca52110e84366",
+          "checkpoint": "results/rotation/full/seed_05_20261105/fold_05/best_model_state.pt"
+        }
+      ]
+    }
+  ]
+}
