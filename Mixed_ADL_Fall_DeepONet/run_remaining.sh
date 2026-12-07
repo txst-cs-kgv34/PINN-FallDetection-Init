@@ -5,7 +5,8 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
 usage() {
-  echo "Usage: bash run_remaining.sh {train|evaluate|generate} [seed-index ...]" >&2
+  echo "Usage: bash run_remaining.sh {train|evaluate} [seed-index ...]" >&2
+  echo "       bash run_remaining.sh generate [fold ...]" >&2
   echo "       bash run_remaining.sh package" >&2
   exit 2
 }
@@ -58,7 +59,8 @@ try:
         record = json.load(stream)
     with open(sys.argv[2], "rb") as stream:
         digest = hashlib.sha256(stream.read()).hexdigest()
-    sys.exit(0 if record["training_complete"] and record["source_manifest_sha256"] == digest else 1)
+    sys.exit(0 if record["training_complete"] and record["source_manifest_sha256"] == digest
+             and record.get("context_protocol") == "observed_only_gradient_v2" else 1)
 except (OSError, ValueError, KeyError):
     sys.exit(1)
 PY
@@ -69,6 +71,7 @@ complete_generation() {
   [[ -s "$out_dir/candidate_manifest.json" ]] || return 1
   python - "$out_dir" "$selected_file" <<'PY'
 import json
+import hashlib
 from pathlib import Path
 import sys
 
@@ -77,6 +80,8 @@ try:
     generated = json.loads((folder / "candidate_manifest.json").read_text())
     selected = json.loads(Path(sys.argv[2]).read_text())["selected"]
     ok = (generated["checkpoint_complete"]
+          and generated.get("context_protocol") == "observed_only_gradient_v2"
+          and generated.get("checkpoint_sha256") == hashlib.sha256((Path(sys.argv[2]).parent / f"lambda_{selected['weight']:g}" / "best_model_state.pt").read_bytes()).hexdigest()
           and generated["selected_physics_weight"] == selected["weight"]
           and generated["candidates"]
           and all((folder / row["generated_file"]).is_file()
@@ -86,6 +91,30 @@ except (OSError, ValueError, KeyError):
     sys.exit(1)
 PY
 }
+
+if [[ "$stage" == generate ]]; then
+  python select_seeds.py
+  python - "${seeds[@]}" <<'PY' | while read -r fold seed; do
+import json
+import sys
+from pathlib import Path
+selection = json.loads(Path('runs/selected_physics_seeds.json').read_text())
+requested = set(map(int, sys.argv[1:]))
+for entry in selection['folds']:
+    if entry['fold'] in requested:
+        for chosen in entry['selected']:
+            print(entry['fold'], chosen['seed_index'])
+PY
+    printf -v seed_dir 'runs/fold_%02d/seed_%02d' "$fold" "$seed"
+    printf -v generated_dir 'generated_top2/fold_%02d/seed_%02d' "$fold" "$seed"
+    if complete_generation "$generated_dir" "$seed_dir/selected_physics.json"; then
+      echo "Generation already complete: $generated_dir"
+    else
+      python generate.py --fold "$fold" --seed-index "$seed" --device cuda
+    fi
+  done
+  exit
+fi
 
 for seed in "${seeds[@]}"; do
   for fold in 1 2 3 4 5; do
@@ -112,22 +141,29 @@ with open(sys.argv[1]) as stream:
     print(f"{json.load(stream)['selected']['weight']:g}")
 PY
       )
-      if [[ ! -s "$seed_dir/lambda_$selected_weight/heldout_evaluation.json" ]]; then
+      if ! python - "$seed_dir/lambda_$selected_weight/heldout_evaluation.json" <<'PY'
+import json, sys
+try:
+    assert json.load(open(sys.argv[1])).get('context_protocol') == 'observed_only_gradient_v2'
+except (OSError, ValueError, AssertionError):
+    sys.exit(1)
+PY
+      then
         python evaluate.py --fold "$fold" --seed-index "$seed" --device cuda
       else
         echo "Physics evaluation already complete: $seed_dir"
       fi
-      if [[ ! -s "$seed_dir/lambda_0/heldout_evaluation.json" ]]; then
+      if ! python - "$seed_dir/lambda_0/heldout_evaluation.json" <<'PY'
+import json, sys
+try:
+    assert json.load(open(sys.argv[1])).get('context_protocol') == 'observed_only_gradient_v2'
+except (OSError, ValueError, AssertionError):
+    sys.exit(1)
+PY
+      then
         python evaluate.py --fold "$fold" --seed-index "$seed" --mode data_only --device cuda
       else
         echo "Data-only evaluation already complete: $seed_dir"
-      fi
-    else
-      printf -v generated_dir 'generated/fold_%02d/seed_%02d' "$fold" "$seed"
-      if complete_generation "$generated_dir" "$seed_dir/selected_physics.json"; then
-        echo "Generation already complete: $generated_dir"
-      else
-        python generate.py --fold "$fold" --seed-index "$seed" --device cuda
       fi
     fi
   done

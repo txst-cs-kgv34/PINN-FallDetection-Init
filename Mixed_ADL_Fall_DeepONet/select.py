@@ -5,7 +5,7 @@ import argparse
 import hashlib
 import json
 
-from mixed_core import HERE, config
+from mixed_core import CONTEXT_PROTOCOL, HERE, config
 
 
 def main():
@@ -20,7 +20,9 @@ def main():
     for weight in settings["training"]["physics_weights"]:
         path = root / f"lambda_{weight:g}"
         record = json.loads((path / "selection.json").read_text())
-        if not record["training_complete"] or record["source_manifest_sha256"] != digest:
+        if (not record["training_complete"] or record["source_manifest_sha256"] != digest
+                or record.get("context_protocol") != CONTEXT_PROTOCOL
+                or not (path / "best_model_state.pt").is_file()):
             raise ValueError(f"Incomplete or mismatched candidate: {path}")
         if record["seed_index"] != args.seed_index or record["fold"] != args.fold:
             raise ValueError(f"Mismatched fold or seed in {path}")
@@ -28,7 +30,8 @@ def main():
                            "checkpoint_directory": str(path)})
     physics = min((c for c in candidates if c["weight"] > 0), key=lambda c: (c["score"], c["weight"]))
     (root / "selected_physics.json").write_text(json.dumps(
-        {"fold": args.fold, "seed_index": args.seed_index, "selected": physics,
+        {"fold": args.fold, "seed_index": args.seed_index, "context_protocol": CONTEXT_PROTOCOL,
+         "selected": physics,
          "no_physics": next(c for c in candidates if c["weight"] == 0), "candidates": candidates},
         indent=2) + "\n")
     print(f"Fold {args.fold} seed {args.seed_index}: selected lambda={physics['weight']:g} on validation")

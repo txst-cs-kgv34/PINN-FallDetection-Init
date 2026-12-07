@@ -10,7 +10,9 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent / "Fifteen_Subject_DeepONet_A10_A13_Activity_Specific_Physics_V2_5_Seeds"
 sys.path.insert(0, str(BASE))
-import operator_core as core  # noqa: E402
+import operator_core_mixed as core  # noqa: E402
+
+CONTEXT_PROTOCOL = "observed_only_gradient_v2"
 
 
 def config():

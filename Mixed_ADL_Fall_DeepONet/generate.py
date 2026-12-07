@@ -7,7 +7,7 @@ import json
 
 import numpy as np
 
-from mixed_core import HERE, config, core, model, records, split
+from mixed_core import CONTEXT_PROTOCOL, HERE, config, core, model, records, split
 
 
 def stitch(observed, forecast, boundary, tau, dt):
@@ -31,33 +31,47 @@ def main():
     parser.add_argument("--fold", type=int, choices=range(1, 6), required=True)
     parser.add_argument("--seed-index", type=int, choices=range(1, 6), required=True)
     parser.add_argument("--device", default="auto")
-    parser.add_argument("--allow-diagnostic-checkpoint", action="store_true")
     args = parser.parse_args()
     import torch
 
     settings, cfg = config()
+    seed_choices = json.loads((HERE / "runs/selected_physics_seeds.json").read_text())
+    if seed_choices.get("context_protocol") != CONTEXT_PROTOCOL:
+        raise ValueError("Select the corrected physics seeds before generation")
+    fold_choice = next(item for item in seed_choices["folds"] if item["fold"] == args.fold)
+    selected_seed = next((item for item in fold_choice["selected"] if item["seed_index"] == args.seed_index), None)
+    if selected_seed is None:
+        raise ValueError("Only the two validation-selected physics seeds may generate")
     selection_file = HERE / "runs" / f"fold_{args.fold:02d}" / f"seed_{args.seed_index:02d}" / "selected_physics.json"
     chosen = json.loads(selection_file.read_text())["selected"]
+    if chosen["weight"] <= 0 or chosen["weight"] != selected_seed["weight"]:
+        raise ValueError("Selected physics weight differs from the seed selection")
     source = HERE / "runs" / f"fold_{args.fold:02d}" / f"seed_{args.seed_index:02d}" / f"lambda_{chosen['weight']:g}"
     selection = json.loads((source / "selection.json").read_text())
-    if not selection["training_complete"] and not args.allow_diagnostic_checkpoint:
-        raise ValueError("A diagnostic checkpoint cannot be used as a finished generator")
+    if not selection["training_complete"] or selection.get("context_protocol") != CONTEXT_PROTOCOL:
+        raise ValueError("A completed past-only physics checkpoint is required")
     manifest = (HERE / "prepared" / "manifest.json").read_bytes()
     if selection["source_manifest_sha256"] != hashlib.sha256(manifest).hexdigest():
         raise ValueError("Prepared data changed since training")
+    if seed_choices["source_manifest_sha256"] != hashlib.sha256(manifest).hexdigest():
+        raise ValueError("Selected seed scope differs from prepared data")
     groups = split(settings, cfg, args.fold)
     if selection["training_subjects"] != groups["train"]:
         raise ValueError("Checkpoint subject scope differs from current split")
     cfg["training"]["cartpole_physics_weight"] = chosen["weight"]
+    checkpoint = source / "best_model_state.pt"
+    checkpoint_sha = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
+    if checkpoint_sha != selected_seed["checkpoint_sha256"]:
+        raise ValueError("Selected checkpoint changed after validation ranking")
     device = core.choose_torch_device(args.device)
     net = model(cfg).to(device)
     try:
-        state = torch.load(source / "best_model_state.pt", map_location=device, weights_only=True)
+        state = torch.load(checkpoint, map_location=device, weights_only=True)
     except TypeError:
-        state = torch.load(source / "best_model_state.pt", map_location=device)
+        state = torch.load(checkpoint, map_location=device)
     net.load_state_dict(state)
     net.eval()
-    out = HERE / "generated" / f"fold_{args.fold:02d}" / f"seed_{args.seed_index:02d}"
+    out = HERE / "generated_top2" / f"fold_{args.fold:02d}" / f"seed_{args.seed_index:02d}"
     out.mkdir(parents=True, exist_ok=True)
     rows = []
     for record in records(settings):
@@ -83,7 +97,8 @@ def main():
                      "generated_file": record.trial + ".npz", "quality_status": "ungated"})
     (out / "candidate_manifest.json").write_text(json.dumps({
         "fold": args.fold, "seed_index": args.seed_index, "selected_physics_weight": chosen["weight"],
-        "source_checkpoint": str(source / "best_model_state.pt"),
+        "context_protocol": CONTEXT_PROTOCOL, "checkpoint_sha256": checkpoint_sha,
+        "source_checkpoint": str(checkpoint),
         "checkpoint_complete": selection["training_complete"],
         "generated_channels": ["theta_rad", "x_m"], "candidates": rows,
     }, indent=2) + "\n")

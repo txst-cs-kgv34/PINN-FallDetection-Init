@@ -9,7 +9,7 @@ from collections import defaultdict
 
 import numpy as np
 
-from mixed_core import HERE, config, core, model, records, split
+from mixed_core import CONTEXT_PROTOCOL, HERE, config, core, model, records, split
 
 
 def validate(net, dataset, cfg, device):
@@ -86,6 +86,7 @@ def main():
         "source_manifest_sha256": hashlib.sha256(manifest).hexdigest(),
         "physics_equation_source": str(core.__file__),
         "physics_weight": weight,
+        "context_protocol": CONTEXT_PROTOCOL,
         "training_complete": args.epochs is None,
     }, indent=2) + "\n")
     (output / "history.json").write_text(json.dumps(history, indent=2) + "\n")

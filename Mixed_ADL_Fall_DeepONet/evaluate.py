@@ -7,7 +7,7 @@ from collections import defaultdict
 
 import numpy as np
 
-from mixed_core import HERE, config, core, model, records, split
+from mixed_core import CONTEXT_PROTOCOL, HERE, config, core, model, records, split
 
 
 def main():
@@ -25,8 +25,8 @@ def main():
     arm = chosen["selected"] if args.mode == "physics" else chosen["no_physics"]
     run = selection_root / f"lambda_{arm['weight']:g}"
     selection = json.loads((run / "selection.json").read_text())
-    if not selection["training_complete"]:
-        raise ValueError("Diagnostic checkpoints are not eligible for held-out evaluation")
+    if not selection["training_complete"] or selection.get("context_protocol") != CONTEXT_PROTOCOL:
+        raise ValueError("Only completed past-only checkpoints are eligible for evaluation")
     subjects = split(settings, cfg, args.fold)["test"]
     if subjects != selection["test_subjects"]:
         raise ValueError("Checkpoint and current test partition disagree")
@@ -58,7 +58,8 @@ def main():
                        "x_rmse_cm": float(np.mean([x["x_rmse_cm"] for x in items]))}
                for label, items in grouped.items()}
     (run / "heldout_evaluation.json").write_text(json.dumps(
-        {"fold": args.fold, "by_activity": summary, "trials": rows}, indent=2) + "\n")
+        {"fold": args.fold, "seed_index": args.seed_index, "mode": args.mode,
+         "context_protocol": CONTEXT_PROTOCOL, "by_activity": summary, "trials": rows}, indent=2) + "\n")
     print("Held-out real trials:", len(rows), summary)
 
 

@@ -7,12 +7,13 @@ import zipfile
 from collections import Counter
 from pathlib import Path
 
-from mixed_core import HERE
+from mixed_core import CONTEXT_PROTOCOL, HERE
 
 
 SOURCE_FILES = (
     "README.md", "config.json", "prepare.py", "mixed_core.py", "train.py",
-    "select.py", "evaluate.py", "generate.py", "plot_examples.py", "package.py",
+    "select.py", "select_seeds.py", "evaluate.py", "generate.py", "plot_examples.py", "package.py",
+    "operator_core_mixed.py", "run_remaining.sh", "test_context_boundary.py",
 )
 
 
@@ -22,12 +23,24 @@ def package(root: Path, destination: Path) -> dict:
     if not manifest.is_file():
         raise FileNotFoundError(f"Prepare the data first: {manifest}")
     completed = sorted(runs.glob("fold_*/seed_*/lambda_*/selection.json"))
-    if not completed:
-        raise FileNotFoundError("No training selections found under runs/; nothing to package")
+    if len(completed) != 100 or any(json.loads(p.read_text()).get("context_protocol") != CONTEXT_PROTOCOL or not json.loads(p.read_text())["training_complete"] for p in completed):
+        raise ValueError("Package requires all 100 completed, corrected training arms")
+    top2 = json.loads((runs / "selected_physics_seeds.json").read_text())
+    if top2.get("context_protocol") != CONTEXT_PROTOCOL or len(top2["folds"]) != 5:
+        raise ValueError("Select corrected physics seeds before packaging")
+    expected = {(f["fold"], s["seed_index"]) for f in top2["folds"] for s in f["selected"]}
+    actual = set()
+    for path in (root / "generated_top2").glob("fold_*/seed_*/candidate_manifest.json"):
+        item = json.loads(path.read_text())
+        if item.get("context_protocol") != CONTEXT_PROTOCOL:
+            raise ValueError(f"Old generated candidate: {path}")
+        actual.add((item["fold"], item["seed_index"]))
+    if len(expected) != 10 or actual != expected:
+        raise ValueError("Generate exactly two selected physics seeds per fold before packaging")
 
     files = [root / name for name in SOURCE_FILES]
     files.append(manifest)
-    for directory in ("figures", "runs", "generated", "quality"):
+    for directory in ("figures", "runs", "generated_top2"):
         path = root / directory
         if path.exists():
             files.extend(p for p in path.rglob("*") if p.is_file() and "__pycache__" not in p.parts)
@@ -53,8 +66,8 @@ def package(root: Path, destination: Path) -> dict:
         "diagnostic_runs": counts["diagnostic"],
         "validation_selections": len(list(runs.glob("fold_*/seed_*/selected_physics.json"))),
         "heldout_evaluations": len(list(runs.glob("fold_*/seed_*/lambda_*/heldout_evaluation.json"))),
-        "generated_manifests": len(list((root / "generated").glob("fold_*/seed_*/candidate_manifest.json"))),
-        "has_quality_results": (root / "quality").exists(),
+        "generated_manifests": len(actual),
+        "context_protocol": CONTEXT_PROTOCOL,
         "note": "Presence in this archive does not imply quality GATE approval.",
     }
     destination.parent.mkdir(parents=True, exist_ok=True)
