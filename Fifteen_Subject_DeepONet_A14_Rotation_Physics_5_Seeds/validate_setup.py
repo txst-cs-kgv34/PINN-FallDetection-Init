@@ -29,7 +29,7 @@ def main() -> None:
         if len(rotation) != 49: errors.append(f"expected 49 rotation trials, found {len(rotation)}")
     subjects = set(config["subjects"]); tests = []
     for fold in config["folds"]:
-        train, validation, test = set(fold["train"]), {fold["validation"]}, set(fold["test"])
+        train, validation, test = set(fold["train"]), set(fold["validation"]), set(fold["test"])
         if train & validation or train & test or validation & test: errors.append(f"fold {fold['id']}: subject leakage")
         if train | validation | test != subjects: errors.append(f"fold {fold['id']}: roles do not cover subjects")
         tests.extend(fold["test"])

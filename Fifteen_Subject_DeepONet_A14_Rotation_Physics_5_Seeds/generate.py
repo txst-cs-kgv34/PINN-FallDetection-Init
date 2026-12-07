@@ -7,7 +7,7 @@ import json
 
 import numpy as np
 
-from operator_core import (ROOT, TrajectoryDataset, batch_to_device,
+from operator_core import (CONTEXT_PROTOCOL, SPLIT_PROTOCOL, ROOT, TrajectoryDataset, batch_to_device,
                            choose_torch_device, create_model, infer, iter_batches,
                            load_config, load_real_records)
 
@@ -35,6 +35,8 @@ def main():
 
     config = load_config(ROOT / "experiment.json")
     selection = json.loads((ROOT / "results/rotation/full/selected_physics_seeds.json").read_text())
+    if selection.get("context_protocol") != CONTEXT_PROTOCOL or selection.get("split_protocol") != SPLIT_PROTOCOL:
+        raise ValueError("Select the newly retrained aligned A14 physics models first")
     mixed = json.loads((ROOT / "MIXED_SPLITS.json").read_text())
     records = load_real_records("full", "rotation")
     device = choose_torch_device(args.device)
@@ -46,6 +48,8 @@ def main():
         if args.fold and args.fold != fold_id:
             continue
         fold = next(f for f in config["folds"] if f["id"] == fold_id)
+        if entry["validation_subjects"] != fold["validation"] or entry["test_subjects"] != fold["test"] or len(entry["selected"]) != 2:
+            raise ValueError(f"Fold {fold_id}: selected partition or count changed")
         other = next(f for f in mixed["folds"] if f["id"] == fold_id)
         if not set(fold["test"]) <= set(other["test_subjects"]):
             raise ValueError(f"Fold {fold_id}: A14 and mixed held-out subjects differ")
@@ -60,7 +64,9 @@ def main():
             seed_index = selected["seed_index"]
             checkpoint = ROOT / selected["checkpoint"]
             checkpoint_sha = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
-            output = ROOT / "generated" / f"fold_{fold_id:02d}" / f"seed_{seed_index:02d}"
+            if checkpoint_sha != selected["checkpoint_sha256"]:
+                raise ValueError(f"Fold {fold_id} seed {seed_index}: checkpoint changed after selection")
+            output = ROOT / "generated_top2" / f"fold_{fold_id:02d}" / f"seed_{seed_index:02d}"
             output.mkdir(parents=True, exist_ok=True)
             target = output / "candidate_manifest.json"
             if target.is_file():
@@ -82,11 +88,6 @@ def main():
                 count = int(record.valid_mask.sum())
                 if count <= boundary + 1:
                     raise ValueError(f"{record.trial}: insufficient valid forecast frames")
-                # The inherited context derivative uses a central difference at
-                # frame 40; mask future frames to prevent frame 41 from leaking.
-                for channel in ("theta_rad", "x_m", "yaw_rad"):
-                    batch[channel] = batch[channel].clone()
-                    batch[channel][:, boundary + 1:] = batch[channel][:, boundary:boundary + 1]
                 with torch.no_grad():
                     predicted, _, _ = infer(model, batch, config, "rotation")
                 forecast = predicted[0, :count].cpu().numpy()
@@ -103,6 +104,7 @@ def main():
                                    "observed_context_s": .4, "generated_file": f"{record.trial}.npz",
                                    "quality_status": "ungated"})
             target.write_text(json.dumps({"fold": fold_id, "seed_index": seed_index,
+                                          "context_protocol": CONTEXT_PROTOCOL, "split_protocol": SPLIT_PROTOCOL,
                                           "validation_score": selected["score"],
                                           "source_checkpoint": selected["checkpoint"],
                                           "checkpoint_sha256": checkpoint_sha,

@@ -15,6 +15,8 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parent
+CONTEXT_PROTOCOL = "observed_only_gradient_v2"
+SPLIT_PROTOCOL = "mixed_young_aligned_v1"
 PLANAR_GAIN_NAMES = ("kp_theta", "kd_theta", "kp_x", "kd_x")
 ROTATION_GAIN_NAMES = PLANAR_GAIN_NAMES + ("kp_yaw", "kd_yaw")
 BASE_METRICS = (
@@ -200,9 +202,9 @@ def build_context_windows(batch: dict[str, Any], config: dict[str, Any], model_g
     points = int(round(float(model_cfg["context_window_s"]) / dt)) + 1
     region = int(round(float(model_cfg["context_region_s"]) / dt)) + 1
     starts = torch.linspace(0, region - points, windows, device=theta.device).round().long()
-    theta_dot = torch.gradient(theta, spacing=dt, dim=1)[0]
-    x_dot = torch.gradient(x, spacing=dt, dim=1)[0]
-    yaw_dot = torch.gradient(yaw, spacing=dt, dim=1)[0]
+    theta_dot = torch.gradient(theta[:, :region], spacing=dt, dim=1)[0]
+    x_dot = torch.gradient(x[:, :region], spacing=dt, dim=1)[0]
+    yaw_dot = torch.gradient(yaw[:, :region], spacing=dt, dim=1)[0]
     channels = 5 if model_group == "planar" else 7
     context = torch.zeros((theta.shape[0], windows, points, channels), dtype=theta.dtype, device=theta.device)
     local_time = torch.linspace(0.0, 1.0, points, device=theta.device)

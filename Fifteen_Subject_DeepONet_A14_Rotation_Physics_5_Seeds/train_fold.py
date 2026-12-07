@@ -17,7 +17,7 @@ import numpy as np
 from scipy.stats import wasserstein_distance
 
 from operator_core import (
-    ROOT, batch_to_device, build_dataset, choose_torch_device, create_model,
+    CONTEXT_PROTOCOL, SPLIT_PROTOCOL, ROOT, batch_to_device, build_dataset, choose_torch_device, create_model,
     dump_json, fold_by_id, infer, iter_batches, load_config, load_real_records,
     metric_names, optimization_seeds, physics_residual_components, real_losses,
     seed_everything, seed_spec,
@@ -83,7 +83,9 @@ def train(model, train_set, validation_set, config, model_group: str, device, ou
             print(f"Early stopping at epoch {epoch+1}; best epoch {best_epoch+1}"); break
     if not checkpoint.is_file(): raise RuntimeError("no finite validation checkpoint")
     model.load_state_dict(load_state(checkpoint, device))
-    dump_json(output_dir / "training_selection.json", {"best_epoch": best_epoch + 1, "best_validation_forecast_mse": best, "selection_subject_only": True})
+    dump_json(output_dir / "training_selection.json", {"best_epoch": best_epoch + 1, "best_validation_forecast_mse": best,
+                                                       "selection_subject_only": True, "context_protocol": CONTEXT_PROTOCOL,
+                                                       "split_protocol": SPLIT_PROTOCOL})
     return history
 
 
@@ -183,14 +185,14 @@ def main() -> None:
     args = parser.parse_args(); config = load_config(args.config); fold = fold_by_id(config, args.fold)
     base_seed, seed_label = seed_spec(config, args.seed_index); run_seed = base_seed + int(fold["id"]); seed_everything(run_seed); device = choose_torch_device(args.device)
     records = load_real_records(args.mode, args.model_group); limit = 2 if args.mode == "smoke" else None
-    train_set = build_dataset(records, list(fold["train"]), limit); validation_set = build_dataset(records, str(fold["validation"])); test_set = build_dataset(records, list(fold["test"]))
+    train_set = build_dataset(records, list(fold["train"]), limit); validation_set = build_dataset(records, list(fold["validation"])); test_set = build_dataset(records, list(fold["test"]))
     output_dir = ROOT / "results" / args.model_group / args.mode / seed_label / f"fold_{int(fold['id']):02d}"; output_dir.mkdir(parents=True, exist_ok=True)
-    dump_json(output_dir / "fold_manifest.json", {"experiment": config["experiment_name"], "model_group": args.model_group, "fold": fold, "seed_index": args.seed_index, "base_seed": base_seed, "effective_seed": run_seed, "device": str(device), "training_trials": len(train_set), "validation_trials": len(validation_set), "test_trials": len(test_set), "physics_enabled": bool(config["training"]["use_physics"])})
+    dump_json(output_dir / "fold_manifest.json", {"experiment": config["experiment_name"], "model_group": args.model_group, "fold": fold, "seed_index": args.seed_index, "base_seed": base_seed, "effective_seed": run_seed, "device": str(device), "training_trials": len(train_set), "validation_trials": len(validation_set), "test_trials": len(test_set), "physics_enabled": bool(config["training"]["use_physics"]), "context_protocol": CONTEXT_PROTOCOL, "split_protocol": SPLIT_PROTOCOL})
     model = create_model(config, args.model_group).to(device); history = train(model, train_set, validation_set, config, args.model_group, device, output_dir, args.mode, run_seed)
     write_csv(output_dir / "training_history.csv", history); plot_history(history, output_dir / "training_history.png")
     rows, subject_metrics, activity_metrics = evaluate(model, test_set, config, args.model_group, device, output_dir)
     import torch; torch.save(model.state_dict(), output_dir / "final_best_model_state.pt")
-    summary = {"experiment": config["experiment_name"], "display_name": config["display_name"], "model_group": args.model_group, "fold": int(fold["id"]), "seed_index": args.seed_index, "base_optimization_seed": base_seed, "effective_fold_seed": run_seed, "test_trial_count": len(rows), "test_forecast_sample_count": sum(int(row["forecast_samples"]) for row in rows), "test_subject_mean_metrics": subject_metrics, "test_activity_mean_metrics": activity_metrics, "physics_loss_enabled": bool(config["training"]["use_physics"]), "checkpoint_selected_only_on_validation_subject": True}
+    summary = {"experiment": config["experiment_name"], "display_name": config["display_name"], "model_group": args.model_group, "fold": int(fold["id"]), "seed_index": args.seed_index, "base_optimization_seed": base_seed, "effective_fold_seed": run_seed, "test_trial_count": len(rows), "test_forecast_sample_count": sum(int(row["forecast_samples"]) for row in rows), "test_subject_mean_metrics": subject_metrics, "test_activity_mean_metrics": activity_metrics, "physics_loss_enabled": bool(config["training"]["use_physics"]), "checkpoint_selected_only_on_validation_subject": True, "context_protocol": CONTEXT_PROTOCOL, "split_protocol": SPLIT_PROTOCOL}
     dump_json(output_dir / "summary.json", summary); print(json.dumps(summary, indent=2))
 
 

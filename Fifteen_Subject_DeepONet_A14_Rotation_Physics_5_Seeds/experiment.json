@@ -1,6 +1,6 @@
 {
-  "experiment_name": "fifteen_subject_a14_rotation_physics_5seeds_extracted_v1",
-  "display_name": "A14 Rotation Physics DeepONet (reused checkpoints)",
+  "experiment_name": "fifteen_subject_a14_rotation_physics_past_only_aligned_v2",
+  "display_name": "A14 Rotation Physics DeepONet: past-only, mixed-aligned folds",
   "training_regime": "direct_physics",
   "result_archive": "Fifteen_Subject_DeepONet_A14_Rotation_Physics_5_Seeds_Results.zip",
   "dataset_root": "../data/processed/Fifteen_Subject_Real_Fall_Physics_Ready",
@@ -53,17 +53,19 @@
       "train": [
         "S43",
         "S55",
-        "S62",
+        "S63",
         "S59",
         "S56",
         "S49",
         "S48",
         "S45",
-        "S44",
         "S34",
         "S32"
       ],
-      "validation": "S63",
+      "validation": [
+        "S44",
+        "S62"
+      ],
       "test": [
         "S57",
         "S46",
@@ -73,19 +75,21 @@
     {
       "id": 2,
       "train": [
-        "S57",
+        "S30",
+        "S62",
         "S63",
         "S59",
         "S56",
         "S49",
-        "S46",
         "S45",
         "S44",
         "S34",
-        "S32",
-        "S30"
+        "S32"
       ],
-      "validation": "S62",
+      "validation": [
+        "S57",
+        "S46"
+      ],
       "test": [
         "S55",
         "S48",
@@ -96,18 +100,20 @@
       "id": 3,
       "train": [
         "S43",
-        "S55",
+        "S57",
         "S62",
         "S63",
         "S49",
-        "S48",
         "S46",
         "S44",
         "S34",
         "S32",
         "S30"
       ],
-      "validation": "S57",
+      "validation": [
+        "S55",
+        "S48"
+      ],
       "test": [
         "S45",
         "S59",
@@ -118,18 +124,20 @@
       "id": 4,
       "train": [
         "S43",
+        "S55",
         "S57",
         "S62",
         "S63",
-        "S59",
         "S56",
         "S48",
         "S46",
-        "S45",
         "S44",
         "S30"
       ],
-      "validation": "S55",
+      "validation": [
+        "S45",
+        "S59"
+      ],
       "test": [
         "S34",
         "S32",
@@ -139,6 +147,7 @@
     {
       "id": 5,
       "train": [
+        "S43",
         "S55",
         "S57",
         "S59",
@@ -147,11 +156,12 @@
         "S48",
         "S46",
         "S45",
-        "S34",
-        "S32",
         "S30"
       ],
-      "validation": "S43",
+      "validation": [
+        "S34",
+        "S32"
+      ],
       "test": [
         "S44",
         "S62",
