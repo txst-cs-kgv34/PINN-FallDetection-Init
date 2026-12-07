@@ -6,7 +6,7 @@ This folder extracts **only the A14 rotation model path** from the supplied `Fif
 
 ## Previously trained A14 runs
 
-Run `python validate_prepared_data.py` to check the 49 provided A14 arrays. Training code is retained as `train_fold.py` for provenance and independent A14 retraining, but **no retraining is needed to use the included checkpoints**. Running it again would replace the corresponding existing run. The original A14 fold validation subjects differ from the mixed ADL experiment's validation subjects, although the young held-out test subjects match.
+Run `python validate_prepared_data.py` to check the 49 provided A14 arrays. Training code is retained as `train_fold.py` for provenance and independent A14 retraining, but **no retraining is needed to use the included checkpoints**. Running it again would replace the corresponding existing run. The original A14 fold validation subjects differ from the mixed ADL experiment's validation subjects, although the young held-out test subjects match. The complete rerun commands are below.
 
 This model predicts **θ, CoM-x, and unwrapped yaw**, from the first 0.40 seconds of a real A14 trial. It does not produce a 32-joint skeleton. Prepared A14 clips stop at apparent contact and use the original 100 Hz grid and rotation residual. The original results are included unmodified, even when their embedded display name mentions the older combined A10–A13/A14 experiment; that name records training provenance and does not endorse its planar arm.
 
@@ -24,17 +24,49 @@ This model predicts **θ, CoM-x, and unwrapped yaw**, from the first 0.40 second
 
 These are **A14's own** selected seeds. They need not have the same indices as the mixed model's top two physics seeds (folds 1–5: `3/4`, `1/3`, `2/4`, `4/1`, `5/2`). Each model must select using its own validation scores.
 
-## Generate and package
+## Use the included checkpoints now
 
-Place this folder beside `Mixed_ADL_Fall_DeepONet` inside `PINN-FallDetection-Init`. Use the same Python environment as the mixed experiment. On the Sun server:
+Place this folder beside `Mixed_ADL_Fall_DeepONet` inside `PINN-FallDetection-Init`. From inside this A14 folder on the Sun server, run:
 
 ```bash
+source "$HOME/.venv/bin/activate"
+python validate_prepared_data.py
 bash run.sh select
 bash run.sh generate --device cuda
 bash run.sh package
 ```
 
-You can generate a single fold with `bash run.sh generate --fold 1 --device cuda`. Generated files go to `generated/fold_NN/seed_NN/`; every candidate manifest is marked **ungated**. `bash run.sh package` produces `Fifteen_Subject_DeepONet_A14_Rotation_Physics_5_Seeds_Results.zip` from A14 code, checkpoints, source arrays, metrics, and any generated files. The scripts use `$HOME/.venv/bin/activate` and `CUBLAS_WORKSPACE_CONFIG=:4096:8`. The standalone Python commands can also be run directly in an active environment.
+`run.sh` activates `$HOME/.venv/bin/activate` and sets `CUBLAS_WORKSPACE_CONFIG=:4096:8`, so manually sourcing the environment is necessary only for the direct `python validate_prepared_data.py` command. You can generate a single fold with `bash run.sh generate --fold 1 --device cuda`. Generation uses the ten A14 checkpoints chosen by `select.py`; it does not use the mixed model's checkpoint or any A14 data-only model. Generated files go to `generated/fold_NN/seed_NN/`; every candidate manifest is marked **ungated**. `bash run.sh package` produces `Fifteen_Subject_DeepONet_A14_Rotation_Physics_5_Seeds_Results.zip` from A14 code, checkpoints, source arrays, metrics, and any generated files.
+
+## Reproduce the A14 training in the future
+
+Use a **fresh copy** of this folder next to the same source data and audit folders within `PINN-FallDetection-Init`. Training in the supplied folder overwrites its original A14 checkpoint and result files. The raw `data/processed/Fifteen_Subject_Real_Fall_Physics_Ready` trial manifest and each `S*_PINN_audit` folder must be available at the paths in `experiment.json`; they are not part of this package. Verify those inputs before regenerating the included prepared arrays:
+
+```bash
+cd Fifteen_Subject_DeepONet_A14_Rotation_Physics_5_Seeds
+source "$HOME/.venv/bin/activate"
+export CUBLAS_WORKSPACE_CONFIG=:4096:8
+python validate_setup.py
+python prepare_data.py --mode full --overwrite
+python validate_prepared_data.py --mode full
+```
+
+The `--overwrite` flag is for the **fresh copy**: the ZIP already contains the original 49 prepared arrays. Once the regenerated preparation passes validation, train **only** the rotation model for all five folds and five prescribed seed indices:
+
+```bash
+for seed in 1 2 3 4 5; do
+  for fold in 1 2 3 4 5; do
+    python train_fold.py --model-group rotation --mode full \
+      --fold "$fold" --seed-index "$seed" --device cuda
+  done
+done
+python aggregate_results.py --model-group rotation --mode full
+python select.py
+python generate.py --device cuda
+python package_results.py
+```
+
+Always pass `--mode full`; the training script defaults to a short **smoke** run. `train_fold.py` also evaluates each newly trained checkpoint on its held-out fold, so there is no separate evaluation command in this inherited A14 pipeline. `aggregate_results.py` summarizes those saved evaluations; `select.py` picks two seeds per fold using validation scores only. Check `MIXED_SPLITS.json` against the mixed experiment before combining candidates if its subject partitions or source manifest have changed. These commands **reproduce the inherited A14 protocol**, including its context-derivative and validation-partition limitations described below. A corrected past-only, aligned-partition experiment requires updating the training and evaluation code consistently and retraining; rerunning the commands above alone does not correct those limitations.
 
 For each fold, generation uses only A14 source subjects in the intersection of the A14 training partition and the mixed experiment's training partition. `MIXED_SPLITS.json` is a frozen, checked snapshot from `Mixed_ADL_Fall_DeepONet_Results.zip`: it verifies the matched outer test subjects and excludes mixed validation subjects as *generation sources*. The original A14 model itself, however, **was trained on two subjects that the mixed model uses for validation in each fold**. Therefore, source filtering alone does **not** establish independence for downstream detector validation. If the detector uses those mixed validation subjects, retrain the A14 generator with aligned partitions before claiming a leakage-free augmentation evaluation.
 
