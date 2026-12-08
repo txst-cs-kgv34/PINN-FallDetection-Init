@@ -1,0 +1,25 @@
+{
+  "canonical_features": [
+    "theta_rad",
+    "x_m"
+  ],
+  "optional_a14_channel": "yaw_rad",
+  "sample_rate_hz": 30,
+  "labels": {
+    "0": "non-fall",
+    "1": "fall"
+  },
+  "splits": "subject-disjoint, real-only validation/test; synthetic train only",
+  "ratio_definition": "at most one accepted generator variant per real training trial within each activity/fold",
+  "placement": "uniform",
+  "gate_protocol": "train_only_complete_pass_v1",
+  "real_trial_count": 459,
+  "available_ratios": [
+    0.0,
+    0.05,
+    0.1,
+    0.15
+  ],
+  "mixed_results_sha256": "e87b52bfcaadf0938a71e2ca32f43f4fe7a2b8876983796cd64f91156281d217",
+  "a14_results_sha256": "9968ef380dfce1eb9dbfcb5dcbbb5608330eeb9f2a8d57204bd2645993e3d473"
+}
