@@ -12,7 +12,7 @@ def main():
     required = [root / name for name in ("calibration.json", "candidate_gate.jsonl", "pass_summary.csv")]
     if any(not path.is_file() for path in required):
         raise FileNotFoundError("Run bash run.sh gate before packaging")
-    files = [ROOT / name for name in ("README.md", "PILOT_FINDINGS.md", "requirements.txt", "gate.py", "prepare_detector.py", "test_gate.py", "run.sh", "package.py")]
+    files = [ROOT / name for name in ("README.md", "FINDINGS.md", "PILOT_FINDINGS.md", "requirements.txt", "gate.py", "prepare_detector.py", "test_gate.py", "run.sh", "package.py")]
     files += required
     for name in ("detector_uniform", "detector_fall_only", "detector_adl_only"):
         directory = ROOT / name
