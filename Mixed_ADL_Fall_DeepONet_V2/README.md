@@ -1,0 +1,39 @@
+# Mixed ADL and fall DeepONet V2: calibrated physics retrain
+
+This separate experiment compares a seven-activity planar DeepONet with and without the **same inherited CartPole residual equations**. It includes A10–A13 falls, younger walking, older TUG, and sit/stand. A14 rotation and yaw remain in the separate A14 experiment. The output is θ and CoM-x, not a 32-joint skeleton. V2 is a **new prospective run**; do not copy mixed V1 checkpoints into this folder.
+
+## What changed from the corrected mixed experiment
+
+- Both residual channels use V2's physical scales: angular residual divided by `gravity / stick_length`, horizontal residual divided by `gravity`. Smooth L1 losses are computed per activity present in the batch and then averaged. The residual equations in `operator_core_mixed.py` are unchanged.
+- Physics weight increases linearly over 100 epochs; maximum epochs 800, minimum epochs 100, and patience 100 apply to **all weights including zero**. The weight grid, five seeds, sampling, optimizer, seven-condition architecture, 15 s horizon, 1 m x normalization, 0.40 s observed-only context, and subject folds are retained from the corrected mixed run.
+- Histories log separate forecast and physics losses, physics loss by activity, fall/ADL validation scores, and a weighted physics/data gradient-norm ratio on the first batch every ten epochs. The subject-activity-balanced **seven-activity validation MSE** remains the checkpoint and weight-selection criterion for a comparable test. Selection records both the best *nonzero* physics weight and the overall winner, which can be zero.
+- The two lowest validation-ranked **nonzero physics** seeds per fold generate ungated candidates for the quality GATE. This selection does not itself establish a physics advantage. A zero-weight arm winning overall remains visible in `selected_physics.json`.
+
+## Inputs and preparation
+
+Place this folder beside `Fifteen_Subject_DeepONet_A10_A13_Activity_Specific_Physics_V2_5_Seeds` and `ADLSamples` inside `PINN-FallDetection-Init`. The sibling V2 A10–A13 folder must contain `experiment.json`, `prepare_data.py`, `audit_adapter/`, and its prepared `outputs/real_data_full/planar/` data and manifest. The repo root must contain `human_subjects_demographics.csv`. `python prepare.py --adl-zip path/to/ADLSamples.zip` is an alternative to a directory.
+
+`python prepare.py` expects 410 usable trials: walking 64, sit/stand 66, older TUG 23, A10 58, A11 64, A12 68, A13 67. It retains the six preidentified excluded ADL trials. This step makes fresh prepared arrays under this V2 folder; do not reuse previously generated or gated candidates as training data. Both the mixed V1 and this V2 should use the same real source files for a meaningful comparison.
+
+## Sun server: up to eight GPUs
+
+The launcher activates `$HOME/.venv/bin/activate`, sets `CUBLAS_WORKSPACE_CONFIG=:4096:8`, and uses all GPUs reported by `nvidia-smi` by default. Each GPU runs one independent fold/seed job at a time. Four physics weights run sequentially within that job from matched initial states, and the next fold/seed begins when it completes. No model is split across GPUs. Keep other GPU jobs in mind if they share the server; set `SUN_GPU_IDS=0,1,2,3` to restrict this launcher to those devices. Logs go to `logs/<stage>/`.
+
+```bash
+cd ~/PINN-FallDetection-Init/Mixed_ADL_Fall_DeepONet_V2
+source "$HOME/.venv/bin/activate"
+python prepare.py
+python -m unittest test_context_boundary.py test_v2_calibration.py
+bash run_sun.sh train
+bash run_sun.sh evaluate
+bash run_sun.sh generate
+bash run_sun.sh package
+```
+
+`train` runs 25 fold/seed jobs with four weights each (100 arms); on an eight-GPU server, up to eight jobs run simultaneously. Training all five folds for one seed is `bash run_sun.sh train 1`. `evaluate` accepts seed indices; `generate` accepts **fold numbers** and requires complete selection across all five folds. Every stage is resumable and checks the checkpoint/training protocol or generated manifest. If any GPU job fails, the script exits with an error; inspect that job's log and rerun the same command. `package` requires all 100 training arms, all 50 held-out evaluations, and the 10 selected generation manifests, then produces `Mixed_ADL_Fall_DeepONet_V2_Results.zip` for review.
+
+If GPU memory is constrained, select fewer devices, e.g. `SUN_GPU_IDS=0,2 bash run_sun.sh train`. The GPU IDs refer to physical indices reported by `nvidia-smi`; each subprocess sees one device as `cuda:0`. Prepared inputs and saved results are shared on disk, while each fold/seed has distinct output paths.
+
+## Interpretation and limits
+
+Use **only validation metrics** to select models. Compare physics versus its matched zero-weight arm on real, held-out subjects, reporting falls and ADLs separately; selecting physics seeds for generation is not a test victory. The previous held-out subjects have already been inspected, so this V2 run is exploratory for claims about generalization. Physically plausible synthetic outputs still require the separate activity-by-fold complete-pass quality GATE: all four boundary checks, both normalized RMSE and normalized DTW, and at least five of six kinematic checks. A14 also requires yaw review. The fixed-pivot approximation during walking and TUG remains a modeling limitation.
