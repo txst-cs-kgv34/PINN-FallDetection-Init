@@ -12,7 +12,7 @@ if ! gpu_list=$(nvidia-smi --query-gpu=index --format=csv,noheader 2>&1); then
   echo "GPU query failed: ${gpu_list}. Check the NVIDIA driver and retry." >&2
   exit 1
 fi
-mapfile -t visible < <(printf '%s\n' "$gpu_list" | tr -d '[:space:]' | sed '/^$/d')
+mapfile -t visible < <(printf '%s\n' "$gpu_list" | sed 's/[[:space:]]//g; /^$/d')
 [[ ${#visible[@]} -gt 0 ]] || { echo "No GPUs visible" >&2; exit 1; }
 if [[ -n "${SUN_GPU_IDS:-}" ]]; then
   IFS=',' read -r -a devices <<< "$SUN_GPU_IDS"
