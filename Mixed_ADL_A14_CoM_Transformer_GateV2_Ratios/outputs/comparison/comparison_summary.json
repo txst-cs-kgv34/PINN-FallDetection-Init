@@ -1,0 +1,83 @@
+{
+  "completed_runs": 175,
+  "conditions": [
+    "real_only",
+    "fall_60real_40syn",
+    "fall_40real_60syn",
+    "adl_60real_40syn",
+    "adl_40real_60syn",
+    "joint_60real_40syn",
+    "joint_40real_60syn"
+  ],
+  "folds": 5,
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "inference_unit": "seed-averaged fold",
+  "best_mean_by_metric": {
+    "test_trial_balanced_accuracy": {
+      "condition": "real_only",
+      "mean": 0.9652268081407405
+    },
+    "test_trial_sensitivity": {
+      "condition": "real_only",
+      "mean": 0.9641679019957671
+    },
+    "test_trial_specificity": {
+      "condition": "real_only",
+      "mean": 0.9662857142857143
+    },
+    "test_trial_f1": {
+      "condition": "real_only",
+      "mean": 0.973851159348429
+    },
+    "test_trial_auroc": {
+      "condition": "real_only",
+      "mean": 0.9828699213033414
+    },
+    "test_trial_auprc": {
+      "condition": "adl_40real_60syn",
+      "mean": 0.993400062480416
+    },
+    "false_positive_events_per_adl_minute": {
+      "condition": "real_only",
+      "mean": 0.22757299739174947
+    },
+    "test_A10_sensitivity": {
+      "condition": "adl_40real_60syn",
+      "mean": 0.9227350427350427
+    },
+    "test_A11_sensitivity": {
+      "condition": "real_only",
+      "mean": 0.9605128205128206
+    },
+    "test_A12_sensitivity": {
+      "condition": "real_only",
+      "mean": 0.992
+    },
+    "test_A13_sensitivity": {
+      "condition": "real_only",
+      "mean": 0.9682051282051283
+    },
+    "test_A14_sensitivity": {
+      "condition": "real_only",
+      "mean": 0.9733333333333334
+    },
+    "test_A08_TUG_specificity": {
+      "condition": "real_only",
+      "mean": 0.992
+    },
+    "test_A08_WALK_specificity": {
+      "condition": "real_only",
+      "mean": 0.9047619047619048
+    },
+    "test_A09_SITSTAND_specificity": {
+      "condition": "real_only",
+      "mean": 1.0
+    }
+  }
+}
