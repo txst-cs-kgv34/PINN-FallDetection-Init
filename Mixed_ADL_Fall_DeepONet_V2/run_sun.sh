@@ -32,7 +32,11 @@ for number in "${requested[@]}"; do
 done
 
 command -v nvidia-smi >/dev/null || { echo 'nvidia-smi is required for GPU scheduling.' >&2; exit 1; }
-mapfile -t available < <(nvidia-smi --query-gpu=index --format=csv,noheader)
+if ! gpu_report=$(nvidia-smi --query-gpu=index --format=csv,noheader 2>&1); then
+  printf 'Cannot query GPUs; training did not start. nvidia-smi reported:\n%s\n' "$gpu_report" >&2
+  exit 1
+fi
+mapfile -t available <<< "$gpu_report"
 (( ${#available[@]} )) || { echo 'No GPUs visible.' >&2; exit 1; }
 for i in "${!available[@]}"; do
   available[i]=${available[i]//[[:space:]]/}
@@ -90,7 +94,3 @@ try:
     assert record['context_protocol'] == CONTEXT_PROTOCOL
     assert record['source_manifest_sha256'] == hashlib.sha256(Path('prepared/manifest.json').read_bytes()).hexdigest()
     assert record['config_sha256'] == hashlib.sha256(Path('config.json').read_bytes()).hexdigest()
-except (OSError, ValueError, KeyError, AssertionError):
-    sys.exit(1)
-PY
-}
