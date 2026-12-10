@@ -14,9 +14,23 @@ import detector_core as core
 
 HERE = Path(__file__).resolve().parent
 def holm(rows: list[dict]) -> None:
-    order=sorted(range(len(rows)),key=lambda i:rows[i]["p_value"]); running=0.0; total=len(rows)
+    order=sorted((i for i in range(len(rows)) if np.isfinite(rows[i]["p_value"])),key=lambda i:rows[i]["p_value"]); running=0.0; total=len(order)
     for rank,index in enumerate(order):
         adjusted=min(1.0,(total-rank)*rows[index]["p_value"]); running=max(running,adjusted); rows[index]["p_value_holm"]=running
+
+
+def paired_wilcoxon(left, right):
+    left=np.asarray(left,dtype=float); right=np.asarray(right,dtype=float)
+    valid=np.isfinite(left)&np.isfinite(right)
+    differences=right[valid]-left[valid]
+    if len(differences)<2:
+        return float("nan"),float("nan"),len(differences),"insufficient_finite_pairs"
+    if np.all(differences==0):
+        return 0.0,1.0,len(differences),"identical_fold_means"
+    statistic,p_value=wilcoxon(differences,alternative="two-sided")
+    if not np.isfinite(statistic) or not np.isfinite(p_value):
+        raise ValueError("Wilcoxon returned a nonfinite result for nonidentical paired folds")
+    return float(statistic),float(p_value),len(differences),"tested"
 
 
 def main() -> None:
@@ -45,9 +59,9 @@ def main() -> None:
         for second in conditions[1:]:
             first = "real_only"
             left=fold_frame[fold_frame.condition==first].sort_values("fold_index")[metric].to_numpy(float); right=fold_frame[fold_frame.condition==second].sort_values("fold_index")[metric].to_numpy(float); differences=right-left
-            try: statistic,p_value=wilcoxon(left,right,alternative="two-sided")
-            except ValueError: statistic,p_value=0.0,1.0
-            metric_rows.append({"metric":metric,"first":first,"second":second,"mean_second_minus_first":float(np.mean(differences)),"median_second_minus_first":float(np.median(differences)),"wilcoxon_statistic":float(statistic),"p_value":float(p_value)})
+            statistic,p_value,n_pairs,status=paired_wilcoxon(left,right)
+            finite=differences[np.isfinite(differences)]
+            metric_rows.append({"metric":metric,"first":first,"second":second,"mean_second_minus_first":float(np.mean(finite)) if len(finite) else float("nan"),"median_second_minus_first":float(np.median(finite)) if len(finite) else float("nan"),"wilcoxon_statistic":statistic,"p_value":p_value,"paired_folds_used":n_pairs,"test_status":status})
         holm(metric_rows); tests.extend(metric_rows)
     pd.DataFrame(tests).to_csv(destination/"paired_wilcoxon_holm.csv",index=False)
     best={}
