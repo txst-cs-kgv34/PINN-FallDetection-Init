@@ -1,0 +1,2214 @@
+[
+  {
+    "epoch": 1,
+    "current_physics_weight": 0.0001,
+    "train_loss": 8.67952265058245,
+    "train_data": 8.678884816169738,
+    "train_angular_physics": 0.12281585809375559,
+    "train_horizontal_physics": 6.254932495525905,
+    "train_physics_by_activity": {
+      "A08_WALK": 16.386576130434317,
+      "A09_SITSTAND": 3.8194410434136024,
+      "A08_TUG": 24.50871520776015,
+      "A11": 1.8240923581671757,
+      "A10": 2.328943725882305,
+      "A12": 1.7502998878126559,
+      "A13": 1.8473863683840526
+    },
+    "validation_forecast_mse": 5.890075503031794,
+    "validation_fall_forecast_mse": 1.2846164093818515,
+    "validation_adl_forecast_mse": 13.258810052871704,
+    "physics_to_data_gradient_ratio": 7.626659564864841e-05
+  },
+  {
+    "epoch": 2,
+    "current_physics_weight": 0.0002,
+    "train_loss": 7.617678371497563,
+    "train_data": 7.616320834841047,
+    "train_angular_physics": 0.1264064579137734,
+    "train_horizontal_physics": 6.661358434813363,
+    "train_physics_by_activity": {
+      "A08_WALK": 14.38836653828621,
+      "A10": 7.2863754883408545,
+      "A11": 8.290960054611787,
+      "A12": 1.942643455862999,
+      "A13": 2.5871780358806804,
+      "A08_TUG": 19.651451110839844,
+      "A09_SITSTAND": 2.4322071547309556
+    },
+    "validation_forecast_mse": 2.5015117338930186,
+    "validation_fall_forecast_mse": 1.1793695071246475,
+    "validation_adl_forecast_mse": 4.616939296722412
+  },
+  {
+    "epoch": 3,
+    "current_physics_weight": 0.0003,
+    "train_loss": 3.9102050849369596,
+    "train_data": 3.906749711717878,
+    "train_angular_physics": 0.2193604105285236,
+    "train_horizontal_physics": 11.298427391052247,
+    "train_physics_by_activity": {
+      "A08_WALK": 10.700909709108286,
+      "A08_TUG": 16.918019734896145,
+      "A10": 11.400386156859222,
+      "A11": 24.01132160654435,
+      "A13": 7.882791803433345,
+      "A09_SITSTAND": 1.9794288340669413,
+      "A12": 11.307889488008287
+    },
+    "validation_forecast_mse": 2.271702049806332,
+    "validation_fall_forecast_mse": 1.2518885508490105,
+    "validation_adl_forecast_mse": 3.9034036481380463
+  },
+  {
+    "epoch": 4,
+    "current_physics_weight": 0.0004,
+    "train_loss": 2.397754398414067,
+    "train_data": 2.3912627952439443,
+    "train_angular_physics": 0.22403365416186197,
+    "train_horizontal_physics": 16.00499138150896,
+    "train_physics_by_activity": {
+      "A08_WALK": 7.527213438697483,
+      "A09_SITSTAND": 1.349682273486486,
+      "A10": 17.097757835388183,
+      "A11": 20.070890220311973,
+      "A13": 10.077522933483124,
+      "A12": 38.419153699874876,
+      "A08_TUG": 9.380779133902656
+    },
+    "validation_forecast_mse": 2.6851646407268555,
+    "validation_fall_forecast_mse": 0.9833447139671382,
+    "validation_adl_forecast_mse": 5.4080765235424035
+  },
+  {
+    "epoch": 5,
+    "current_physics_weight": 0.0005,
+    "train_loss": 1.8245641384805953,
+    "train_data": 1.8112166813441686,
+    "train_angular_physics": 0.2420498586126736,
+    "train_horizontal_physics": 26.45285164969308,
+    "train_physics_by_activity": {
+      "A08_WALK": 7.620326499853816,
+      "A09_SITSTAND": 1.2696046883409673,
+      "A10": 24.526782327228123,
+      "A11": 74.54791040079934,
+      "A12": 39.52138851518216,
+      "A13": 13.04532735436051,
+      "A08_TUG": 10.1717209815979
+    },
+    "validation_forecast_mse": 2.009981430823413,
+    "validation_fall_forecast_mse": 0.9381316445535048,
+    "validation_adl_forecast_mse": 3.724941088855266
+  },
+  {
+    "epoch": 6,
+    "current_physics_weight": 0.0006,
+    "train_loss": 1.4598147221973965,
+    "train_data": 1.4474592123712813,
+    "train_angular_physics": 0.2356477352125304,
+    "train_horizontal_physics": 20.3568541594914,
+    "train_physics_by_activity": {
+      "A08_WALK": 9.073343328807665,
+      "A11": 19.318331924577553,
+      "A12": 37.002784658361364,
+      "A13": 17.01238048993624,
+      "A09_SITSTAND": 2.0069477966538183,
+      "A10": 37.191835895732595,
+      "A08_TUG": 14.7481210231781
+    },
+    "validation_forecast_mse": 1.85867991330914,
+    "validation_fall_forecast_mse": 0.8070489039334158,
+    "validation_adl_forecast_mse": 3.5412895283102985
+  },
+  {
+    "epoch": 7,
+    "current_physics_weight": 0.0007000000000000001,
+    "train_loss": 1.661375846181597,
+    "train_data": 1.6434026956558228,
+    "train_angular_physics": 0.2648564398288727,
+    "train_horizontal_physics": 25.411056348255702,
+    "train_physics_by_activity": {
+      "A08_WALK": 8.648851591965247,
+      "A09_SITSTAND": 2.304340978463491,
+      "A12": 51.57555642724037,
+      "A13": 14.690112568083263,
+      "A11": 61.82884262005488,
+      "A08_TUG": 14.696918169657389,
+      "A10": 20.276809021278662
+    },
+    "validation_forecast_mse": 1.876254197807075,
+    "validation_fall_forecast_mse": 1.1592234854974475,
+    "validation_adl_forecast_mse": 3.0235033375024796
+  },
+  {
+    "epoch": 8,
+    "current_physics_weight": 0.0008,
+    "train_loss": 1.3881408623286655,
+    "train_data": 1.3720866552421025,
+    "train_angular_physics": 0.2593594842723438,
+    "train_horizontal_physics": 19.808403083256312,
+    "train_physics_by_activity": {
+      "A09_SITSTAND": 2.433856854836146,
+      "A10": 30.658926200408203,
+      "A11": 42.831624331382606,
+      "A12": 21.80747800692916,
+      "A08_WALK": 7.82340274254481,
+      "A13": 18.097552584565204,
+      "A08_TUG": 16.6948961019516
+    },
+    "validation_forecast_mse": 1.5718075796388662,
+    "validation_fall_forecast_mse": 0.8841394473798573,
+    "validation_adl_forecast_mse": 2.6720765912532807
+  },
+  {
+    "epoch": 9,
+    "current_physics_weight": 0.0009,
+    "train_loss": 1.4303725966385432,
+    "train_data": 1.403832310438156,
+    "train_angular_physics": 0.30484327567475183,
+    "train_horizontal_physics": 29.18437306540353,
+    "train_physics_by_activity": {
+      "A08_WALK": 7.840279148175166,
+      "A09_SITSTAND": 1.335456310150524,
+      "A10": 29.06178409744192,
+      "A11": 64.97983233476508,
+      "A13": 18.65165935953458,
+      "A12": 37.86980311393738,
+      "A08_TUG": 37.0871885473078
+    },
+    "validation_forecast_mse": 1.7841220527744066,
+    "validation_fall_forecast_mse": 1.1857723666122184,
+    "validation_adl_forecast_mse": 2.7414815506339076
+  },
+  {
+    "epoch": 10,
+    "current_physics_weight": 0.001,
+    "train_loss": 1.3764273592403957,
+    "train_data": 1.3562862251486096,
+    "train_angular_physics": 0.2950608200260571,
+    "train_horizontal_physics": 19.846057108470372,
+    "train_physics_by_activity": {
+      "A08_WALK": 7.756953120231628,
+      "A09_SITSTAND": 2.579416198115195,
+      "A10": 36.78388060493903,
+      "A13": 18.618127955840183,
+      "A11": 27.024875268936157,
+      "A12": 31.676197184168775,
+      "A08_TUG": 25.74292593735915
+    },
+    "validation_forecast_mse": 1.1709674917591306,
+    "validation_fall_forecast_mse": 0.7510336951352656,
+    "validation_adl_forecast_mse": 1.8428615663573147,
+    "physics_to_data_gradient_ratio": 0.010265268814921057
+  },
+  {
+    "epoch": 11,
+    "current_physics_weight": 0.0011,
+    "train_loss": 1.2438578145844597,
+    "train_data": 1.2264256043093544,
+    "train_angular_physics": 0.24329179035765783,
+    "train_horizontal_physics": 15.604177692958286,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.572799040721013,
+      "A09_SITSTAND": 2.8061574901695603,
+      "A10": 29.983490993579228,
+      "A11": 18.321492579579353,
+      "A12": 20.92749996139453,
+      "A13": 18.520372602674698,
+      "A08_TUG": 21.262765765190125
+    },
+    "validation_forecast_mse": 1.5750597794468588,
+    "validation_fall_forecast_mse": 1.3121935073286295,
+    "validation_adl_forecast_mse": 1.9956458148360252
+  },
+  {
+    "epoch": 12,
+    "current_physics_weight": 0.0012,
+    "train_loss": 1.2219050662858146,
+    "train_data": 1.1989946518625532,
+    "train_angular_physics": 0.27222531139850614,
+    "train_horizontal_physics": 18.819778183528356,
+    "train_physics_by_activity": {
+      "A10": 23.501038923859596,
+      "A11": 44.51357922516763,
+      "A12": 28.80857358276844,
+      "A13": 18.27614462852478,
+      "A08_WALK": 6.906783208847046,
+      "A09_SITSTAND": 1.887083406801577,
+      "A08_TUG": 22.153284814622666
+    },
+    "validation_forecast_mse": 1.697639756477796,
+    "validation_fall_forecast_mse": 1.5095347673632205,
+    "validation_adl_forecast_mse": 1.9986077390611172
+  },
+  {
+    "epoch": 13,
+    "current_physics_weight": 0.0013000000000000002,
+    "train_loss": 1.0821257974420275,
+    "train_data": 1.0574224301746913,
+    "train_angular_physics": 0.2519308933189937,
+    "train_horizontal_physics": 18.750656243732998,
+    "train_physics_by_activity": {
+      "A08_WALK": 8.472815223362135,
+      "A09_SITSTAND": 1.6668138631752558,
+      "A08_TUG": 26.733650574317345,
+      "A10": 12.889482170840104,
+      "A11": 33.928287466538364,
+      "A12": 42.67605111598969,
+      "A13": 15.500228705406188
+    },
+    "validation_forecast_mse": 1.2943564145324322,
+    "validation_fall_forecast_mse": 0.8931060918606818,
+    "validation_adl_forecast_mse": 1.9363569308072328
+  },
+  {
+    "epoch": 14,
+    "current_physics_weight": 0.0014000000000000002,
+    "train_loss": 1.2577833362988062,
+    "train_data": 1.2307569537843976,
+    "train_angular_physics": 0.27179179191589353,
+    "train_horizontal_physics": 19.03276891027178,
+    "train_physics_by_activity": {
+      "A10": 27.111283977205556,
+      "A11": 30.928683273237326,
+      "A12": 23.245531034210455,
+      "A13": 18.87197877742626,
+      "A08_WALK": 5.39422359155572,
+      "A09_SITSTAND": 1.6462437031061754,
+      "A08_TUG": 24.798255700331467
+    },
+    "validation_forecast_mse": 1.2370996492604411,
+    "validation_fall_forecast_mse": 0.8992511163776119,
+    "validation_adl_forecast_mse": 1.7776573018729684
+  },
+  {
+    "epoch": 15,
+    "current_physics_weight": 0.0015,
+    "train_loss": 1.0810195446014403,
+    "train_data": 1.0560200563498905,
+    "train_angular_physics": 0.272767579129764,
+    "train_horizontal_physics": 16.393560416357857,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.963512041352012,
+      "A09_SITSTAND": 2.428768355846405,
+      "A10": 13.517740620921055,
+      "A11": 20.956216421723365,
+      "A12": 19.1345843481166,
+      "A13": 29.500194730429815,
+      "A08_TUG": 24.62289545271132
+    },
+    "validation_forecast_mse": 1.4409753311282167,
+    "validation_fall_forecast_mse": 1.004532502614893,
+    "validation_adl_forecast_mse": 2.1392838567495347
+  },
+  {
+    "epoch": 16,
+    "current_physics_weight": 0.0016,
+    "train_loss": 1.076464820759637,
+    "train_data": 1.0575100796563284,
+    "train_angular_physics": 0.23524953510080066,
+    "train_horizontal_physics": 11.611468723842076,
+    "train_physics_by_activity": {
+      "A09_SITSTAND": 2.4079574269633137,
+      "A10": 12.879483785894182,
+      "A11": 17.8016677913256,
+      "A12": 16.657702658445604,
+      "A08_WALK": 7.042856369018555,
+      "A13": 10.7132437646389,
+      "A08_TUG": 25.066420078277588
+    },
+    "validation_forecast_mse": 2.0457965623491847,
+    "validation_fall_forecast_mse": 1.0401771042806405,
+    "validation_adl_forecast_mse": 3.654787695258856
+  },
+  {
+    "epoch": 17,
+    "current_physics_weight": 0.0017000000000000001,
+    "train_loss": 1.5225629789488657,
+    "train_data": 1.498028060368129,
+    "train_angular_physics": 0.2559426320450647,
+    "train_horizontal_physics": 14.176364619391306,
+    "train_physics_by_activity": {
+      "A08_WALK": 8.094233846222913,
+      "A09_SITSTAND": 1.953508874135358,
+      "A08_TUG": 27.232796669006348,
+      "A10": 8.932334657419812,
+      "A11": 31.930713322013617,
+      "A13": 17.546048794473922,
+      "A12": 16.47740175326665
+    },
+    "validation_forecast_mse": 2.1416419020209174,
+    "validation_fall_forecast_mse": 1.1084924560273066,
+    "validation_adl_forecast_mse": 3.7946810156106947
+  },
+  {
+    "epoch": 18,
+    "current_physics_weight": 0.0018,
+    "train_loss": 1.1309347016470772,
+    "train_data": 1.1079173505306243,
+    "train_angular_physics": 0.27609960181372506,
+    "train_horizontal_physics": 12.511319821221488,
+    "train_physics_by_activity": {
+      "A08_WALK": 8.75506780403001,
+      "A09_SITSTAND": 2.2574595184996724,
+      "A10": 18.96927573130681,
+      "A11": 17.246664252132177,
+      "A12": 12.431384450859493,
+      "A13": 16.021759168306986,
+      "A08_TUG": 24.720346093177795
+    },
+    "validation_forecast_mse": 1.9052216046656936,
+    "validation_fall_forecast_mse": 1.2324036668908471,
+    "validation_adl_forecast_mse": 2.981730305105448
+  },
+  {
+    "epoch": 19,
+    "current_physics_weight": 0.0019,
+    "train_loss": 1.1131203174591064,
+    "train_data": 1.0841403220381056,
+    "train_angular_physics": 0.28538655808993746,
+    "train_horizontal_physics": 14.967245599201748,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.862796573638916,
+      "A09_SITSTAND": 2.438551386197408,
+      "A11": 24.87219826541841,
+      "A12": 15.719927173394423,
+      "A13": 20.646948649333073,
+      "A08_TUG": 23.98865966796875,
+      "A10": 18.079910106491297
+    },
+    "validation_forecast_mse": 3.2039611022203016,
+    "validation_fall_forecast_mse": 0.8471579182194546,
+    "validation_adl_forecast_mse": 6.974846196621657
+  },
+  {
+    "epoch": 20,
+    "current_physics_weight": 0.002,
+    "train_loss": 1.2093980669975282,
+    "train_data": 1.182669084412711,
+    "train_angular_physics": 0.2668505366359438,
+    "train_horizontal_physics": 13.09763663155692,
+    "train_physics_by_activity": {
+      "A08_WALK": 7.52064134819167,
+      "A09_SITSTAND": 2.1447775016228356,
+      "A10": 18.48527760545795,
+      "A13": 13.571353935382582,
+      "A11": 22.58273257315159,
+      "A12": 13.813893188600955,
+      "A08_TUG": 28.599450945854187
+    },
+    "validation_forecast_mse": 2.7149592054100373,
+    "validation_fall_forecast_mse": 1.200451418493564,
+    "validation_adl_forecast_mse": 5.138171664476395,
+    "physics_to_data_gradient_ratio": 0.010650954699910262
+  },
+  {
+    "epoch": 21,
+    "current_physics_weight": 0.0021,
+    "train_loss": 0.9415780484676362,
+    "train_data": 0.9138353960854667,
+    "train_angular_physics": 0.2747874724013465,
+    "train_horizontal_physics": 12.936000769478934,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.774617156386375,
+      "A10": 16.6094478920654,
+      "A11": 20.84842805504799,
+      "A13": 15.66322448849678,
+      "A09_SITSTAND": 2.4437153053283693,
+      "A12": 12.554739003181458,
+      "A08_TUG": 27.067075490951538
+    },
+    "validation_forecast_mse": 2.446337542955119,
+    "validation_fall_forecast_mse": 1.1291930882027372,
+    "validation_adl_forecast_mse": 4.553768670558929
+  },
+  {
+    "epoch": 22,
+    "current_physics_weight": 0.0022,
+    "train_loss": 1.1354179799556732,
+    "train_data": 1.1107419414179667,
+    "train_angular_physics": 0.25070988472018924,
+    "train_horizontal_physics": 10.965670497076852,
+    "train_physics_by_activity": {
+      "A09_SITSTAND": 2.0671256112641303,
+      "A10": 9.365106844291505,
+      "A11": 12.248260028246376,
+      "A12": 19.489563087622326,
+      "A13": 13.317977567336388,
+      "A08_WALK": 6.1435656118392945,
+      "A08_TUG": 23.426168547736275
+    },
+    "validation_forecast_mse": 4.940584368478411,
+    "validation_fall_forecast_mse": 0.7829996663456161,
+    "validation_adl_forecast_mse": 11.592719891890884
+  },
+  {
+    "epoch": 23,
+    "current_physics_weight": 0.0023,
+    "train_loss": 1.0320586391857691,
+    "train_data": 1.002964917251042,
+    "train_angular_physics": 0.26603383336748393,
+    "train_horizontal_physics": 12.383411802564348,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.540508806705475,
+      "A09_SITSTAND": 2.7531972760739536,
+      "A11": 18.977599210788807,
+      "A12": 18.358849007774282,
+      "A13": 7.845676179230213,
+      "A10": 17.42735430462794,
+      "A08_TUG": 22.203049399636008
+    },
+    "validation_forecast_mse": 12.751842128160673,
+    "validation_fall_forecast_mse": 0.8592746557978291,
+    "validation_adl_forecast_mse": 31.77995008394122
+  },
+  {
+    "epoch": 24,
+    "current_physics_weight": 0.0024,
+    "train_loss": 1.1389011664049966,
+    "train_data": 1.1138414178575788,
+    "train_angular_physics": 0.2828209632209369,
+    "train_horizontal_physics": 10.158739154679434,
+    "train_physics_by_activity": {
+      "A08_WALK": 7.380531357180688,
+      "A09_SITSTAND": 1.677481126288573,
+      "A10": 11.344889478757977,
+      "A11": 16.978475144477905,
+      "A12": 13.3948649702401,
+      "A13": 11.734953059090508,
+      "A08_TUG": 22.588519763946532
+    },
+    "validation_forecast_mse": 12.389225281335605,
+    "validation_fall_forecast_mse": 0.8236176776078841,
+    "validation_adl_forecast_mse": 30.894197447299955
+  },
+  {
+    "epoch": 25,
+    "current_physics_weight": 0.0025,
+    "train_loss": 1.1363341850893838,
+    "train_data": 1.109704908302852,
+    "train_angular_physics": 0.2580313799636705,
+    "train_horizontal_physics": 10.393675116130284,
+    "train_physics_by_activity": {
+      "A08_WALK": 8.672349624011828,
+      "A09_SITSTAND": 1.9818481355905533,
+      "A10": 8.239450105914363,
+      "A12": 13.81857211947441,
+      "A13": 9.953710070678166,
+      "A08_TUG": 20.43976553281148,
+      "A11": 16.56241036630396
+    },
+    "validation_forecast_mse": 9.572407196166042,
+    "validation_fall_forecast_mse": 0.7353343175568927,
+    "validation_adl_forecast_mse": 23.71172380194068
+  },
+  {
+    "epoch": 26,
+    "current_physics_weight": 0.0026000000000000003,
+    "train_loss": 1.0676651886531285,
+    "train_data": 1.0358225311551774,
+    "train_angular_physics": 0.2719596600958279,
+    "train_horizontal_physics": 11.97521698474884,
+    "train_physics_by_activity": {
+      "A09_SITSTAND": 2.0153452853361764,
+      "A10": 12.27898805146968,
+      "A11": 20.561410618424414,
+      "A12": 12.653267460209983,
+      "A13": 10.7893728017807,
+      "A08_TUG": 23.867346491132462,
+      "A08_WALK": 7.354728026390076
+    },
+    "validation_forecast_mse": 5.683447988302661,
+    "validation_fall_forecast_mse": 0.904857133096084,
+    "validation_adl_forecast_mse": 13.329193356633187
+  },
+  {
+    "epoch": 27,
+    "current_physics_weight": 0.0027,
+    "train_loss": 0.8817813277244568,
+    "train_data": 0.8505273376192365,
+    "train_angular_physics": 0.2806489774159023,
+    "train_horizontal_physics": 11.29490098953247,
+    "train_physics_by_activity": {
+      "A08_WALK": 8.342527704854165,
+      "A09_SITSTAND": 3.1728348985866264,
+      "A10": 12.93877140349812,
+      "A11": 17.442472617356824,
+      "A12": 13.070599713108756,
+      "A13": 12.78774517734668,
+      "A08_TUG": 19.75992567198617
+    },
+    "validation_forecast_mse": 15.505896090897611,
+    "validation_fall_forecast_mse": 0.8132075654497992,
+    "validation_adl_forecast_mse": 39.01419773161412
+  },
+  {
+    "epoch": 28,
+    "current_physics_weight": 0.0028000000000000004,
+    "train_loss": 1.1003120635237014,
+    "train_data": 1.0711365946701594,
+    "train_angular_physics": 0.27037347640310017,
+    "train_horizontal_physics": 10.149433476584298,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.609570459083274,
+      "A09_SITSTAND": 3.1045886506636937,
+      "A12": 12.472132004797459,
+      "A13": 11.789270754754543,
+      "A10": 12.818893012180924,
+      "A11": 14.085325480438769,
+      "A08_TUG": 25.2700777053833
+    },
+    "validation_forecast_mse": 13.538462156697344,
+    "validation_fall_forecast_mse": 0.7195622584006439,
+    "validation_adl_forecast_mse": 34.04870199397207
+  },
+  {
+    "epoch": 29,
+    "current_physics_weight": 0.0029,
+    "train_loss": 0.9745762927191598,
+    "train_data": 0.944694602063724,
+    "train_angular_physics": 0.29264343104192186,
+    "train_horizontal_physics": 10.011388410840716,
+    "train_physics_by_activity": {
+      "A09_SITSTAND": 1.6091943713171142,
+      "A10": 9.172433125584021,
+      "A11": 16.37141888645979,
+      "A12": 13.27505815912176,
+      "A13": 9.866936582106131,
+      "A08_TUG": 20.51332846554843,
+      "A08_WALK": 7.957525307481939
+    },
+    "validation_forecast_mse": 10.584111785528082,
+    "validation_fall_forecast_mse": 0.9187800250675839,
+    "validation_adl_forecast_mse": 26.04864260226488
+  },
+  {
+    "epoch": 30,
+    "current_physics_weight": 0.003,
+    "train_loss": 0.9054936647415162,
+    "train_data": 0.8737183971064432,
+    "train_angular_physics": 0.29326538486140113,
+    "train_horizontal_physics": 10.298490708214896,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.5277324089637165,
+      "A09_SITSTAND": 2.983744354918599,
+      "A11": 15.381897428554707,
+      "A12": 10.02352492014567,
+      "A13": 11.117278263524726,
+      "A10": 8.644471934065223,
+      "A08_TUG": 22.723410239586464
+    },
+    "validation_forecast_mse": 14.833271427156452,
+    "validation_fall_forecast_mse": 0.7692863498659184,
+    "validation_adl_forecast_mse": 37.33564755082131,
+    "physics_to_data_gradient_ratio": 0.026353311649265833
+  },
+  {
+    "epoch": 31,
+    "current_physics_weight": 0.0031,
+    "train_loss": 0.9954094163009098,
+    "train_data": 0.9647158971854619,
+    "train_angular_physics": 0.30693509025233134,
+    "train_horizontal_physics": 9.594201006208147,
+    "train_physics_by_activity": {
+      "A08_WALK": 8.551232196666577,
+      "A09_SITSTAND": 2.584468610908674,
+      "A10": 8.847638521682132,
+      "A11": 18.210958001428637,
+      "A12": 8.455166438111553,
+      "A13": 8.194273027880438,
+      "A08_TUG": 20.34111785888672
+    },
+    "validation_forecast_mse": 6.362222960495796,
+    "validation_fall_forecast_mse": 0.8947432385136684,
+    "validation_adl_forecast_mse": 15.110190515667199
+  },
+  {
+    "epoch": 32,
+    "current_physics_weight": 0.0032,
+    "train_loss": 0.8743381006377083,
+    "train_data": 0.8423926451376507,
+    "train_angular_physics": 0.3186554580926895,
+    "train_horizontal_physics": 9.664303452628,
+    "train_physics_by_activity": {
+      "A09_SITSTAND": 1.755834418124166,
+      "A10": 11.732058902581533,
+      "A11": 12.292838866215037,
+      "A13": 8.163107973337173,
+      "A08_WALK": 6.931787443161011,
+      "A08_TUG": 22.440640661451553,
+      "A12": 11.627263422195728
+    },
+    "validation_forecast_mse": 12.016485206940425,
+    "validation_fall_forecast_mse": 0.8764132649404928,
+    "validation_adl_forecast_mse": 29.840600314140318
+  },
+  {
+    "epoch": 33,
+    "current_physics_weight": 0.0033000000000000004,
+    "train_loss": 0.8760865577629634,
+    "train_data": 0.8531407799039569,
+    "train_angular_physics": 0.2382309345262391,
+    "train_horizontal_physics": 6.715037018912179,
+    "train_physics_by_activity": {
+      "A09_SITSTAND": 2.1533060323807502,
+      "A08_TUG": 17.121665954589844,
+      "A10": 7.802215134518014,
+      "A12": 5.1947473978996275,
+      "A13": 4.705550038814545,
+      "A08_WALK": 6.504921627044678,
+      "A11": 12.635858865380287
+    },
+    "validation_forecast_mse": 5.934874140046156,
+    "validation_fall_forecast_mse": 0.7451894288494563,
+    "validation_adl_forecast_mse": 14.238369677960872
+  },
+  {
+    "epoch": 34,
+    "current_physics_weight": 0.0034000000000000002,
+    "train_loss": 0.9288500666618347,
+    "train_data": 0.9000215040785926,
+    "train_angular_physics": 0.3094934518848147,
+    "train_horizontal_physics": 8.169496212686811,
+    "train_physics_by_activity": {
+      "A08_WALK": 8.934735157273032,
+      "A09_SITSTAND": 2.031078208770071,
+      "A11": 8.698784496200581,
+      "A13": 8.598594112829728,
+      "A12": 9.55642287377958,
+      "A10": 9.240390388125723,
+      "A08_TUG": 18.708115763134426
+    },
+    "validation_forecast_mse": 7.808911116664799,
+    "validation_fall_forecast_mse": 0.7946194293210282,
+    "validation_adl_forecast_mse": 19.031777816414834
+  },
+  {
+    "epoch": 35,
+    "current_physics_weight": 0.0034999999999999996,
+    "train_loss": 0.9500927746295929,
+    "train_data": 0.9222761375563485,
+    "train_angular_physics": 0.2980796139155115,
+    "train_horizontal_physics": 7.649530431202479,
+    "train_physics_by_activity": {
+      "A09_SITSTAND": 2.0271112940929554,
+      "A10": 7.190901435517635,
+      "A11": 8.284694200780775,
+      "A13": 8.856562013626098,
+      "A08_WALK": 7.953250842435019,
+      "A12": 9.380620261797539,
+      "A08_TUG": 19.197637644681063
+    },
+    "validation_forecast_mse": 26.627614991868345,
+    "validation_fall_forecast_mse": 0.7986834771698341,
+    "validation_adl_forecast_mse": 67.95390541538596
+  },
+  {
+    "epoch": 36,
+    "current_physics_weight": 0.0036,
+    "train_loss": 0.7587975331715175,
+    "train_data": 0.7294249815600259,
+    "train_angular_physics": 0.3234741057668413,
+    "train_horizontal_physics": 7.835565260478428,
+    "train_physics_by_activity": {
+      "A09_SITSTAND": 2.835216577236469,
+      "A08_TUG": 18.793727656205494,
+      "A10": 5.71968987690551,
+      "A11": 12.51660733814201,
+      "A13": 8.486169525555201,
+      "A12": 5.510119175910949,
+      "A08_WALK": 7.588853402571245
+    },
+    "validation_forecast_mse": 1.7770694391754192,
+    "validation_fall_forecast_mse": 0.9742754633693644,
+    "validation_adl_forecast_mse": 3.061539800465107
+  },
+  {
+    "epoch": 37,
+    "current_physics_weight": 0.0037,
+    "train_loss": 0.8237959776605879,
+    "train_data": 0.7990245120865959,
+    "train_angular_physics": 0.2992077989237649,
+    "train_horizontal_physics": 6.395782314028058,
+    "train_physics_by_activity": {
+      "A08_WALK": 7.229963357631977,
+      "A09_SITSTAND": 2.479911561012268,
+      "A10": 3.5927175011199255,
+      "A11": 7.501242370931087,
+      "A13": 6.540963128209114,
+      "A12": 7.011206401245935,
+      "A08_TUG": 17.996350838587833
+    },
+    "validation_forecast_mse": 2.795665181724307,
+    "validation_fall_forecast_mse": 0.8095887192680191,
+    "validation_adl_forecast_mse": 5.9733875216543675
+  },
+  {
+    "epoch": 38,
+    "current_physics_weight": 0.0038,
+    "train_loss": 1.0040643564292362,
+    "train_data": 0.9789958000183105,
+    "train_angular_physics": 0.29667446166276934,
+    "train_horizontal_physics": 6.300315856933594,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.324808332655165,
+      "A10": 4.4215930458158255,
+      "A11": 7.895818135252705,
+      "A12": 4.870568282604218,
+      "A09_SITSTAND": 2.7105813338643028,
+      "A08_TUG": 17.852529417384755,
+      "A13": 8.061115851769081
+    },
+    "validation_forecast_mse": 2.3748068729988656,
+    "validation_fall_forecast_mse": 0.831037508812733,
+    "validation_adl_forecast_mse": 4.844837855696678
+  },
+  {
+    "epoch": 39,
+    "current_physics_weight": 0.0039000000000000003,
+    "train_loss": 0.8261898721967424,
+    "train_data": 0.8003228911331721,
+    "train_angular_physics": 0.2975536380495344,
+    "train_horizontal_physics": 6.3350058419363835,
+    "train_physics_by_activity": {
+      "A09_SITSTAND": 1.7116475016982466,
+      "A10": 4.089257772040108,
+      "A11": 7.988375649546032,
+      "A13": 7.2609819297132825,
+      "A08_WALK": 7.429516971111298,
+      "A12": 5.0029057575308755,
+      "A08_TUG": 17.987200315182026
+    },
+    "validation_forecast_mse": 3.120202235165888,
+    "validation_fall_forecast_mse": 0.7555609091728306,
+    "validation_adl_forecast_mse": 6.90362835675478
+  },
+  {
+    "epoch": 40,
+    "current_physics_weight": 0.004,
+    "train_loss": 0.7422809720039367,
+    "train_data": 0.7141685145241874,
+    "train_angular_physics": 0.3316695983920779,
+    "train_horizontal_physics": 6.696445444652013,
+    "train_physics_by_activity": {
+      "A09_SITSTAND": 1.8477690758613439,
+      "A10": 3.88992525715577,
+      "A11": 7.83410726913384,
+      "A12": 5.577255173371388,
+      "A13": 6.972388855616251,
+      "A08_TUG": 20.157501101493835,
+      "A08_WALK": 6.528426826000214
+    },
+    "validation_forecast_mse": 8.652396122098732,
+    "validation_fall_forecast_mse": 0.7936589718175431,
+    "validation_adl_forecast_mse": 21.226375562548636,
+    "physics_to_data_gradient_ratio": 0.042787799450805214
+  },
+  {
+    "epoch": 41,
+    "current_physics_weight": 0.0040999999999999995,
+    "train_loss": 0.8169477326529366,
+    "train_data": 0.7948546818324498,
+    "train_angular_physics": 0.27898158835513254,
+    "train_horizontal_physics": 5.109568187168667,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.315564018029433,
+      "A09_SITSTAND": 2.040841484069824,
+      "A08_TUG": 15.98770516058978,
+      "A10": 2.2469420317899096,
+      "A11": 5.1340875107174115,
+      "A12": 3.9130521527043096,
+      "A13": 6.07655313372612
+    },
+    "validation_forecast_mse": 15.197132102266336,
+    "validation_fall_forecast_mse": 0.8144174948955576,
+    "validation_adl_forecast_mse": 38.20947547405958
+  },
+  {
+    "epoch": 42,
+    "current_physics_weight": 0.0042,
+    "train_loss": 1.1724891015461514,
+    "train_data": 1.1507538957255228,
+    "train_angular_physics": 0.2731421389750072,
+    "train_horizontal_physics": 4.901905151775905,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.038986573219299,
+      "A09_SITSTAND": 1.737742045830036,
+      "A11": 4.726936798010554,
+      "A13": 7.2291008692521315,
+      "A10": 4.185313730190198,
+      "A12": 4.199642515608242,
+      "A08_TUG": 20.555958032608032
+    },
+    "validation_forecast_mse": 5.401767854387753,
+    "validation_fall_forecast_mse": 0.8458815256056065,
+    "validation_adl_forecast_mse": 12.691185980439187
+  },
+  {
+    "epoch": 43,
+    "current_physics_weight": 0.0043,
+    "train_loss": 0.8642450392246246,
+    "train_data": 0.8369595638343266,
+    "train_angular_physics": 0.3131012903792518,
+    "train_horizontal_physics": 6.0323589869907925,
+    "train_physics_by_activity": {
+      "A08_WALK": 7.026840241059013,
+      "A09_SITSTAND": 1.9043300119893891,
+      "A12": 5.914363002777099,
+      "A13": 6.117894963576243,
+      "A10": 2.65885472378653,
+      "A11": 7.313913254902281,
+      "A08_TUG": 20.471962179456437
+    },
+    "validation_forecast_mse": 6.243158341036775,
+    "validation_fall_forecast_mse": 0.7311408844000349,
+    "validation_adl_forecast_mse": 15.06238627165556
+  },
+  {
+    "epoch": 44,
+    "current_physics_weight": 0.0044,
+    "train_loss": 0.8853089068617139,
+    "train_data": 0.8591747965131488,
+    "train_angular_physics": 0.2959157511591911,
+    "train_horizontal_physics": 5.643655616896493,
+    "train_physics_by_activity": {
+      "A09_SITSTAND": 2.5080079770088197,
+      "A08_TUG": 19.224687099456787,
+      "A10": 2.7612453952262346,
+      "A12": 5.709271673645292,
+      "A13": 6.011303051754281,
+      "A11": 6.128476675728272,
+      "A08_WALK": 7.640985558430354
+    },
+    "validation_forecast_mse": 5.811215505658243,
+    "validation_fall_forecast_mse": 0.8288144803994024,
+    "validation_adl_forecast_mse": 13.78305714607239
+  },
+  {
+    "epoch": 45,
+    "current_physics_weight": 0.0045000000000000005,
+    "train_loss": 0.985445944752012,
+    "train_data": 0.9600446377481733,
+    "train_angular_physics": 0.3190215677022934,
+    "train_horizontal_physics": 5.325713089534214,
+    "train_physics_by_activity": {
+      "A08_WALK": 8.598727420524314,
+      "A09_SITSTAND": 1.4942051547544974,
+      "A10": 3.4301832892276622,
+      "A12": 5.645765559031413,
+      "A13": 5.974287276084606,
+      "A11": 4.695874492669928,
+      "A08_TUG": 18.205858442518448
+    },
+    "validation_forecast_mse": 8.121538224682594,
+    "validation_fall_forecast_mse": 0.9177135195272665,
+    "validation_adl_forecast_mse": 19.647657752931117
+  },
+  {
+    "epoch": 46,
+    "current_physics_weight": 0.0046,
+    "train_loss": 0.8209487233843122,
+    "train_data": 0.7963900131838663,
+    "train_angular_physics": 0.3132322383778436,
+    "train_horizontal_physics": 5.025618399892535,
+    "train_physics_by_activity": {
+      "A08_WALK": 7.595742626623674,
+      "A09_SITSTAND": 1.6343520696346576,
+      "A10": 2.0484151515093716,
+      "A11": 6.478488114972909,
+      "A12": 4.1832655514440225,
+      "A13": 5.391342543893391,
+      "A08_TUG": 16.96886881192525
+    },
+    "validation_forecast_mse": 6.041621339540834,
+    "validation_fall_forecast_mse": 0.8521673861735811,
+    "validation_adl_forecast_mse": 14.344747664928438
+  },
+  {
+    "epoch": 47,
+    "current_physics_weight": 0.0047,
+    "train_loss": 0.7315217422587531,
+    "train_data": 0.7084606076989856,
+    "train_angular_physics": 0.31691068496022906,
+    "train_horizontal_physics": 4.589714724676949,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.853798216039484,
+      "A09_SITSTAND": 1.859535918235779,
+      "A08_TUG": 13.584892431894938,
+      "A10": 3.0077029888828597,
+      "A13": 4.611072590717902,
+      "A11": 5.377582776275548,
+      "A12": 4.995941476388411
+    },
+    "validation_forecast_mse": 12.001379189735804,
+    "validation_fall_forecast_mse": 0.8174094293887417,
+    "validation_adl_forecast_mse": 29.895730806291102
+  },
+  {
+    "epoch": 48,
+    "current_physics_weight": 0.0048,
+    "train_loss": 0.9191507850374494,
+    "train_data": 0.8918136698859078,
+    "train_angular_physics": 0.31115637379033223,
+    "train_horizontal_physics": 5.384075318064008,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.779205606533931,
+      "A09_SITSTAND": 1.8750252711276214,
+      "A08_TUG": 17.701518563663257,
+      "A10": 1.812454246323217,
+      "A11": 4.005898047393809,
+      "A12": 4.990070892231805,
+      "A13": 5.859223278968231
+    },
+    "validation_forecast_mse": 6.5876472218487505,
+    "validation_fall_forecast_mse": 0.7154217289450268,
+    "validation_adl_forecast_mse": 15.98320801049471
+  },
+  {
+    "epoch": 49,
+    "current_physics_weight": 0.0049,
+    "train_loss": 0.8432891011238098,
+    "train_data": 0.8199304120881217,
+    "train_angular_physics": 0.2936826863459178,
+    "train_horizontal_physics": 4.473396335329328,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.686894080855629,
+      "A09_SITSTAND": 2.227019197665728,
+      "A08_TUG": 22.21494134267171,
+      "A10": 2.59115587864761,
+      "A11": 4.069615073768156,
+      "A12": 4.361048198663271,
+      "A13": 5.2596303671598434
+    },
+    "validation_forecast_mse": 8.367169720775042,
+    "validation_fall_forecast_mse": 0.6807770653317372,
+    "validation_adl_forecast_mse": 20.665397969484328
+  },
+  {
+    "epoch": 50,
+    "current_physics_weight": 0.005,
+    "train_loss": 0.8137019838605608,
+    "train_data": 0.792614322900772,
+    "train_angular_physics": 0.27711864624704635,
+    "train_horizontal_physics": 3.940413165092468,
+    "train_physics_by_activity": {
+      "A08_WALK": 4.742240778605143,
+      "A09_SITSTAND": 1.5180190151387996,
+      "A10": 2.4253718725272586,
+      "A11": 3.7526761402304354,
+      "A13": 4.424980207725808,
+      "A12": 4.148422348499298,
+      "A08_TUG": 15.50539861785041
+    },
+    "validation_forecast_mse": 15.155637385194693,
+    "validation_fall_forecast_mse": 0.6412880476796999,
+    "validation_adl_forecast_mse": 38.37859632521868,
+    "physics_to_data_gradient_ratio": 0.02525996950344773
+  },
+  {
+    "epoch": 51,
+    "current_physics_weight": 0.0051,
+    "train_loss": 0.6213062414101191,
+    "train_data": 0.5973851237978254,
+    "train_angular_physics": 0.28600675421101707,
+    "train_horizontal_physics": 4.404408698422568,
+    "train_physics_by_activity": {
+      "A09_SITSTAND": 1.635661271902231,
+      "A08_TUG": 17.675081719954807,
+      "A10": 1.6586145918284143,
+      "A12": 4.375681230655084,
+      "A13": 4.431318349071911,
+      "A08_WALK": 6.687357254028321,
+      "A11": 3.0877709059935547
+    },
+    "validation_forecast_mse": 13.857371228255143,
+    "validation_fall_forecast_mse": 0.5985248301333437,
+    "validation_adl_forecast_mse": 35.07152546525002
+  },
+  {
+    "epoch": 52,
+    "current_physics_weight": 0.005200000000000001,
+    "train_loss": 0.794317375762122,
+    "train_data": 0.7700001452650342,
+    "train_angular_physics": 0.30251703006880626,
+    "train_horizontal_physics": 4.373872821671622,
+    "train_physics_by_activity": {
+      "A08_WALK": 8.177931680679322,
+      "A09_SITSTAND": 1.4578693022330602,
+      "A11": 3.2967802004321762,
+      "A12": 4.156636547297239,
+      "A13": 4.596809601783752,
+      "A10": 1.85035202310731,
+      "A08_TUG": 17.783216671510175
+    },
+    "validation_forecast_mse": 13.401232438687332,
+    "validation_fall_forecast_mse": 0.6313097367684046,
+    "validation_adl_forecast_mse": 33.833108761757615
+  },
+  {
+    "epoch": 53,
+    "current_physics_weight": 0.0053,
+    "train_loss": 0.7909621366432735,
+    "train_data": 0.7679167219570705,
+    "train_angular_physics": 0.29604324102401736,
+    "train_horizontal_physics": 4.052149612562997,
+    "train_physics_by_activity": {
+      "A08_WALK": 5.502624294587544,
+      "A09_SITSTAND": 1.9062240038599287,
+      "A10": 1.598424557596445,
+      "A13": 4.261231784162851,
+      "A08_TUG": 14.767877358656664,
+      "A11": 4.629319274867022,
+      "A12": 3.495912174383799
+    },
+    "validation_forecast_mse": 14.100178475257678,
+    "validation_fall_forecast_mse": 0.8960006448129814,
+    "validation_adl_forecast_mse": 35.22686300396919
+  },
+  {
+    "epoch": 54,
+    "current_physics_weight": 0.0054,
+    "train_loss": 0.7801199461732592,
+    "train_data": 0.7577450862952642,
+    "train_angular_physics": 0.29636067364897045,
+    "train_horizontal_physics": 3.847131221635001,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.789322490692139,
+      "A10": 2.0952464329699674,
+      "A11": 4.584506048372498,
+      "A13": 5.069136313029698,
+      "A09_SITSTAND": 1.31375193297863,
+      "A12": 4.051118055215249,
+      "A08_TUG": 11.0326292855399
+    },
+    "validation_forecast_mse": 16.68374359167348,
+    "validation_fall_forecast_mse": 1.064606504995997,
+    "validation_adl_forecast_mse": 41.674362930357454
+  },
+  {
+    "epoch": 55,
+    "current_physics_weight": 0.0055000000000000005,
+    "train_loss": 0.6493798941373825,
+    "train_data": 0.6232060636792864,
+    "train_angular_physics": 0.3211038410663605,
+    "train_horizontal_physics": 4.437774089404515,
+    "train_physics_by_activity": {
+      "A08_WALK": 8.817909841537476,
+      "A09_SITSTAND": 2.5138464975357055,
+      "A10": 2.1952444127312414,
+      "A11": 3.6023077104861536,
+      "A13": 3.83525517086188,
+      "A12": 3.975682258605957,
+      "A08_TUG": 14.79026307463646
+    },
+    "validation_forecast_mse": 18.390471642829766,
+    "validation_fall_forecast_mse": 0.9165399727760815,
+    "validation_adl_forecast_mse": 46.34876231491565
+  },
+  {
+    "epoch": 56,
+    "current_physics_weight": 0.005600000000000001,
+    "train_loss": 0.6900576731988362,
+    "train_data": 0.6674615868500301,
+    "train_angular_physics": 0.29658792678798945,
+    "train_horizontal_physics": 3.7384276492255073,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.665243983268738,
+      "A09_SITSTAND": 1.8205472628275554,
+      "A10": 1.7207938183261,
+      "A12": 4.527869758782564,
+      "A11": 3.7491301651354187,
+      "A13": 3.8035943375693426,
+      "A08_TUG": 16.147835540771485
+    },
+    "validation_forecast_mse": 30.080008896404447,
+    "validation_fall_forecast_mse": 0.6287814602605067,
+    "validation_adl_forecast_mse": 77.20197279423476
+  },
+  {
+    "epoch": 57,
+    "current_physics_weight": 0.005699999999999999,
+    "train_loss": 0.623414432150977,
+    "train_data": 0.599455829177584,
+    "train_angular_physics": 0.3047823454652514,
+    "train_horizontal_physics": 3.8984823635646273,
+    "train_physics_by_activity": {
+      "A08_WALK": 7.385583359619667,
+      "A09_SITSTAND": 1.6804498646940504,
+      "A10": 1.811017363465258,
+      "A12": 4.082490901152293,
+      "A08_TUG": 17.389808654785156,
+      "A11": 3.1622480016946795,
+      "A13": 4.045921792154727
+    },
+    "validation_forecast_mse": 22.218627796049873,
+    "validation_fall_forecast_mse": 0.5963098940672353,
+    "validation_adl_forecast_mse": 56.814336439222096
+  },
+  {
+    "epoch": 58,
+    "current_physics_weight": 0.0058,
+    "train_loss": 0.6455711764948708,
+    "train_data": 0.622047027519771,
+    "train_angular_physics": 0.3126645496913365,
+    "train_horizontal_physics": 3.743222645350865,
+    "train_physics_by_activity": {
+      "A08_WALK": 4.795909786224366,
+      "A11": 2.409078695412193,
+      "A12": 4.47571078936259,
+      "A13": 6.278714164098104,
+      "A09_SITSTAND": 1.3001171946525574,
+      "A10": 1.7426863058373845,
+      "A08_TUG": 13.57921552658081
+    },
+    "validation_forecast_mse": 10.234076611072018,
+    "validation_fall_forecast_mse": 0.666340711254937,
+    "validation_adl_forecast_mse": 25.542454050779344
+  },
+  {
+    "epoch": 59,
+    "current_physics_weight": 0.0059,
+    "train_loss": 0.7733576689447675,
+    "train_data": 0.746779574240957,
+    "train_angular_physics": 0.30398437891687663,
+    "train_horizontal_physics": 4.2007781607764105,
+    "train_physics_by_activity": {
+      "A08_WALK": 5.001193310533251,
+      "A09_SITSTAND": 1.7600340790770672,
+      "A10": 1.9343128889799117,
+      "A12": 4.442093034585317,
+      "A08_TUG": 15.113859023366656,
+      "A11": 3.933348496258259,
+      "A13": 4.152306620279948
+    },
+    "validation_forecast_mse": 18.33596034754927,
+    "validation_fall_forecast_mse": 0.6251289649866522,
+    "validation_adl_forecast_mse": 46.673290559649466
+  },
+  {
+    "epoch": 60,
+    "current_physics_weight": 0.006,
+    "train_loss": 0.8256126616682326,
+    "train_data": 0.7970450912203108,
+    "train_angular_physics": 0.2960864631193025,
+    "train_horizontal_physics": 4.465175553730556,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.560358860663006,
+      "A10": 1.837377758026123,
+      "A11": 2.7696626505681445,
+      "A12": 3.9461720954804194,
+      "A13": 5.031285239590539,
+      "A09_SITSTAND": 1.0349590532157733,
+      "A08_TUG": 18.577641267042893
+    },
+    "validation_forecast_mse": 10.541988739294883,
+    "validation_fall_forecast_mse": 0.6324797040472427,
+    "validation_adl_forecast_mse": 26.397203195691112,
+    "physics_to_data_gradient_ratio": 0.01870469310339144
+  },
+  {
+    "epoch": 61,
+    "current_physics_weight": 0.0061,
+    "train_loss": 0.6631078439099448,
+    "train_data": 0.6359109533684594,
+    "train_angular_physics": 0.31977794894150324,
+    "train_horizontal_physics": 4.138729274272919,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.415612236313198,
+      "A09_SITSTAND": 1.365621211805514,
+      "A10": 1.7745911172032356,
+      "A11": 2.839261133472125,
+      "A12": 4.730084785393307,
+      "A08_TUG": 21.210434436798096,
+      "A13": 5.256489807909185
+    },
+    "validation_forecast_mse": 25.586311998992013,
+    "validation_fall_forecast_mse": 0.6889240818563849,
+    "validation_adl_forecast_mse": 65.42213266640901
+  },
+  {
+    "epoch": 62,
+    "current_physics_weight": 0.0062,
+    "train_loss": 0.594010135105678,
+    "train_data": 0.564739066362381,
+    "train_angular_physics": 0.33749640669141495,
+    "train_horizontal_physics": 4.3836432235581535,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.828136170903842,
+      "A09_SITSTAND": 1.52966343071954,
+      "A08_TUG": 16.84223382671674,
+      "A10": 1.7719994209430836,
+      "A11": 2.374906355371842,
+      "A12": 5.404063059733464,
+      "A13": 5.817313817040674
+    },
+    "validation_forecast_mse": 19.693852087807578,
+    "validation_fall_forecast_mse": 0.6328175914629052,
+    "validation_adl_forecast_mse": 50.19150728195906
+  },
+  {
+    "epoch": 63,
+    "current_physics_weight": 0.0063,
+    "train_loss": 0.7936897260802133,
+    "train_data": 0.7660851567983628,
+    "train_angular_physics": 0.3045195932899203,
+    "train_horizontal_physics": 4.077158328465053,
+    "train_physics_by_activity": {
+      "A08_WALK": 5.6320835064197405,
+      "A09_SITSTAND": 2.8190420391382993,
+      "A08_TUG": 16.276617646217346,
+      "A10": 1.4989444693922997,
+      "A11": 2.910834831113999,
+      "A12": 4.04540126140301,
+      "A13": 4.1434218264543095
+    },
+    "validation_forecast_mse": 37.76542965232944,
+    "validation_fall_forecast_mse": 0.6408470551793775,
+    "validation_adl_forecast_mse": 97.16476180776954
+  },
+  {
+    "epoch": 64,
+    "current_physics_weight": 0.0064,
+    "train_loss": 0.5918104397399085,
+    "train_data": 0.5624572234494346,
+    "train_angular_physics": 0.33030547201633453,
+    "train_horizontal_physics": 4.256135531834194,
+    "train_physics_by_activity": {
+      "A09_SITSTAND": 1.5911832784230893,
+      "A10": 1.8395954397107874,
+      "A11": 2.8517535960784666,
+      "A12": 4.752101906140646,
+      "A13": 4.914526674747467,
+      "A08_WALK": 6.190846649805705,
+      "A08_TUG": 17.179582675298054
+    },
+    "validation_forecast_mse": 37.9780845242242,
+    "validation_fall_forecast_mse": 0.7250448914555212,
+    "validation_adl_forecast_mse": 97.5829479366541
+  },
+  {
+    "epoch": 65,
+    "current_physics_weight": 0.006500000000000001,
+    "train_loss": 0.6193519192082542,
+    "train_data": 0.5893106205122811,
+    "train_angular_physics": 0.32597075487886157,
+    "train_horizontal_physics": 4.295766861098153,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.0272776669469375,
+      "A09_SITSTAND": 1.4541912203033764,
+      "A10": 2.1377593589865644,
+      "A11": 3.468977117538452,
+      "A12": 4.41731287751879,
+      "A13": 4.688714675605297,
+      "A08_TUG": 16.029269456863403
+    },
+    "validation_forecast_mse": 25.70947945157591,
+    "validation_fall_forecast_mse": 1.0334651903171714,
+    "validation_adl_forecast_mse": 65.19110226958989
+  },
+  {
+    "epoch": 66,
+    "current_physics_weight": 0.006600000000000001,
+    "train_loss": 0.6023849566067968,
+    "train_data": 0.5753736600279808,
+    "train_angular_physics": 0.3202087287391935,
+    "train_horizontal_physics": 3.772411220414298,
+    "train_physics_by_activity": {
+      "A08_WALK": 5.632141690987807,
+      "A09_SITSTAND": 1.8401502987434124,
+      "A08_TUG": 16.523847103118896,
+      "A10": 2.377719968557358,
+      "A11": 2.655562668465651,
+      "A13": 5.480082542807968,
+      "A12": 3.8463492935354058
+    },
+    "validation_forecast_mse": 24.87315067404356,
+    "validation_fall_forecast_mse": 1.0828619840865334,
+    "validation_adl_forecast_mse": 62.937612577974804
+  },
+  {
+    "epoch": 67,
+    "current_physics_weight": 0.0067,
+    "train_loss": 0.7279667534998485,
+    "train_data": 0.6975465497800282,
+    "train_angular_physics": 0.30589841306209564,
+    "train_horizontal_physics": 4.234430149623326,
+    "train_physics_by_activity": {
+      "A08_WALK": 8.34482185045878,
+      "A08_TUG": 14.192099149410542,
+      "A10": 1.7548169142433576,
+      "A12": 3.989357996246089,
+      "A13": 4.629800975322723,
+      "A09_SITSTAND": 1.5428320037630887,
+      "A11": 1.6097026783972979
+    },
+    "validation_forecast_mse": 32.86076397408182,
+    "validation_fall_forecast_mse": 1.1604356032718592,
+    "validation_adl_forecast_mse": 83.58128936737776
+  },
+  {
+    "epoch": 68,
+    "current_physics_weight": 0.0068000000000000005,
+    "train_loss": 0.6506042050463813,
+    "train_data": 0.6227134581123079,
+    "train_angular_physics": 0.31083152890205384,
+    "train_horizontal_physics": 3.7907491445541384,
+    "train_physics_by_activity": {
+      "A09_SITSTAND": 1.5423981180557838,
+      "A10": 2.1178838234572184,
+      "A11": 2.0014640054106714,
+      "A12": 3.9970455249150594,
+      "A13": 4.6219825102732734,
+      "A08_WALK": 5.113352450457486,
+      "A08_TUG": 15.162177483240763
+    },
+    "validation_forecast_mse": 44.012519909317284,
+    "validation_fall_forecast_mse": 0.8818458037295689,
+    "validation_adl_forecast_mse": 113.02159847825764
+  },
+  {
+    "epoch": 69,
+    "current_physics_weight": 0.0069,
+    "train_loss": 0.5895330714327949,
+    "train_data": 0.5594648165362222,
+    "train_angular_physics": 0.3081593232495444,
+    "train_horizontal_physics": 4.0495591606412615,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.697017500797908,
+      "A09_SITSTAND": 1.0140086127953096,
+      "A10": 1.316041609773842,
+      "A12": 2.9723633917478414,
+      "A13": 4.684628773352196,
+      "A11": 2.6420182726449437,
+      "A08_TUG": 14.267977356910706
+    },
+    "validation_forecast_mse": 14.480390628623082,
+    "validation_fall_forecast_mse": 0.8923200020954634,
+    "validation_adl_forecast_mse": 36.22130363106727
+  },
+  {
+    "epoch": 70,
+    "current_physics_weight": 0.006999999999999999,
+    "train_loss": 0.6148784807750157,
+    "train_data": 0.5879297230924879,
+    "train_angular_physics": 0.29774170092173985,
+    "train_horizontal_physics": 3.552081114905221,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.272147836685181,
+      "A09_SITSTAND": 0.9592661584417025,
+      "A10": 1.7400861000237258,
+      "A11": 1.6503241082032523,
+      "A13": 4.489939754009247,
+      "A08_TUG": 12.12366280555725,
+      "A12": 4.814666969435556
+    },
+    "validation_forecast_mse": 31.859435530274347,
+    "validation_fall_forecast_mse": 0.7887201151500145,
+    "validation_adl_forecast_mse": 81.57258019447326,
+    "physics_to_data_gradient_ratio": 0.03769253429845972
+  },
+  {
+    "epoch": 71,
+    "current_physics_weight": 0.0070999999999999995,
+    "train_loss": 0.6126809801374163,
+    "train_data": 0.5809173728738513,
+    "train_angular_physics": 0.3243133557694299,
+    "train_horizontal_physics": 4.149434672083173,
+    "train_physics_by_activity": {
+      "A08_WALK": 5.607922522918038,
+      "A10": 1.5098889041692019,
+      "A11": 2.2818005687516667,
+      "A12": 4.936642145288402,
+      "A13": 5.629131014530476,
+      "A08_TUG": 14.168448856898717,
+      "A09_SITSTAND": 1.1022655471511509
+    },
+    "validation_forecast_mse": 40.92558986074171,
+    "validation_fall_forecast_mse": 0.9128714255445326,
+    "validation_adl_forecast_mse": 104.9459393570572
+  },
+  {
+    "epoch": 72,
+    "current_physics_weight": 0.0072,
+    "train_loss": 0.621701837863241,
+    "train_data": 0.5920553346829754,
+    "train_angular_physics": 0.346360314318112,
+    "train_horizontal_physics": 3.771209270613534,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.907799606973475,
+      "A09_SITSTAND": 1.1342790954642825,
+      "A10": 1.6541742748684354,
+      "A11": 3.2036130411757364,
+      "A12": 4.155819733937581,
+      "A13": 4.2934848467508955,
+      "A08_TUG": 16.020669078826906
+    },
+    "validation_forecast_mse": 43.243522961034124,
+    "validation_fall_forecast_mse": 1.0168395449368592,
+    "validation_adl_forecast_mse": 110.80621642678975
+  },
+  {
+    "epoch": 73,
+    "current_physics_weight": 0.0073,
+    "train_loss": 0.531777776990618,
+    "train_data": 0.5015838776315962,
+    "train_angular_physics": 0.32146728379385814,
+    "train_horizontal_physics": 3.8146837745394024,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.3627035876979,
+      "A09_SITSTAND": 1.4894199639558792,
+      "A08_TUG": 12.258500440915425,
+      "A10": 2.3118491384970103,
+      "A12": 4.045461251185491,
+      "A13": 5.210899659880885,
+      "A11": 2.2287025223175685
+    },
+    "validation_forecast_mse": 48.47786162121652,
+    "validation_fall_forecast_mse": 1.0852741650072857,
+    "validation_adl_forecast_mse": 124.30600155115128
+  },
+  {
+    "epoch": 74,
+    "current_physics_weight": 0.0074,
+    "train_loss": 0.5853881614548819,
+    "train_data": 0.5555482728140695,
+    "train_angular_physics": 0.3279955978904452,
+    "train_horizontal_physics": 3.704421932356698,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.1612744728724165,
+      "A09_SITSTAND": 2.059627310372889,
+      "A10": 1.902094406741006,
+      "A11": 2.387771637737751,
+      "A13": 3.9738785207271574,
+      "A12": 3.9417239917176112,
+      "A08_TUG": 13.103709000807543
+    },
+    "validation_forecast_mse": 66.65608203990911,
+    "validation_fall_forecast_mse": 1.0333360619066905,
+    "validation_adl_forecast_mse": 171.65247560471295
+  },
+  {
+    "epoch": 75,
+    "current_physics_weight": 0.0075,
+    "train_loss": 0.5708554101841791,
+    "train_data": 0.5422318096671785,
+    "train_angular_physics": 0.30391489139625005,
+    "train_horizontal_physics": 3.5125652551651,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.754324771109081,
+      "A09_SITSTAND": 0.8089069139074396,
+      "A10": 2.4003597733378412,
+      "A11": 2.2527109467639375,
+      "A08_TUG": 12.751195265696598,
+      "A12": 3.894698454783513,
+      "A13": 3.7309159027493517
+    },
+    "validation_forecast_mse": 89.06927139537457,
+    "validation_fall_forecast_mse": 0.9280353740168115,
+    "validation_adl_forecast_mse": 230.095249029547
+  },
+  {
+    "epoch": 76,
+    "current_physics_weight": 0.0076,
+    "train_loss": 0.6510460223470416,
+    "train_data": 0.6214735644204276,
+    "train_angular_physics": 0.32173855900764464,
+    "train_horizontal_physics": 3.5693745851516723,
+    "train_physics_by_activity": {
+      "A08_WALK": 5.2881587743759155,
+      "A09_SITSTAND": 1.230194590985775,
+      "A08_TUG": 13.287916421890259,
+      "A10": 2.2070330074056983,
+      "A11": 2.1815400630235673,
+      "A12": 3.9291014353434246,
+      "A13": 3.6273998669956042
+    },
+    "validation_forecast_mse": 59.440308895411015,
+    "validation_fall_forecast_mse": 1.4633285098553945,
+    "validation_adl_forecast_mse": 152.20347751230003
+  },
+  {
+    "epoch": 77,
+    "current_physics_weight": 0.0077,
+    "train_loss": 0.5424886443785258,
+    "train_data": 0.5094786707844053,
+    "train_angular_physics": 0.32826451446328847,
+    "train_horizontal_physics": 3.9587448120117186,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.869989306838424,
+      "A09_SITSTAND": 0.8388214039581793,
+      "A08_TUG": 13.361737569173178,
+      "A10": 1.7914442993127382,
+      "A12": 4.15160650917978,
+      "A13": 5.564557946072175,
+      "A11": 2.5345548796044155
+    },
+    "validation_forecast_mse": 50.41914851123897,
+    "validation_fall_forecast_mse": 0.8870278946589678,
+    "validation_adl_forecast_mse": 129.67054149776698
+  },
+  {
+    "epoch": 78,
+    "current_physics_weight": 0.0078000000000000005,
+    "train_loss": 0.5745806472642081,
+    "train_data": 0.5466904546533312,
+    "train_angular_physics": 0.31048360296658106,
+    "train_horizontal_physics": 3.265181759425572,
+    "train_physics_by_activity": {
+      "A08_WALK": 5.658269124031067,
+      "A09_SITSTAND": 1.2456313182528203,
+      "A10": 1.9358277395367622,
+      "A11": 2.016471420772947,
+      "A12": 3.3155402058646795,
+      "A13": 4.784633578925297,
+      "A08_TUG": 9.813307079401882
+    },
+    "validation_forecast_mse": 67.81563475848151,
+    "validation_fall_forecast_mse": 1.497314062338167,
+    "validation_adl_forecast_mse": 173.92494787231087
+  },
+  {
+    "epoch": 79,
+    "current_physics_weight": 0.0079,
+    "train_loss": 0.567609395299639,
+    "train_data": 0.5410103325332914,
+    "train_angular_physics": 0.3187245649950845,
+    "train_horizontal_physics": 3.0482460532869613,
+    "train_physics_by_activity": {
+      "A09_SITSTAND": 1.2304946978886921,
+      "A10": 1.8479513962837784,
+      "A11": 2.4008790901551644,
+      "A12": 2.5901738724538257,
+      "A13": 4.337347540362128,
+      "A08_TUG": 12.529975110834295,
+      "A08_WALK": 4.968554465394271
+    },
+    "validation_forecast_mse": 60.6756400860464,
+    "validation_fall_forecast_mse": 0.6252510711861154,
+    "validation_adl_forecast_mse": 156.75626250982285
+  },
+  {
+    "epoch": 80,
+    "current_physics_weight": 0.008,
+    "train_loss": 0.5838151450668062,
+    "train_data": 0.5504736312798091,
+    "train_angular_physics": 0.3260929776089532,
+    "train_horizontal_physics": 3.8415961367743354,
+    "train_physics_by_activity": {
+      "A08_WALK": 7.851695090532303,
+      "A09_SITSTAND": 1.3766963763960771,
+      "A08_TUG": 11.92032109774076,
+      "A11": 2.671809573036929,
+      "A12": 3.6935795694589615,
+      "A13": 4.725670466820399,
+      "A10": 1.3318136250600219
+    },
+    "validation_forecast_mse": 61.49947927664869,
+    "validation_fall_forecast_mse": 0.8370616180201371,
+    "validation_adl_forecast_mse": 158.5593475304544,
+    "physics_to_data_gradient_ratio": 0.04473270703380115
+  },
+  {
+    "epoch": 81,
+    "current_physics_weight": 0.008100000000000001,
+    "train_loss": 0.5176388153008052,
+    "train_data": 0.48963334815842763,
+    "train_angular_physics": 0.30742190863404956,
+    "train_horizontal_physics": 3.1500433104378835,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.597438324065435,
+      "A09_SITSTAND": 1.1797409603993099,
+      "A12": 2.5053032083170756,
+      "A13": 4.119337155705407,
+      "A10": 1.9151623226702212,
+      "A11": 2.1885957941412926,
+      "A08_TUG": 10.541060230948709
+    },
+    "validation_forecast_mse": 69.18524905087857,
+    "validation_fall_forecast_mse": 0.920860069617629,
+    "validation_adl_forecast_mse": 178.40827142089606
+  },
+  {
+    "epoch": 82,
+    "current_physics_weight": 0.008199999999999999,
+    "train_loss": 0.49065484149115424,
+    "train_data": 0.46134404901947296,
+    "train_angular_physics": 0.3215535636459078,
+    "train_horizontal_physics": 3.2529332739966255,
+    "train_physics_by_activity": {
+      "A08_WALK": 4.845299060528095,
+      "A09_SITSTAND": 1.974281668663025,
+      "A10": 1.660870310664177,
+      "A11": 1.9712072831392289,
+      "A13": 4.849536551879003,
+      "A12": 3.7940122220251293,
+      "A08_TUG": 11.167998537421227
+    },
+    "validation_forecast_mse": 40.90980689432949,
+    "validation_fall_forecast_mse": 0.9366107173108806,
+    "validation_adl_forecast_mse": 104.86692077755929
+  },
+  {
+    "epoch": 83,
+    "current_physics_weight": 0.0083,
+    "train_loss": 0.5657103117023196,
+    "train_data": 0.5352896290166037,
+    "train_angular_physics": 0.33605102002620696,
+    "train_horizontal_physics": 3.3290918384279524,
+    "train_physics_by_activity": {
+      "A08_WALK": 5.974951707399809,
+      "A09_SITSTAND": 1.177909714560355,
+      "A08_TUG": 10.665627046064897,
+      "A11": 2.181213178756562,
+      "A12": 2.908434006475633,
+      "A13": 5.190115246772766,
+      "A10": 2.1105730191550474
+    },
+    "validation_forecast_mse": 56.38233815974149,
+    "validation_fall_forecast_mse": 1.1921209134782353,
+    "validation_adl_forecast_mse": 144.68668575376273
+  },
+  {
+    "epoch": 84,
+    "current_physics_weight": 0.0084,
+    "train_loss": 0.5276399297373635,
+    "train_data": 0.5004268326929637,
+    "train_angular_physics": 0.31637667204652514,
+    "train_horizontal_physics": 2.9232771975653513,
+    "train_physics_by_activity": {
+      "A08_WALK": 4.968739693363507,
+      "A09_SITSTAND": 0.8789649425909437,
+      "A08_TUG": 8.460248242725026,
+      "A11": 2.41528768936793,
+      "A12": 3.361896579915827,
+      "A13": 4.266839634913665,
+      "A10": 1.9220682077109814
+    },
+    "validation_forecast_mse": 68.94292563849056,
+    "validation_fall_forecast_mse": 1.5765532546909526,
+    "validation_adl_forecast_mse": 176.72912145256996
+  },
+  {
+    "epoch": 85,
+    "current_physics_weight": 0.0085,
+    "train_loss": 0.5805827988045557,
+    "train_data": 0.5513025598866599,
+    "train_angular_physics": 0.3275558173656464,
+    "train_horizontal_physics": 3.117178075654166,
+    "train_physics_by_activity": {
+      "A08_WALK": 5.4218159198760985,
+      "A09_SITSTAND": 1.053212759287461,
+      "A08_TUG": 9.334049463272095,
+      "A10": 1.356228263342175,
+      "A11": 2.076909917924139,
+      "A12": 3.4658849376898546,
+      "A13": 4.688136311677786
+    },
+    "validation_forecast_mse": 69.44413867968207,
+    "validation_fall_forecast_mse": 1.1186455687042325,
+    "validation_adl_forecast_mse": 178.76492765724657
+  },
+  {
+    "epoch": 86,
+    "current_physics_weight": 0.0086,
+    "train_loss": 0.5598988779953548,
+    "train_data": 0.5319453869547163,
+    "train_angular_physics": 0.29510124368327006,
+    "train_horizontal_physics": 2.9553046141351973,
+    "train_physics_by_activity": {
+      "A08_WALK": 4.764181385437648,
+      "A11": 1.555523770379609,
+      "A12": 3.148602701466659,
+      "A13": 4.113478468997138,
+      "A08_TUG": 11.911043500900268,
+      "A10": 1.4356525191664695,
+      "A09_SITSTAND": 1.2573352033893268
+    },
+    "validation_forecast_mse": 38.26595481593067,
+    "validation_fall_forecast_mse": 1.7464579140612233,
+    "validation_adl_forecast_mse": 96.69714985892176
+  },
+  {
+    "epoch": 87,
+    "current_physics_weight": 0.0087,
+    "train_loss": 0.5127714812755585,
+    "train_data": 0.4805163455860955,
+    "train_angular_physics": 0.3037282087973186,
+    "train_horizontal_physics": 3.4037586859294344,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.040621445292518,
+      "A09_SITSTAND": 1.0413690430146676,
+      "A10": 1.0008989902942076,
+      "A12": 3.5248713294665017,
+      "A13": 5.457511179722273,
+      "A11": 1.5410869410261512,
+      "A08_TUG": 11.368826931173151
+    },
+    "validation_forecast_mse": 54.2225207326289,
+    "validation_fall_forecast_mse": 1.2303426433936693,
+    "validation_adl_forecast_mse": 139.01000567540527
+  },
+  {
+    "epoch": 88,
+    "current_physics_weight": 0.0088,
+    "train_loss": 0.5647437478814806,
+    "train_data": 0.5350933824266706,
+    "train_angular_physics": 0.30220910821642194,
+    "train_horizontal_physics": 3.0671511275427683,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.078474036852518,
+      "A08_TUG": 10.56851569811503,
+      "A10": 1.9776984967291356,
+      "A11": 1.737835663612242,
+      "A12": 2.890617384360387,
+      "A13": 3.5965092301368715,
+      "A09_SITSTAND": 0.5251116366298111
+    },
+    "validation_forecast_mse": 25.31508527320738,
+    "validation_fall_forecast_mse": 1.2710603766608983,
+    "validation_adl_forecast_mse": 63.78552510768175
+  },
+  {
+    "epoch": 89,
+    "current_physics_weight": 0.0089,
+    "train_loss": 0.6492531325135912,
+    "train_data": 0.6120608044522149,
+    "train_angular_physics": 0.36092119302068437,
+    "train_horizontal_physics": 3.817992009435381,
+    "train_physics_by_activity": {
+      "A08_WALK": 5.877905755207457,
+      "A09_SITSTAND": 0.6044415323571726,
+      "A10": 2.065980892766405,
+      "A11": 2.545570073856248,
+      "A12": 4.228184763874326,
+      "A13": 5.410369854122401,
+      "A08_TUG": 11.15220598074106
+    },
+    "validation_forecast_mse": 29.08666800813128,
+    "validation_fall_forecast_mse": 1.126264394299748,
+    "validation_adl_forecast_mse": 73.82331379026175
+  },
+  {
+    "epoch": 90,
+    "current_physics_weight": 0.009000000000000001,
+    "train_loss": 0.5736826113292149,
+    "train_data": 0.5428447148629597,
+    "train_angular_physics": 0.3053076105458396,
+    "train_horizontal_physics": 3.1211248295647755,
+    "train_physics_by_activity": {
+      "A08_WALK": 5.820162998778479,
+      "A09_SITSTAND": 1.2555880868541343,
+      "A10": 1.1522077260648502,
+      "A12": 3.107281710420336,
+      "A13": 3.234126883159791,
+      "A11": 2.222234560935586,
+      "A08_TUG": 9.088495035966238
+    },
+    "validation_forecast_mse": 45.433461702700995,
+    "validation_fall_forecast_mse": 1.5751787836197764,
+    "validation_adl_forecast_mse": 115.60671437323094,
+    "physics_to_data_gradient_ratio": 0.006947351012541971
+  },
+  {
+    "epoch": 91,
+    "current_physics_weight": 0.0091,
+    "train_loss": 0.5847162910870143,
+    "train_data": 0.5561115022216524,
+    "train_angular_physics": 0.3105925726039069,
+    "train_horizontal_physics": 2.832790998050145,
+    "train_physics_by_activity": {
+      "A08_WALK": 4.587886056900024,
+      "A09_SITSTAND": 1.2248663018489707,
+      "A10": 2.0344888915174772,
+      "A11": 1.882760154488294,
+      "A13": 4.141124252919798,
+      "A12": 3.13891571530929,
+      "A08_TUG": 7.9203390662486735
+    },
+    "validation_forecast_mse": 27.427036990301733,
+    "validation_fall_forecast_mse": 1.0455544804533323,
+    "validation_adl_forecast_mse": 69.63740900605917
+  },
+  {
+    "epoch": 92,
+    "current_physics_weight": 0.0092,
+    "train_loss": 0.6060844536338533,
+    "train_data": 0.5781147684369768,
+    "train_angular_physics": 0.323442867398262,
+    "train_horizontal_physics": 2.7167399883270265,
+    "train_physics_by_activity": {
+      "A08_WALK": 4.446015639305115,
+      "A09_SITSTAND": 0.5824144837947992,
+      "A08_TUG": 8.465621888637543,
+      "A11": 1.808159763840112,
+      "A12": 4.126211962529591,
+      "A13": 3.758433272227131,
+      "A10": 1.4700475838035345
+    },
+    "validation_forecast_mse": 33.04364713746577,
+    "validation_fall_forecast_mse": 0.9179652196510384,
+    "validation_adl_forecast_mse": 84.44473820596934
+  },
+  {
+    "epoch": 93,
+    "current_physics_weight": 0.009300000000000001,
+    "train_loss": 0.4967387237719127,
+    "train_data": 0.4659183314868382,
+    "train_angular_physics": 0.3441295747246061,
+    "train_horizontal_physics": 2.9698910508837018,
+    "train_physics_by_activity": {
+      "A09_SITSTAND": 0.5519487537119699,
+      "A08_TUG": 7.524336408823729,
+      "A10": 1.4688104108596842,
+      "A11": 2.560624237060547,
+      "A12": 4.045495688915253,
+      "A13": 4.157804906368256,
+      "A08_WALK": 4.594108054041863
+    },
+    "validation_forecast_mse": 31.2947461310392,
+    "validation_fall_forecast_mse": 0.9298367600732793,
+    "validation_adl_forecast_mse": 79.87860112458468
+  },
+  {
+    "epoch": 94,
+    "current_physics_weight": 0.0094,
+    "train_loss": 0.48382029490811485,
+    "train_data": 0.45565520099231177,
+    "train_angular_physics": 0.3054186344146729,
+    "train_horizontal_physics": 2.6908683810915264,
+    "train_physics_by_activity": {
+      "A08_WALK": 5.6514304226095025,
+      "A10": 1.7920603083016782,
+      "A11": 1.6780894827097654,
+      "A12": 3.711866221644662,
+      "A13": 3.5655558905005456,
+      "A08_TUG": 8.195912539958954,
+      "A09_SITSTAND": 0.8233222046068737
+    },
+    "validation_forecast_mse": 21.29573342128394,
+    "validation_fall_forecast_mse": 0.836563676483153,
+    "validation_adl_forecast_mse": 54.030405012965204
+  },
+  {
+    "epoch": 95,
+    "current_physics_weight": 0.0095,
+    "train_loss": 0.5046795240470341,
+    "train_data": 0.47489444805043085,
+    "train_angular_physics": 0.31552437586443766,
+    "train_horizontal_physics": 2.819746899604797,
+    "train_physics_by_activity": {
+      "A08_WALK": 4.51838113932774,
+      "A09_SITSTAND": 1.1070530623197556,
+      "A11": 2.021787852048874,
+      "A12": 3.341556886831919,
+      "A13": 3.192992063310857,
+      "A08_TUG": 9.932558387517929,
+      "A10": 2.0738939840633135
+    },
+    "validation_forecast_mse": 38.62580357937572,
+    "validation_fall_forecast_mse": 0.9301998756593093,
+    "validation_adl_forecast_mse": 98.93876950532197
+  },
+  {
+    "epoch": 96,
+    "current_physics_weight": 0.0096,
+    "train_loss": 0.4746833805527006,
+    "train_data": 0.4425226982150759,
+    "train_angular_physics": 0.3230453163385391,
+    "train_horizontal_physics": 3.027025737081255,
+    "train_physics_by_activity": {
+      "A08_TUG": 9.054080226204611,
+      "A10": 2.617201520451184,
+      "A11": 1.9983959543704986,
+      "A12": 3.4469191390892555,
+      "A13": 4.687280100324879,
+      "A08_WALK": 4.798804856482006,
+      "A09_SITSTAND": 0.743198037147522
+    },
+    "validation_forecast_mse": 22.89920428922543,
+    "validation_fall_forecast_mse": 0.9741570804268121,
+    "validation_adl_forecast_mse": 57.97927982330323
+  },
+  {
+    "epoch": 97,
+    "current_physics_weight": 0.0097,
+    "train_loss": 0.5176025067056929,
+    "train_data": 0.48780266855444226,
+    "train_angular_physics": 0.32786219673497335,
+    "train_horizontal_physics": 2.7442859973226277,
+    "train_physics_by_activity": {
+      "A08_WALK": 4.247505032099211,
+      "A10": 1.4838976856807005,
+      "A11": 1.7197485618569233,
+      "A12": 3.8613319878394785,
+      "A13": 4.100213067531586,
+      "A09_SITSTAND": 0.7804082073271275,
+      "A08_TUG": 7.934089183807373
+    },
+    "validation_forecast_mse": 34.99044563649461,
+    "validation_fall_forecast_mse": 1.4265344466936463,
+    "validation_adl_forecast_mse": 88.69270354017615
+  },
+  {
+    "epoch": 98,
+    "current_physics_weight": 0.0098,
+    "train_loss": 0.4803135752677917,
+    "train_data": 0.4528098123414176,
+    "train_angular_physics": 0.3073411967073168,
+    "train_horizontal_physics": 2.499164915084839,
+    "train_physics_by_activity": {
+      "A08_WALK": 4.426566963610441,
+      "A09_SITSTAND": 0.6177816808223724,
+      "A11": 1.8925380425697023,
+      "A12": 2.6188679124627794,
+      "A13": 4.186094147081558,
+      "A08_TUG": 8.791774173577627,
+      "A10": 1.6624967692419887
+    },
+    "validation_forecast_mse": 23.873284504099345,
+    "validation_fall_forecast_mse": 1.1366399631757909,
+    "validation_adl_forecast_mse": 60.251915769577025
+  },
+  {
+    "epoch": 99,
+    "current_physics_weight": 0.0099,
+    "train_loss": 0.5489714239324842,
+    "train_data": 0.5150475280625479,
+    "train_angular_physics": 0.3349151734794889,
+    "train_horizontal_physics": 3.091741510799953,
+    "train_physics_by_activity": {
+      "A08_WALK": 6.061693395887103,
+      "A09_SITSTAND": 0.7992776811122895,
+      "A10": 1.8188994101904057,
+      "A12": 3.9541145718615986,
+      "A13": 4.566012538396395,
+      "A11": 1.3560829849115439,
+      "A08_TUG": 9.25239655971527
+    },
+    "validation_forecast_mse": 28.62778765009955,
+    "validation_fall_forecast_mse": 1.0611583301021406,
+    "validation_adl_forecast_mse": 72.7343945620954
+  },
+  {
+    "epoch": 100,
+    "current_physics_weight": 0.01,
+    "train_loss": 0.6362744237695421,
+    "train_data": 0.606035818372454,
+    "train_angular_physics": 0.3130761027336121,
+    "train_horizontal_physics": 2.7107847247804915,
+    "train_physics_by_activity": {
+      "A08_WALK": 4.614486489977155,
+      "A09_SITSTAND": 0.6438445366091199,
+      "A11": 1.7967894656153827,
+      "A13": 4.9487400817871094,
+      "A08_TUG": 6.825205057859421,
+      "A10": 1.5631408339055877,
+      "A12": 2.9150975467982114
+    },
+    "validation_forecast_mse": 41.428493796503886,
+    "validation_fall_forecast_mse": 0.9836297446629032,
+    "validation_adl_forecast_mse": 106.14027627944947,
+    "physics_to_data_gradient_ratio": 0.008180986112863622
+  },
+  {
+    "epoch": 101,
+    "current_physics_weight": 0.01,
+    "train_loss": 0.5610637358256749,
+    "train_data": 0.5328084647655487,
+    "train_angular_physics": 0.316165155172348,
+    "train_horizontal_physics": 2.509362099851881,
+    "train_physics_by_activity": {
+      "A08_WALK": 4.388732925057411,
+      "A09_SITSTAND": 0.6275915271043777,
+      "A10": 1.6057072238375742,
+      "A11": 1.6801532687476048,
+      "A13": 3.953891937379484,
+      "A12": 2.6306424165765443,
+      "A08_TUG": 7.7512964606285095
+    },
+    "validation_forecast_mse": 45.56110770960744,
+    "validation_fall_forecast_mse": 1.0502851306538408,
+    "validation_adl_forecast_mse": 116.7784238359332
+  },
+  {
+    "epoch": 102,
+    "current_physics_weight": 0.01,
+    "train_loss": 0.5066867474998746,
+    "train_data": 0.4778014825923102,
+    "train_angular_physics": 0.31364794884409225,
+    "train_horizontal_physics": 2.574878820351192,
+    "train_physics_by_activity": {
+      "A08_WALK": 4.6451174259185795,
+      "A10": 1.9258265328407287,
+      "A11": 1.7575120337307453,
+      "A13": 4.244630896526834,
+      "A09_SITSTAND": 0.46979655921459196,
+      "A12": 2.5247261155219305,
+      "A08_TUG": 8.929716980457306
+    },
+    "validation_forecast_mse": 37.664165586524476,
+    "validation_fall_forecast_mse": 0.9750593862573926,
+    "validation_adl_forecast_mse": 96.36673550695181
+  },
+  {
+    "epoch": 103,
+    "current_physics_weight": 0.01,
+    "train_loss": 0.4389324298926762,
+    "train_data": 0.40999432163579125,
+    "train_angular_physics": 0.29832745109285624,
+    "train_horizontal_physics": 2.5954833235059467,
+    "train_physics_by_activity": {
+      "A08_WALK": 4.320317714302628,
+      "A09_SITSTAND": 0.5932229938251632,
+      "A10": 1.220113283333679,
+      "A12": 2.45002409722656,
+      "A13": 3.7226023962316304,
+      "A08_TUG": 7.461194473154404,
+      "A11": 1.8358230772945616
+    },
+    "validation_forecast_mse": 30.84756404184378,
+    "validation_fall_forecast_mse": 0.9848349275998771,
+    "validation_adl_forecast_mse": 78.62793062463403
+  },
+  {
+    "epoch": 104,
+    "current_physics_weight": 0.01,
+    "train_loss": 0.5296550933803831,
+    "train_data": 0.49955502918788364,
+    "train_angular_physics": 0.320073681644031,
+    "train_horizontal_physics": 2.689933000292097,
+    "train_physics_by_activity": {
+      "A09_SITSTAND": 0.8063439784261087,
+      "A08_TUG": 7.3216821713881055,
+      "A10": 1.2215224013974268,
+      "A11": 1.322175774594833,
+      "A12": 3.3858407448839256,
+      "A13": 4.726561165625049,
+      "A08_WALK": 4.524676854411761
+    },
+    "validation_forecast_mse": 43.731815130636086,
+    "validation_fall_forecast_mse": 1.4690316320862622,
+    "validation_adl_forecast_mse": 111.35226872831583
+  },
+  {
+    "epoch": 105,
+    "current_physics_weight": 0.01,
+    "train_loss": 0.4936346509626934,
+    "train_data": 0.4622579050915582,
+    "train_angular_physics": 0.32677130912031443,
+    "train_horizontal_physics": 2.8109035764421737,
+    "train_physics_by_activity": {
+      "A08_WALK": 5.027812763496682,
+      "A09_SITSTAND": 0.6016265372080463,
+      "A11": 1.8965257346630096,
+      "A12": 2.829143706560135,
+      "A13": 3.9456130459904672,
+      "A08_TUG": 7.523794482736027,
+      "A10": 2.0765615677833558
+    },
+    "validation_forecast_mse": 35.57000893089108,
+    "validation_fall_forecast_mse": 0.9539896869760318,
+    "validation_adl_forecast_mse": 90.95563972115517
+  },
+  {
+    "epoch": 106,
+    "current_physics_weight": 0.01,
+    "train_loss": 0.4065166362694332,
+    "train_data": 0.37794858600412096,
+    "train_angular_physics": 0.3072969636746815,
+    "train_horizontal_physics": 2.549507917676653,
+    "train_physics_by_activity": {
+      "A08_WALK": 3.4273964405059814,
+      "A09_SITSTAND": 1.0107890717361285,
+      "A10": 1.6035323787767153,
+      "A12": 2.94867894605354,
+      "A08_TUG": 7.561975638071696,
+      "A13": 4.395911434422368,
+      "A11": 1.4502984440097442
+    },
+    "validation_forecast_mse": 35.812008792907,
+    "validation_fall_forecast_mse": 1.1381473615765572,
+    "validation_adl_forecast_mse": 91.2901870830357
+  },
+  {
+    "epoch": 107,
+    "current_physics_weight": 0.01,
+    "train_loss": 0.5297479867935181,
+    "train_data": 0.4974483494247709,
+    "train_angular_physics": 0.3212618947029114,
+    "train_horizontal_physics": 2.9087022577013286,
+    "train_physics_by_activity": {
+      "A08_WALK": 5.809399301807086,
+      "A10": 1.340213195234537,
+      "A12": 3.891112615487405,
+      "A13": 4.305990506101538,
+      "A11": 1.9468448326851313,
+      "A09_SITSTAND": 0.7925553137006668,
+      "A08_TUG": 6.732445398966472
+    },
+    "validation_forecast_mse": 23.349523074705253,
+    "validation_fall_forecast_mse": 1.0022039198471853,
+    "validation_adl_forecast_mse": 59.10523372247815
+  },
+  {
+    "epoch": 108,
+    "current_physics_weight": 0.01,
+    "train_loss": 0.5232487993580954,
+    "train_data": 0.4920795089432171,
+    "train_angular_physics": 0.32135806935174127,
+    "train_horizontal_physics": 2.7955710479191374,
+    "train_physics_by_activity": {
+      "A08_WALK": 4.967142241341727,
+      "A09_SITSTAND": 1.0026468428281636,
+      "A08_TUG": 6.556113862991333,
+      "A10": 2.0283724328875543,
+      "A11": 2.0031546773733915,
+      "A13": 4.074149065691492,
+      "A12": 2.7565189979293128
+    },
+    "validation_forecast_mse": 37.65670398580722,
+    "validation_fall_forecast_mse": 1.193590974683563,
+    "validation_adl_forecast_mse": 95.99768480360508
+  },
+  {
+    "epoch": 109,
+    "current_physics_weight": 0.01,
+    "train_loss": 0.40327916954244886,
+    "train_data": 0.3750390180519649,
+    "train_angular_physics": 0.3173893541097641,
+    "train_horizontal_physics": 2.5066259503364563,
+    "train_physics_by_activity": {
+      "A08_WALK": 4.261574749593382,
+      "A09_SITSTAND": 0.8977776928323096,
+      "A08_TUG": 6.145896646711561,
+      "A10": 2.215884767472744,
+      "A12": 2.9938892538730917,
+      "A11": 1.6347966809570789,
+      "A13": 4.558848041109741
+    },
+    "validation_forecast_mse": 40.33328703823379,
+    "validation_fall_forecast_mse": 1.1557190247500935,
+    "validation_adl_forecast_mse": 103.01739585980772
+  },
+  {
+    "epoch": 110,
+    "current_physics_weight": 0.01,
+    "train_loss": 0.4278470286301204,
+    "train_data": 0.39741706890719275,
+    "train_angular_physics": 0.3323097993220602,
+    "train_horizontal_physics": 2.7106861438070027,
+    "train_physics_by_activity": {
+      "A08_WALK": 4.925167655944824,
+      "A08_TUG": 5.115608210364978,
+      "A12": 3.1892635280435737,
+      "A13": 5.586750383377075,
+      "A09_SITSTAND": 0.7396706679353008,
+      "A10": 1.3108922311145326,
+      "A11": 1.9899816454521246
+    },
+    "validation_forecast_mse": 30.015459690615536,
+    "validation_fall_forecast_mse": 1.1549917513038963,
+    "validation_adl_forecast_mse": 76.19220839351416,
+    "physics_to_data_gradient_ratio": 0.03991298681892907
+  }
+]

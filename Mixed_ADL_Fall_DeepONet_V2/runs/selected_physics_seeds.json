@@ -1,0 +1,253 @@
+{
+  "context_protocol": "observed_only_gradient_v2",
+  "training_protocol": "scaled_activity_balanced_ramp100_v2",
+  "criterion": "two lowest validation forecast MSE physics seeds within each fold",
+  "source_manifest_sha256": "3de87e26e8c78ce9d62a332443a88ec0d853a821e2c727e2155ce22b8f095b7b",
+  "folds": [
+    {
+      "fold": 1,
+      "selected": [
+        {
+          "seed_index": 4,
+          "weight": 0.01,
+          "score": 1.0883262418783628,
+          "checkpoint_sha256": "3eeb4f722c559c26e399d103c70ac21a622ed06d58b6f654308c060209c72c25"
+        },
+        {
+          "seed_index": 1,
+          "weight": 0.0001,
+          "score": 1.1125184590999897,
+          "checkpoint_sha256": "b1f4598dc01ce5f12753e5bcad2a16f82afb174006d2166a447198e8808f8592"
+        }
+      ],
+      "candidates": [
+        {
+          "seed_index": 1,
+          "weight": 0.0001,
+          "score": 1.1125184590999897,
+          "checkpoint_sha256": "b1f4598dc01ce5f12753e5bcad2a16f82afb174006d2166a447198e8808f8592"
+        },
+        {
+          "seed_index": 2,
+          "weight": 0.01,
+          "score": 1.1453074055222365,
+          "checkpoint_sha256": "0a78d75442528d3a720d72ead3b4c9ddf67378732c6e2dc3fdc3bace71557346"
+        },
+        {
+          "seed_index": 3,
+          "weight": 0.001,
+          "score": 1.1216739694659525,
+          "checkpoint_sha256": "5ae02a3139cc01a936ab4b7cfede77ae3ec29dad3b835038af6e1282dac6b96e"
+        },
+        {
+          "seed_index": 4,
+          "weight": 0.01,
+          "score": 1.0883262418783628,
+          "checkpoint_sha256": "3eeb4f722c559c26e399d103c70ac21a622ed06d58b6f654308c060209c72c25"
+        },
+        {
+          "seed_index": 5,
+          "weight": 0.01,
+          "score": 1.153869916154788,
+          "checkpoint_sha256": "504bbe53daa1991339636c054c80338109bdc90dd76781b6305697d5b99b99f1"
+        }
+      ]
+    },
+    {
+      "fold": 2,
+      "selected": [
+        {
+          "seed_index": 5,
+          "weight": 0.01,
+          "score": 1.0316807447598342,
+          "checkpoint_sha256": "fadcb7e73e5431ddb04278be2f89f3f44bc84d51301db306bc2f0dba8fd2ec70"
+        },
+        {
+          "seed_index": 3,
+          "weight": 0.01,
+          "score": 1.044173324189316,
+          "checkpoint_sha256": "203737d09dc2f1872a7db96dfa00a11d781b222e7637450b919a33b30609ca59"
+        }
+      ],
+      "candidates": [
+        {
+          "seed_index": 1,
+          "weight": 0.001,
+          "score": 1.079060614328736,
+          "checkpoint_sha256": "a3ac38e631695998bfc3c859205deaeab9ca4880ae2bd0e7e8c9ff59759d8547"
+        },
+        {
+          "seed_index": 2,
+          "weight": 0.01,
+          "score": 1.1709674917591306,
+          "checkpoint_sha256": "067a00e1fcb46187c6e112a452cb884cba10495d808f915db048e639e13968dd"
+        },
+        {
+          "seed_index": 3,
+          "weight": 0.01,
+          "score": 1.044173324189316,
+          "checkpoint_sha256": "203737d09dc2f1872a7db96dfa00a11d781b222e7637450b919a33b30609ca59"
+        },
+        {
+          "seed_index": 4,
+          "weight": 0.001,
+          "score": 1.0718627952707882,
+          "checkpoint_sha256": "0f03104850739c05adfc13ceba5f8a1e1b2ae9bd01f2f4b5dea9c52845256f07"
+        },
+        {
+          "seed_index": 5,
+          "weight": 0.01,
+          "score": 1.0316807447598342,
+          "checkpoint_sha256": "fadcb7e73e5431ddb04278be2f89f3f44bc84d51301db306bc2f0dba8fd2ec70"
+        }
+      ]
+    },
+    {
+      "fold": 3,
+      "selected": [
+        {
+          "seed_index": 2,
+          "weight": 0.001,
+          "score": 0.7327413213367646,
+          "checkpoint_sha256": "17de2df91eb1a33089a1e40dc192733c6023b568d34d2613538d678ddf02a4b0"
+        },
+        {
+          "seed_index": 5,
+          "weight": 0.0001,
+          "score": 0.7824110478162765,
+          "checkpoint_sha256": "583f79cc098d7be53e917b95f7a90309bc9eaf588c9911e0b2880fd7501a56db"
+        }
+      ],
+      "candidates": [
+        {
+          "seed_index": 1,
+          "weight": 0.0001,
+          "score": 0.827498722448945,
+          "checkpoint_sha256": "a3574066c098688c608c6a348326eadd09d7b5bdfe990e446cf17fa7af7594d9"
+        },
+        {
+          "seed_index": 2,
+          "weight": 0.001,
+          "score": 0.7327413213367646,
+          "checkpoint_sha256": "17de2df91eb1a33089a1e40dc192733c6023b568d34d2613538d678ddf02a4b0"
+        },
+        {
+          "seed_index": 3,
+          "weight": 0.001,
+          "score": 0.8159034365644823,
+          "checkpoint_sha256": "fa0740f423b49d37bb82596dac0a4c3b537b633de2a09b6f18fc41987b115404"
+        },
+        {
+          "seed_index": 4,
+          "weight": 0.01,
+          "score": 0.8419067561626434,
+          "checkpoint_sha256": "929ff2ac389797dce96b3a3c32fcf7320f8343e7c939a04799d8fbb0cc9d7bce"
+        },
+        {
+          "seed_index": 5,
+          "weight": 0.0001,
+          "score": 0.7824110478162765,
+          "checkpoint_sha256": "583f79cc098d7be53e917b95f7a90309bc9eaf588c9911e0b2880fd7501a56db"
+        }
+      ]
+    },
+    {
+      "fold": 4,
+      "selected": [
+        {
+          "seed_index": 4,
+          "weight": 0.01,
+          "score": 1.279824756487058,
+          "checkpoint_sha256": "fe0b5479067bde7c9454883099ae75e6d67ddd9f3725720fbaad246d7a6fa2c4"
+        },
+        {
+          "seed_index": 3,
+          "weight": 0.01,
+          "score": 1.3567898765779456,
+          "checkpoint_sha256": "b549a45932404295878a2b645fefda35918e02fae404bbed4d65d2018da54177"
+        }
+      ],
+      "candidates": [
+        {
+          "seed_index": 1,
+          "weight": 0.0001,
+          "score": 1.414343531830953,
+          "checkpoint_sha256": "c04c44e3425267fded753d5d058e6bd1493f0afc4f21486767e95402a49c60e7"
+        },
+        {
+          "seed_index": 2,
+          "weight": 0.01,
+          "score": 1.3665960346276942,
+          "checkpoint_sha256": "3365f9398810c5cb6df59f1e0bc227add6eecf40091658f9f656f4a1189b9a4c"
+        },
+        {
+          "seed_index": 3,
+          "weight": 0.01,
+          "score": 1.3567898765779456,
+          "checkpoint_sha256": "b549a45932404295878a2b645fefda35918e02fae404bbed4d65d2018da54177"
+        },
+        {
+          "seed_index": 4,
+          "weight": 0.01,
+          "score": 1.279824756487058,
+          "checkpoint_sha256": "fe0b5479067bde7c9454883099ae75e6d67ddd9f3725720fbaad246d7a6fa2c4"
+        },
+        {
+          "seed_index": 5,
+          "weight": 0.0001,
+          "score": 1.4858328302319235,
+          "checkpoint_sha256": "52fab2a3190da3022de59aeb5081a11655d9dc0d43bccf1e1287fdc0264b2b90"
+        }
+      ]
+    },
+    {
+      "fold": 5,
+      "selected": [
+        {
+          "seed_index": 2,
+          "weight": 0.01,
+          "score": 1.0767544872748356,
+          "checkpoint_sha256": "14e9688175a3045341507207d5435a2686b152e1821c3db2c0b0e9b80f4d9406"
+        },
+        {
+          "seed_index": 1,
+          "weight": 0.0001,
+          "score": 1.122551723010838,
+          "checkpoint_sha256": "3d0b4a2a5681710751f55975cac6188b905da2f239ebc6ef2cc1831c68cdab99"
+        }
+      ],
+      "candidates": [
+        {
+          "seed_index": 1,
+          "weight": 0.0001,
+          "score": 1.122551723010838,
+          "checkpoint_sha256": "3d0b4a2a5681710751f55975cac6188b905da2f239ebc6ef2cc1831c68cdab99"
+        },
+        {
+          "seed_index": 2,
+          "weight": 0.01,
+          "score": 1.0767544872748356,
+          "checkpoint_sha256": "14e9688175a3045341507207d5435a2686b152e1821c3db2c0b0e9b80f4d9406"
+        },
+        {
+          "seed_index": 3,
+          "weight": 0.0001,
+          "score": 1.2088036332900325,
+          "checkpoint_sha256": "a6d47ad63bba42665da732217edc671a5e50d5bc10d96ab01c5f02fe065aa444"
+        },
+        {
+          "seed_index": 4,
+          "weight": 0.0001,
+          "score": 1.2185694156731997,
+          "checkpoint_sha256": "c016a94b2c2853c907ac07345475cd169304dc7c9f7afcd6b5d09fbb9cb80f13"
+        },
+        {
+          "seed_index": 5,
+          "weight": 0.001,
+          "score": 1.1742374998310374,
+          "checkpoint_sha256": "651948f7f7866ecef59ffc50ebdcbf2cacc6c14e83e3b84be538b409cd176568"
+        }
+      ]
+    }
+  ]
+}
