@@ -1,0 +1,278 @@
+{
+  "condition": "joint_40real_60syn",
+  "fold": "fold_01",
+  "seed": 11,
+  "device": "cuda",
+  "initialization_sha256": "5d944fed110fd772eeb61d9a401457826a3be250a2973f79b72c496bb5c366ee",
+  "batch_composition": {
+    "real_fall": 12,
+    "synthetic_fall": 18,
+    "real_adl": 12,
+    "synthetic_adl": 18,
+    "total": 60
+  },
+  "split_groups": {
+    "train": [
+      "S19",
+      "S23",
+      "S26",
+      "S31",
+      "S32",
+      "S34",
+      "S43",
+      "S45",
+      "S48",
+      "S49",
+      "S55",
+      "S56",
+      "S59",
+      "S63"
+    ],
+    "validation": [
+      "S17",
+      "S44",
+      "S62"
+    ],
+    "test": [
+      "S16",
+      "S30",
+      "S46",
+      "S57"
+    ]
+  },
+  "config": {
+    "experiment_name": "Mixed_ADL_A14_CoM_Transformer_GateV2_Ratios",
+    "data_root": "/home/kgv34/PINN-FallDetection-Init/Mixed_ADL_A14_CoM_Transformer_GateV2_Ratios/data",
+    "output_root": "/home/kgv34/PINN-FallDetection-Init/Mixed_ADL_A14_CoM_Transformer_GateV2_Ratios/outputs",
+    "sample_rate_hz": 30,
+    "window_length": 64,
+    "adl_stride": 32,
+    "max_train_adl_windows_per_trial": 4,
+    "batch_size": 60,
+    "steps_per_epoch": 32,
+    "max_epochs": 60,
+    "early_stopping_patience": 12,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.0001,
+    "gradient_clip_norm": 1.0,
+    "d_model": 32,
+    "nhead": 4,
+    "num_transformer_layers": 2,
+    "dim_feedforward": 128,
+    "dropout": 0.2,
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "num_workers": 0,
+    "conditions": {
+      "real_only": {
+        "real_falls": 30,
+        "synthetic_falls": 0,
+        "real_adls": 30,
+        "synthetic_adls": 0
+      },
+      "fall_60real_40syn": {
+        "real_falls": 18,
+        "synthetic_falls": 12,
+        "real_adls": 30,
+        "synthetic_adls": 0
+      },
+      "fall_40real_60syn": {
+        "real_falls": 12,
+        "synthetic_falls": 18,
+        "real_adls": 30,
+        "synthetic_adls": 0
+      },
+      "adl_60real_40syn": {
+        "real_falls": 30,
+        "synthetic_falls": 0,
+        "real_adls": 18,
+        "synthetic_adls": 12
+      },
+      "adl_40real_60syn": {
+        "real_falls": 30,
+        "synthetic_falls": 0,
+        "real_adls": 12,
+        "synthetic_adls": 18
+      },
+      "joint_60real_40syn": {
+        "real_falls": 18,
+        "synthetic_falls": 12,
+        "real_adls": 18,
+        "synthetic_adls": 12
+      },
+      "joint_40real_60syn": {
+        "real_falls": 12,
+        "synthetic_falls": 18,
+        "real_adls": 12,
+        "synthetic_adls": 18
+      }
+    },
+    "folds": [
+      {
+        "name": "fold_01",
+        "train": [
+          "S43",
+          "S55",
+          "S63",
+          "S59",
+          "S56",
+          "S49",
+          "S48",
+          "S45",
+          "S34",
+          "S32",
+          "S31",
+          "S19",
+          "S23",
+          "S26"
+        ],
+        "validation": [
+          "S44",
+          "S62",
+          "S17"
+        ],
+        "test": [
+          "S57",
+          "S46",
+          "S30",
+          "S16"
+        ]
+      },
+      {
+        "name": "fold_02",
+        "train": [
+          "S30",
+          "S62",
+          "S63",
+          "S59",
+          "S56",
+          "S49",
+          "S45",
+          "S44",
+          "S34",
+          "S32",
+          "S31",
+          "S16",
+          "S23",
+          "S26"
+        ],
+        "validation": [
+          "S57",
+          "S46",
+          "S19"
+        ],
+        "test": [
+          "S55",
+          "S48",
+          "S43",
+          "S17"
+        ]
+      },
+      {
+        "name": "fold_03",
+        "train": [
+          "S43",
+          "S57",
+          "S62",
+          "S63",
+          "S49",
+          "S46",
+          "S44",
+          "S34",
+          "S32",
+          "S30",
+          "S16",
+          "S17",
+          "S26"
+        ],
+        "validation": [
+          "S55",
+          "S48",
+          "S23"
+        ],
+        "test": [
+          "S45",
+          "S59",
+          "S56",
+          "S31",
+          "S19"
+        ]
+      },
+      {
+        "name": "fold_04",
+        "train": [
+          "S43",
+          "S55",
+          "S57",
+          "S62",
+          "S63",
+          "S56",
+          "S48",
+          "S46",
+          "S44",
+          "S30",
+          "S16",
+          "S17",
+          "S19"
+        ],
+        "validation": [
+          "S45",
+          "S59",
+          "S31",
+          "S26"
+        ],
+        "test": [
+          "S34",
+          "S32",
+          "S49",
+          "S23"
+        ]
+      },
+      {
+        "name": "fold_05",
+        "train": [
+          "S43",
+          "S55",
+          "S57",
+          "S59",
+          "S56",
+          "S49",
+          "S48",
+          "S46",
+          "S45",
+          "S30",
+          "S31",
+          "S17",
+          "S19",
+          "S23"
+        ],
+        "validation": [
+          "S34",
+          "S32",
+          "S16"
+        ],
+        "test": [
+          "S44",
+          "S62",
+          "S63",
+          "S26"
+        ]
+      }
+    ],
+    "comparison_metrics": [
+      "test_trial_balanced_accuracy",
+      "test_trial_sensitivity",
+      "test_trial_specificity",
+      "test_trial_f1",
+      "test_trial_auroc",
+      "test_trial_auprc",
+      "false_positive_events_per_adl_minute"
+    ],
+    "config_path": "/home/kgv34/PINN-FallDetection-Init/Mixed_ADL_A14_CoM_Transformer_GateV2_Ratios/config.json"
+  }
+}

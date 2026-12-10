@@ -1,0 +1,181 @@
+{
+  "condition": "adl_60real_40syn",
+  "completed_runs": 25,
+  "folds": [
+    "fold_01",
+    "fold_02",
+    "fold_03",
+    "fold_04",
+    "fold_05"
+  ],
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "batch_composition": {
+    "real_adl": 18,
+    "real_fall": 30,
+    "synthetic_fall": 0
+  },
+  "metrics": {
+    "test_trial_accuracy": {
+      "mean": 0.9558872873433316,
+      "standard_deviation": 0.04265020601974667,
+      "minimum": 0.7692307692307693,
+      "maximum": 1.0
+    },
+    "test_trial_balanced_accuracy": {
+      "mean": 0.9524189905221678,
+      "standard_deviation": 0.03842218606306193,
+      "minimum": 0.8220338983050848,
+      "maximum": 1.0
+    },
+    "test_trial_sensitivity": {
+      "mean": 0.9579808381871928,
+      "standard_deviation": 0.07214931239092004,
+      "minimum": 0.6440677966101694,
+      "maximum": 1.0
+    },
+    "test_trial_specificity": {
+      "mean": 0.9468571428571428,
+      "standard_deviation": 0.06732498095970389,
+      "minimum": 0.7619047619047619,
+      "maximum": 1.0
+    },
+    "test_trial_precision": {
+      "mean": 0.9768369737853051,
+      "standard_deviation": 0.027719155471730383,
+      "minimum": 0.9193548387096774,
+      "maximum": 1.0
+    },
+    "test_trial_f1": {
+      "mean": 0.9651896177880953,
+      "standard_deviation": 0.0400860867789863,
+      "minimum": 0.7835051546391752,
+      "maximum": 1.0
+    },
+    "test_trial_auroc": {
+      "mean": 0.9822374123326877,
+      "standard_deviation": 0.019242573418321564,
+      "minimum": 0.9512605042016807,
+      "maximum": 1.0
+    },
+    "test_trial_auprc": {
+      "mean": 0.9931628769398512,
+      "standard_deviation": 0.007330949153274957,
+      "minimum": 0.9806919213499472,
+      "maximum": 1.0000000000000002
+    },
+    "test_trial_tn": {
+      "mean": 29.16,
+      "standard_deviation": 6.066849814085286,
+      "minimum": 16.0,
+      "maximum": 35.0
+    },
+    "test_trial_fp": {
+      "mean": 1.44,
+      "standard_deviation": 1.733974240485327,
+      "minimum": 0.0,
+      "maximum": 5.0
+    },
+    "test_trial_fn": {
+      "mean": 2.6,
+      "standard_deviation": 4.2914643965279105,
+      "minimum": 0.0,
+      "maximum": 21.0
+    },
+    "test_trial_tp": {
+      "mean": 58.6,
+      "standard_deviation": 5.597618541248889,
+      "minimum": 38.0,
+      "maximum": 64.0
+    },
+    "test_A10_fall_count": {
+      "mean": 11.6,
+      "standard_deviation": 2.1984843263788196,
+      "minimum": 9.0,
+      "maximum": 14.0
+    },
+    "test_A10_sensitivity": {
+      "mean": 0.9135042735042735,
+      "standard_deviation": 0.14208614463122296,
+      "minimum": 0.5555555555555556,
+      "maximum": 1.0
+    },
+    "test_A11_fall_count": {
+      "mean": 12.8,
+      "standard_deviation": 1.35400640077266,
+      "minimum": 11.0,
+      "maximum": 15.0
+    },
+    "test_A11_sensitivity": {
+      "mean": 0.9605128205128206,
+      "standard_deviation": 0.0610737438801704,
+      "minimum": 0.8333333333333334,
+      "maximum": 1.0
+    },
+    "test_A12_fall_count": {
+      "mean": 13.6,
+      "standard_deviation": 1.5275252316519468,
+      "minimum": 11.0,
+      "maximum": 15.0
+    },
+    "test_A12_sensitivity": {
+      "mean": 0.9840000000000001,
+      "standard_deviation": 0.044221663871405324,
+      "minimum": 0.8,
+      "maximum": 1.0
+    },
+    "test_A13_fall_count": {
+      "mean": 13.4,
+      "standard_deviation": 1.3844373104863459,
+      "minimum": 11.0,
+      "maximum": 15.0
+    },
+    "test_A13_sensitivity": {
+      "mean": 0.9543589743589744,
+      "standard_deviation": 0.10079130268702868,
+      "minimum": 0.5,
+      "maximum": 1.0
+    },
+    "test_A14_fall_count": {
+      "mean": 9.8,
+      "standard_deviation": 2.8431203515386634,
+      "minimum": 5.0,
+      "maximum": 13.0
+    },
+    "test_A14_sensitivity": {
+      "mean": 0.9644444444444445,
+      "standard_deviation": 0.11439589045541113,
+      "minimum": 0.4444444444444444,
+      "maximum": 1.0
+    },
+    "test_A08_TUG_specificity": {
+      "mean": 0.9840000000000001,
+      "standard_deviation": 0.05537749241945382,
+      "minimum": 0.8,
+      "maximum": 1.0
+    },
+    "test_A08_WALK_specificity": {
+      "mean": 0.852,
+      "standard_deviation": 0.21520929713231357,
+      "minimum": 0.16666666666666666,
+      "maximum": 1.0
+    },
+    "test_A09_SITSTAND_specificity": {
+      "mean": 1.0,
+      "standard_deviation": 0.0,
+      "minimum": 1.0,
+      "maximum": 1.0
+    },
+    "false_positive_events_per_adl_minute": {
+      "mean": 0.4130441365026078,
+      "standard_deviation": 0.6802188057531738,
+      "minimum": 0.0,
+      "maximum": 3.1468531486020237
+    }
+  }
+}
