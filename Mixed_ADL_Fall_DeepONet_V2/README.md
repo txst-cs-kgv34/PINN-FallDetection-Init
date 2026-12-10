@@ -1,6 +1,12 @@
 # Mixed ADL and fall DeepONet V2: calibrated physics retrain
 
-This separate experiment compares a seven-activity planar DeepONet with and without the **same inherited CartPole residual equations**. It includes A10–A13 falls, younger walking, older TUG, and sit/stand. A14 rotation and yaw remain in the separate A14 experiment. The output is θ and CoM-x, not a 32-joint skeleton. V2 is a **new prospective run**; do not copy mixed V1 checkpoints into this folder.
+This completed experiment compares a seven-activity planar DeepONet with and without the **same inherited CartPole residual equations**. It includes A10–A13 falls, younger walking, older TUG, and sit/stand. A14 rotation and yaw remain in the separate A14 experiment. The output is θ and CoM-x, not a 32-joint skeleton. Its source data match the corrected mixed V1 run; the V2 checkpoints were trained afresh.
+
+## Completed run and main result
+
+The supplied results archive contains 410 real prepared trials, 100 complete training arms (five folds × five seeds × four weights), 50 matched held-out evaluations, and 2,702 candidate trajectories from the two validation-selected nonzero-physics seeds per fold. All candidates are **ungated**. See `FINDINGS.md` for activity, fold, and V1 comparisons.
+
+For A10–A13 held-out falls, averaged equally across activities and all 25 fold/seed pairs, the calibrated V2 physics model has θ RMSE **22.33°** versus **22.13°** without physics, and CoM-x RMSE **31.69 cm** versus **31.20 cm** without physics. Physics still trails slightly on aggregate falls, but its fall error gap is much smaller than in mixed V1 (θ: 22.75° versus 22.19°; x: 32.37 cm versus 30.60 cm). Across all seven activities, V2 improves normalized held-out forecast MSE from **1.877** (data-only) to **1.821** (physics), a 2.96% reduction; this does not establish a fall-specific physics win.
 
 ## What changed from the corrected mixed experiment
 
@@ -24,16 +30,13 @@ cd ~/PINN-FallDetection-Init/Mixed_ADL_Fall_DeepONet_V2
 source "$HOME/.venv/bin/activate"
 python prepare.py
 python -m unittest test_context_boundary.py test_v2_calibration.py
-
 bash run_sun.sh train
-or to use only 5 GPUs
-export SUN_GPU_IDS=0,1,2,3,4
-bash run_sun.sh train
-
 bash run_sun.sh evaluate
 bash run_sun.sh generate
 bash run_sun.sh package
 ```
+
+On a shared server, choose the GPUs assigned to you before starting, for example `SUN_GPU_IDS=0,1,2,3,4 bash run_sun.sh train`. If the variable is unset, the launcher uses **all visible GPUs**, including GPUs busy with other users; it does not dynamically identify idle devices. Check `nvidia-smi` first.
 
 `train` runs 25 fold/seed jobs with four weights each (100 arms); on an eight-GPU server, up to eight jobs run simultaneously. Training all five folds for one seed is `bash run_sun.sh train 1`. `evaluate` accepts seed indices; `generate` accepts **fold numbers** and requires complete selection across all five folds. Every stage is resumable and checks the checkpoint/training protocol or generated manifest. If any GPU job fails, the script exits with an error; inspect that job's log and rerun the same command. `package` requires all 100 training arms, all 50 held-out evaluations, and the 10 selected generation manifests, then produces `Mixed_ADL_Fall_DeepONet_V2_Results.zip` for review.
 
@@ -41,4 +44,4 @@ If GPU memory is constrained, select fewer devices, e.g. `SUN_GPU_IDS=0,2 bash r
 
 ## Interpretation and limits
 
-Use **only validation metrics** to select models. Compare physics versus its matched zero-weight arm on real, held-out subjects, reporting falls and ADLs separately; selecting physics seeds for generation is not a test victory. The previous held-out subjects have already been inspected, so this V2 run is exploratory for claims about generalization. Physically plausible synthetic outputs still require the separate activity-by-fold complete-pass quality GATE: all four boundary checks, both normalized RMSE and normalized DTW, and at least five of six kinematic checks. A14 also requires yaw review. The fixed-pivot approximation during walking and TUG remains a modeling limitation.
+Use **only validation metrics** to select models. Report the matched zero-weight arm and fall/ADL held-out outcomes separately; selecting physics seeds for generation is not a test victory. The previous held-out subjects were already inspected before V2 was designed, so its comparison is exploratory for claims about generalization. Finite candidate files and training-only sources do not establish plausible synthetic motion. Apply the separate activity-by-fold complete-pass quality GATE: all four boundary checks, both normalized RMSE and normalized DTW, and at least five of six kinematic checks. A14 also requires yaw review. The fixed-pivot approximation during walking and TUG remains a modeling limitation.
