@@ -26,8 +26,9 @@ python prepare.py
 python -m unittest test_context_boundary.py test_v2_calibration.py
 
 bash run_sun.sh train
-or to use only 4 GPUs
-SUN_GPU_IDS=0,1,2,3 bash run_sun.sh train
+or to use only 5 GPUs
+export SUN_GPU_IDS=0,1,2,3,4
+bash run_sun.sh train
 
 bash run_sun.sh evaluate
 bash run_sun.sh generate
