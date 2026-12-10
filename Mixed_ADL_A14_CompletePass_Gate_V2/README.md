@@ -22,7 +22,11 @@ bash run.sh gate
 bash run.sh package
 ```
 
-`gate` needs NumPy but no GPU. Its outputs are `gate_results/calibration.json`, `candidate_gate.jsonl`, and `pass_summary.csv`. The package stage makes `Mixed_ADL_A14_CompletePass_Gate_V2_Results.zip` with the reports and code; it omits original and synthetic trajectory arrays. Share the result ZIP for findings. The expected coverage is **3,042 candidate rows** (2,702 mixed V2 and 340 A14) and **40 activity/fold calibration rows**; the script stops rather than silently dropping candidates.
+`gate` needs NumPy but no GPU. Its outputs are `gate_results/calibration.json`, `candidate_gate.jsonl`, and `pass_summary.csv`. The package stage makes `Mixed_ADL_A14_CompletePass_Gate_V2_Results.zip` with the reports and code; it omits original and synthetic trajectory arrays. The reviewed Sun run has **3,042 candidate rows** (2,702 mixed V2 and 340 A14) and **40 activity/fold calibration rows**; the script stops rather than silently dropping candidates.
+
+## Reviewed Sun result
+
+The supplied V2 package reports **2,578/3,042 complete passes (84.7%)**. A further **131 A14 complete-pass candidates** have yaw review holds, leaving **2,447/3,042 detector-eligible flags (80.4%)**. These are candidate copies across folds and selected seeds, not distinct motion trials. TUG passes 49/138 (35.5%); A10–A13 together pass 1,563/1,700 (91.9%). See `FINDINGS.md` for all eight activity totals, each fold, failure patterns, and the comparison with V1. A `detector_eligible` flag is a screening result; the package does not approve motion for detector training by itself.
 
 Optional detector preparation reuses the existing fold-safe data schema and placement modes:
 
@@ -49,4 +53,4 @@ The previous GATE's scales, percentile floors, sampling seed, interpolation, DTW
 
 For A14, `source_yaw_step_flag` (>30° one-frame source yaw jump) and `yaw_direction_review_flag` (opposite net yaw direction when the source turns at least 30°) remain separate review holds. `complete_pass` is the 4+2+5-of-6 rule; `detector_eligible` additionally requires neither yaw hold. This distinction and the per-check Booleans are saved in every candidate row.
 
-The train-only calibrated thresholds were developed in the previous gate project because an older numerical GATE specification was not supplied. Their reuse here gives an exact **V1-gate versus V2-gate protocol comparison**, but not evidence that either matches some other historical threshold specification. Passing the GATE is a screening result, not proof of clinical motion realism or a fall-detector improvement. See `FINDINGS.md` after running for the distinction between measured results and expected coverage.
+The train-only calibrated thresholds were developed in the previous gate project because an older numerical GATE specification was not supplied. The reviewed V2 report contains the **same 40 calibration entries and the same 410 real-array SHA-256 hashes** as the earlier V1 GATE report. This permits a like-for-like **protocol** comparison; it does not establish equivalence to some other historical GATE specification. Passing the GATE is a screening result, not proof of clinical motion realism or a fall-detector improvement. The supplied result ZIP contains no trajectory arrays or detector placement manifests; keep the original generator packages and server `prepared/` arrays for an independent signal-level audit and for detector preparation.
