@@ -94,3 +94,106 @@ try:
     assert record['context_protocol'] == CONTEXT_PROTOCOL
     assert record['source_manifest_sha256'] == hashlib.sha256(Path('prepared/manifest.json').read_bytes()).hexdigest()
     assert record['config_sha256'] == hashlib.sha256(Path('config.json').read_bytes()).hexdigest()
+except (OSError, ValueError, KeyError, AssertionError):
+    sys.exit(1)
+PY
+}
+
+complete_evaluation() {
+  python - "$1" "$2" <<'PY'
+import hashlib, json, sys
+from pathlib import Path
+try:
+    root = Path(sys.argv[1]); record = json.loads((root / 'heldout_evaluation.json').read_text())
+    from loss_calibration import TRAINING_PROTOCOL
+    from mixed_core import CONTEXT_PROTOCOL
+    assert record['mode'] == sys.argv[2]
+    assert record['training_protocol'] == TRAINING_PROTOCOL and record['context_protocol'] == CONTEXT_PROTOCOL
+    assert record['checkpoint_sha256'] == hashlib.sha256((root / 'best_model_state.pt').read_bytes()).hexdigest()
+except (OSError, ValueError, KeyError, AssertionError):
+    sys.exit(1)
+PY
+}
+
+complete_generation() {
+  python - "$1" "$2" <<'PY'
+import hashlib, json, sys
+from pathlib import Path
+try:
+    root = Path(sys.argv[1]); selected = Path(sys.argv[2])
+    record = json.loads((root / 'candidate_manifest.json').read_text())
+    arm = json.loads(selected.read_text())['selected']
+    checkpoint = selected.parent / f"lambda_{arm['weight']:g}" / 'best_model_state.pt'
+    from loss_calibration import TRAINING_PROTOCOL
+    assert record['training_protocol'] == TRAINING_PROTOCOL
+    assert record['selected_physics_weight'] == arm['weight']
+    assert record['checkpoint_sha256'] == hashlib.sha256(checkpoint.read_bytes()).hexdigest()
+    assert record['checkpoint_complete'] and record['candidates']
+    assert all((root / row['generated_file']).is_file() for row in record['candidates'])
+except (OSError, ValueError, KeyError, AssertionError):
+    sys.exit(1)
+PY
+}
+
+run_job() {
+  local fold=$1 seed=$2 gpu=$3
+  local seed_dir log run_dir generated_dir selected_weight weight
+  printf -v seed_dir 'runs/fold_%02d/seed_%02d' "$fold" "$seed"
+  printf -v log 'logs/%s/fold_%02d_seed_%02d.log' "$stage" "$fold" "$seed"
+  mkdir -p "$(dirname "$log")"
+  : > "$log"
+  echo "$stage fold=$fold seed=$seed GPU=$gpu log=$log"
+  if [[ "$stage" == train ]]; then
+    for weight in 0 0.0001 0.001 0.01; do
+      run_dir="$seed_dir/lambda_$weight"
+      if complete_training "$run_dir"; then
+        echo "Skipping complete $run_dir" >> "$log"
+      else
+        CUDA_VISIBLE_DEVICES="$gpu" python train.py --fold "$fold" --seed-index "$seed" \
+          --physics-weight "$weight" --device cuda >> "$log" 2>&1 || return 1
+      fi
+    done
+    python select.py --fold "$fold" --seed-index "$seed" >> "$log" 2>&1 || return 1
+  elif [[ "$stage" == evaluate ]]; then
+    if ! complete_evaluation "$seed_dir/lambda_0" data_only; then
+      CUDA_VISIBLE_DEVICES="$gpu" python evaluate.py --fold "$fold" --seed-index "$seed" \
+        --mode data_only --device cuda >> "$log" 2>&1 || return 1
+    fi
+    selected_weight=$(python - "$seed_dir/selected_physics.json" <<'PY'
+import json, sys
+print(f"{json.load(open(sys.argv[1]))['selected']['weight']:g}")
+PY
+    ) || return 1
+    if ! complete_evaluation "$seed_dir/lambda_$selected_weight" physics; then
+      CUDA_VISIBLE_DEVICES="$gpu" python evaluate.py --fold "$fold" --seed-index "$seed" \
+        --device cuda >> "$log" 2>&1 || return 1
+    fi
+  else
+    printf -v generated_dir 'generated_top2/fold_%02d/seed_%02d' "$fold" "$seed"
+    if ! complete_generation "$generated_dir" "$seed_dir/selected_physics.json"; then
+      CUDA_VISIBLE_DEVICES="$gpu" python generate.py --fold "$fold" --seed-index "$seed" \
+        --device cuda >> "$log" 2>&1 || return 1
+    fi
+  fi
+}
+
+worker() {
+  local id=$1 index job fold seed
+  for ((index=id; index<${#jobs[@]}; index+=${#gpus[@]})); do
+    job=${jobs[index]}; fold=${job%%:*}; seed=${job##*:}
+    if ! run_job "$fold" "$seed" "${gpus[id]}"; then
+      echo "Failed: $stage fold=$fold seed=$seed (see logs/$stage/)" >&2
+      return 1
+    fi
+  done
+}
+
+echo "Using GPU IDs: ${gpus[*]} for ${#jobs[@]} independent $stage jobs"
+pids=()
+for ((i=0; i<${#gpus[@]} && i<${#jobs[@]}; i++)); do
+  worker "$i" & pids+=("$!")
+done
+status=0
+for pid in "${pids[@]}"; do wait "$pid" || status=1; done
+(( status == 0 )) || exit 1
+echo "Completed $stage."
