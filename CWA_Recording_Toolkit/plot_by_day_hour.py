@@ -50,6 +50,8 @@ def plot_file(source: Path, destination: Path, selected_date: str | None) -> Non
     clock = pd.to_datetime(seconds.index.to_numpy(), unit="s", utc=True)
     days = clock.strftime("%Y-%m-%d")
     for day in sorted(set(days)):
+        day_directory = destination / source.stem / day
+        day_directory.mkdir(parents=True, exist_ok=True)
         day_data = seconds.loc[days == day]
         day_clock = clock[days == day]
         minute_number = day_clock.hour * 60 + day_clock.minute
@@ -70,8 +72,7 @@ def plot_file(source: Path, destination: Path, selected_date: str | None) -> Non
         ax.grid(alpha=0.2)
         ax.legend()
         fig.tight_layout()
-        output = destination / f"{source.stem}__{day}__day.png"
-        destination.mkdir(parents=True, exist_ok=True)
+        output = day_directory / "day.png"
         fig.savefig(output, dpi=130)
         plt.close(fig)
         print(f"Saved {output}", flush=True)
@@ -98,7 +99,7 @@ def plot_file(source: Path, destination: Path, selected_date: str | None) -> Non
                 ax.set_xlim(0, 60)
                 ax.grid(alpha=0.2)
             fig.tight_layout()
-            output = destination / f"{source.stem}__{day}__{hour:02d}.png"
+            output = day_directory / f"hour_{hour:02d}.png"
             fig.savefig(output, dpi=130)
             plt.close(fig)
             print(f"Saved {output}", flush=True)

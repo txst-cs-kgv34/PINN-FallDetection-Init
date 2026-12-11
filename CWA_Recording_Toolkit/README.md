@@ -110,8 +110,22 @@ the first CSV row**, so the time-zone uncertainty does not affect the plot.
 
 Run `plot_by_day_hour.py` after CSV conversion. It writes a 24-hour overview
 for every recorded date and a separate plot for each hour containing samples:
-`plots/by_day_hour/<recording>__YYYY-MM-DD__day.png` and
-`plots/by_day_hour/<recording>__YYYY-MM-DD__HH.png`. The overview covers
+
+```text
+plots/by_day_hour/
+└── 2025-12-23_HS 1025-201/
+    ├── 2025-12-23/
+    │   ├── day.png
+    │   ├── hour_05.png
+    │   ├── hour_17.png
+    │   └── hour_18.png
+    └── 2025-12-25/
+        ├── day.png
+        └── hour_11.png
+```
+
+These example filenames illustrate the layout; folders and hour files appear
+only where the recording actually contains samples. The overview covers
 midnight to midnight with blank regions where samples are missing. Hourly
 plots show the acceleration magnitude envelope (minimum and maximum per
 second), mean acceleration axes, and mean gyroscope axes. This bins the
@@ -131,6 +145,9 @@ represented by the **device clock**, without applying a time-zone shift.
 Confirm the device clock against the diary before treating a 5:15–7:00 pm
 plot region as the diary event. Acceleration can reveal movement changes but
 cannot by itself establish that the participant was standing continuously.
+Plots made with the previous version in the root of `plots/by_day_hour/`
+remain there; after checking the new folder layout, you can remove the old
+flat PNGs.
 
 Acceleration is in g here, whereas the earlier HDF5 files stored m/s²:
 `1 g ≈ 9.80665 m/s²`. A stationary device may read near `1 g` because of
