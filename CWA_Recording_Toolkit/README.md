@@ -10,6 +10,7 @@ PINN-FallDetection-Init/
     ├── requirements.txt
     ├── convert_cwa_to_csv.py
     ├── plot_signals.py
+    ├── plot_by_day_hour.py
     ├── CWA-data/              # add this folder yourself
     │   ├── *.cwa
     ├── csv/                   # created by converter
@@ -25,6 +26,7 @@ Python 3.10 or newer is required. On your Mac, open Terminal in
 python3 -m pip install -r requirements.txt
 python3 convert_cwa_to_csv.py
 python3 plot_signals.py
+python3 plot_by_day_hour.py
 ```
 
 You may first try only the small laboratory file, using quoted paths because
@@ -33,6 +35,7 @@ its filename contains spaces:
 ```bash
 python3 convert_cwa_to_csv.py "CWA-data/HS 1106-202_HS 1106-201_Laboratory_Data.cwa"
 python3 plot_signals.py "csv/HS 1106-202_HS 1106-201_Laboratory_Data.csv"
+python3 plot_by_day_hour.py "csv/HS 1106-202_HS 1106-201_Laboratory_Data.csv"
 ```
 
 Each input `CWA-data/<name>.cwa` produces `csv/<name>.csv` and then
@@ -102,6 +105,32 @@ axes and magnitude) and gyroscope axes. The overview keeps large movement
 peaks visible while avoiding millions of plot points; the short detail keeps
 the original sample resolution. The plot time axis is **elapsed time since
 the first CSV row**, so the time-zone uncertainty does not affect the plot.
+
+### Daily and hourly plots for activity diaries
+
+Run `plot_by_day_hour.py` after CSV conversion. It writes a 24-hour overview
+for every recorded date and a separate plot for each hour containing samples:
+`plots/by_day_hour/<recording>__YYYY-MM-DD__day.png` and
+`plots/by_day_hour/<recording>__YYYY-MM-DD__HH.png`. The overview covers
+midnight to midnight with blank regions where samples are missing. Hourly
+plots show the acceleration magnitude envelope (minimum and maximum per
+second), mean acceleration axes, and mean gyroscope axes. This bins the
+full-rate measurements for a readable plot; consult the CSV for individual
+samples or the first two minutes in `plot_signals.py` for sample-level detail.
+
+For example, once `2025-12-23_HS 1025-201.cwa` has been converted:
+
+```bash
+python3 plot_by_day_hour.py "csv/2025-12-23_HS 1025-201.csv" --date 2025-12-23
+python3 plot_by_day_hour.py "csv/2025-12-23_HS 1025-201.csv" --date 2025-12-25
+```
+
+The second command will report that no samples were found if the recording
+does not extend through December 25. The script groups dates and hours as
+represented by the **device clock**, without applying a time-zone shift.
+Confirm the device clock against the diary before treating a 5:15–7:00 pm
+plot region as the diary event. Acceleration can reveal movement changes but
+cannot by itself establish that the participant was standing continuously.
 
 Acceleration is in g here, whereas the earlier HDF5 files stored m/s²:
 `1 g ≈ 9.80665 m/s²`. A stationary device may read near `1 g` because of
