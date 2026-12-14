@@ -45,3 +45,14 @@ If GPU memory is constrained, select fewer devices, e.g. `SUN_GPU_IDS=0,2 bash r
 ## Interpretation and limits
 
 Use **only validation metrics** to select models. Report the matched zero-weight arm and fall/ADL held-out outcomes separately; selecting physics seeds for generation is not a test victory. The previous held-out subjects were already inspected before V2 was designed, so its comparison is exploratory for claims about generalization. Finite candidate files and training-only sources do not establish plausible synthetic motion. Apply the separate activity-by-fold complete-pass quality GATE: all four boundary checks, both normalized RMSE and normalized DTW, and at least five of six kinematic checks. A14 also requires yaw review. The fixed-pivot approximation during walking and TUG remains a modeling limitation.
+
+
+| File | What it explains |
+|---|---|
+| `operator_core_mixed.py` | Main architecture: context encoder, controller inference, branch/trunk networks, forward prediction, and physics residual |
+| `mixed_core.py` | Model construction, configuration loading, activity handling, and subject splits |
+| `config.json` | Seven activity labels, training settings, physics weights, and generation settings |
+| `loss_calibration.py` | V2 residual scaling and calibrated loss calculation |
+| `train.py` | How the model and losses are used during training |
+
+One practical detail: this V2 folder is not fully standalone. It reads experiment.json from the sibling Fifteen_Subject_DeepONet_A10_A13_Activity_Specific_Physics_V2_5_Seeds folder; preparation also imports its prepare_data.py and audit_adapter/.
