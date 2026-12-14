@@ -311,7 +311,7 @@ def create_model(config: dict[str, Any], model_group: str = "planar"):
             mode = torch.arange(1, modes + 1, device=time_s.device, dtype=time_s.dtype).reshape(1, -1)
             phase = 2.0 * math.pi * normalized.reshape(-1, 1) * mode
             trunk = self.trunk(torch.cat([normalized.reshape(-1, 1), torch.sin(phase), torch.cos(phase)], dim=1))
-            raw = torch.einsum("bop,tp->bto", branch, trunk) / math.sqrt(latent)
+            raw = torch.einsum("bop,tp->bto", branch, trunk) / math.sqrt(latent) # compute a dot product between branch and trunk features.
             time = time_s[:, :, None]
             q0 = initial_state[:, :output_width, None].transpose(1, 2)
             qdot0 = initial_state[:, output_width:, None].transpose(1, 2)
