@@ -1,4 +1,4 @@
-"""Audit the existing prepared detector data and freeze 175 scenario manifests."""
+"""Audit the existing prepared detector data and freeze 225 scenario manifests."""
 import json
 from pathlib import Path
 import scarcity as sc

@@ -28,7 +28,7 @@ def fixture():
 class ScarcityTests(unittest.TestCase):
     def test_nested_and_excluded(self):
         rows,cfg=fixture();plans=sc.build_plans(rows,cfg)
-        self.assertEqual(len(plans),35)
+        self.assertEqual(len(plans),45)
         prev=set()
         for n in [2,4,6,8,10]:
             p=next(p for p in plans if p['subjects']==n and p['synthetic_percent']==0)
