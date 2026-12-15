@@ -1,5 +1,13 @@
 # Fall detector scarcity with frozen DeepONet generators
 
+## Completed run and main result
+
+The Sun results package contains **all 1,125 planned trained and evaluated detector runs**: five folds × five nested real-fall subject tiers × nine synthetic doses × five initialization seeds. Each checkpoint was evaluated at a fixed 0.5 threshold and a threshold selected using real validation trials. The unchanged real-only validation and test sets, scenario counts, and per-run prediction files were checked. Detailed results, fold comparisons, activity errors, and interpretation are in [FINDINGS.md](FINDINGS.md); numerical source tables are under `outputs/comparison/`.
+
+At a fixed 0.5 threshold, the two-subject real-only condition achieved mean test trial balanced accuracy **0.924** and **10.1 false alarms per recorded ADL hour**. Adding 10% synthetic falls (20–21 synthetic windows per fold) yielded **0.927** and **24.4/hour**: sensitivity improved from **0.874 to 0.915**, but false alarms also increased. At the validation-selected threshold, the same comparison was **0.914 → 0.925** balanced accuracy and **19.4 → 18.1/hour** false alarms; that modest mean gain occurred in three of five folds. The full-ten-subject real-only reference scored **0.966** at 0.5 and **0.961** with validation calibration, so the small two-subject gain did **not** recover full-real performance. Larger 70–80% doses generally reduced balanced accuracy. These findings do not establish that synthetic falls solve real-world fall-data scarcity.
+
+This is an exploratory detector-only study: the generators had already learned from all ten training fall subjects in each fold, even when the detector retained only two real fall subjects. The 70–80% additions do not warrant further escalation on the present evidence. See the prioritized follow-up experiments in [FINDINGS.md](FINDINGS.md), especially repeated scarcity subsets, matched real-fall oversampling, and validation-only dose selection before new held-out testing.
+
 ## Research question and scope
 
 Does adding existing, GATE-approved synthetic falls recover held-out-subject fall detection as the number of subjects providing real training falls decreases, without increasing false alarms on real ADLs?
