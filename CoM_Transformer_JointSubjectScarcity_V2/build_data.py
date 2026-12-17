@@ -77,7 +77,7 @@ def main():
     young = {r["trial"]: r for r in audit if r["status"] == "usable" and r["activity"] in YOUNG_ADLS}
     if len(young) != 540 or {r["activity"] for r in young.values()} != YOUNG_ADLS:
         raise ValueError("Expected the reviewed 540 young ADL trials across eight activities")
-    subjects = {r["subject"] for r in young} | {"S59"}
+    subjects = {r["subject"] for r in young.values()} | {"S59"}
     for i, fold in enumerate(original):
         for role in ("train", "validation", "test"):
             if cfg["folds"][i][role] != [s for s in fold[role] if s in subjects]:
